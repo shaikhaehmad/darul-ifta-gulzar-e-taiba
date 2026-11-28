@@ -340,7 +340,29 @@
     { lang: 'ur', type: 'pdf', title: 'کفر پر مرنے والوں کی نماز', url: 'https://drive.google.com/file/d/1tPnOx91dM6y_mk_4wR69sbA4F5h07uLR/view?usp=drivesdk' },
 ];
 
-                        const LANG_TITLES = {
+                           const MUFTI_SAHAB_NAME = "Mufti Mj. Akbari";
+
+        function attachMuftiToItemsList(items) {
+            if (!Array.isArray(items)) return [];
+            return items.map(item => {
+                if (!item || typeof item !== "object") return item;
+                if (item.type === "fatwa" || item.type === "mazmoon") {
+                    const existingMufti = item.mufti || item.muftiName || item.mufti_name;
+                    return {
+                        ...item,
+                        mufti: (existingMufti && String(existingMufti).trim()) ? String(existingMufti).trim() : MUFTI_SAHAB_NAME
+                    };
+                }
+                return item;
+            });
+        }
+
+        function getMuftiNameForItem(item) {
+            const itemMufti = item && (item.mufti || item.muftiName || item.mufti_name);
+            return (itemMufti && String(itemMufti).trim()) ? String(itemMufti).trim() : MUFTI_SAHAB_NAME;
+        }
+
+        const LANG_TITLES = {
             gu: "ગુજરાતી Kitabein / Bayanat / Fatwe / Mazmoon",
             hi: "हिन्दी Kitabein / Bayanat / Fatwe / Mazmoon",
             ur: "اردو Kitabein / Bayanat / Fatwe / Mazmoon"
@@ -348,7 +370,9 @@
 
         const SITE_CONFIG_STORAGE_KEY = "darul_ifta_site_config";
 
-        let activeItems = (typeof FALLBACK_DATA !== "undefined" && Array.isArray(FALLBACK_DATA)) ? FALLBACK_DATA.slice() : [];
+        let activeItems = (typeof FALLBACK_DATA !== "undefined" && Array.isArray(FALLBACK_DATA))
+            ? attachMuftiToItemsList(FALLBACK_DATA.slice())
+            : [];
         let currentTab = "pdf";
         let currentLang = "all";
         let searchQuery = "";
@@ -455,17 +479,20 @@
         }
 
         function getIndexedItems() {
+            const sourceList = (activeItems && activeItems.length > 0)
+                ? activeItems
+                : ((typeof FALLBACK_DATA !== "undefined" && Array.isArray(FALLBACK_DATA)) ? FALLBACK_DATA : []);
             const groupCounters = {};
 
-            return activeItems.map((item, idx) => {
+            return sourceList.map((item, idx) => {
                 const key = item.id || `item-${idx}`;
                 const itemType = item.type || "item";
                 const itemLang = item.lang || "hi";
                 const groupKey = `${itemType}__${itemLang}`;
                 groupCounters[groupKey] = (groupCounters[groupKey] || 0) + 1;
 
-                const seriesNum = groupCounters[groupKey];
                 const manualNum = getManualNum(item);
+                const finalNum = manualNum !== null ? manualNum : groupCounters[groupKey];
                 let displayTitle = item.title || "";
 
                 const prefixMap = {
@@ -477,13 +504,20 @@
                 };
                 const prefix = prefixMap[item.type] || "No.";
                 const cleanTitle = displayTitle.trim().replace(new RegExp(`^(?:${prefix}|no\\.?|#)\\s*\\d+\\s*-\\s*`, "i"), "");
-                displayTitle = `${prefix} ${seriesNum} - ${cleanTitle || displayTitle.trim()}`;
+                if (cleanTitle || displayTitle.trim()) {
+                    displayTitle = `${prefix} ${finalNum} - ${cleanTitle || displayTitle.trim()}`;
+                }
+
+                const resolvedMufti = (item.type === "fatwa" || item.type === "mazmoon")
+                    ? getMuftiNameForItem(item)
+                    : (item.mufti || "");
 
                 return {
                     ...item,
+                    mufti: resolvedMufti,
                     _key: key,
                     _manualNum: manualNum,
-                    _seriesNum: seriesNum,
+                    _seriesNum: finalNum,
                     _origIdx: idx,
                     displayTitle: displayTitle
                 };
@@ -492,9 +526,9 @@
 
         window.setLiveWebsiteItems = function(items) {
             if (Array.isArray(items) && items.length > 0) {
-                activeItems = items;
+                activeItems = attachMuftiToItemsList(items);
             } else if (typeof FALLBACK_DATA !== "undefined" && Array.isArray(FALLBACK_DATA)) {
-                activeItems = FALLBACK_DATA.slice();
+                activeItems = attachMuftiToItemsList(FALLBACK_DATA.slice());
             } else {
                 activeItems = [];
             }
@@ -569,7 +603,7 @@
         function matchesQuery(item) {
             if (!searchQuery.trim()) return true;
             const q = normalizeStr(searchQuery);
-            const hay = [item.displayTitle, item.title, item.question, item.answer, item.lang, item.type]
+            const hay = [item.displayTitle, item.title, item.question, item.answer, item.lang, item.type, item.mufti]
                 .map(normalizeStr)
                 .join(" ");
             return hay.includes(q);
@@ -603,8 +637,10 @@
         function formatFatwaPlainText(item, itemKey) {
             const isMazmoon = item.type === 'mazmoon';
             const titleToUse = item.displayTitle || item.title || (isMazmoon ? "Mazmoon" : "Fatwa");
+            const muftiName = getMuftiNameForItem(item);
             const parts = [];
             parts.push("دارالافتاء گلزار طیبہ");
+            if (muftiName) parts.push(muftiName);
             if (titleToUse) parts.push(`عنوان: ${titleToUse}`);
             if (!isMazmoon && item.question) {
                 parts.push(`\n--- سوال / مسئلہ ---\n${item.question}`);
@@ -763,6 +799,7 @@
 
             const isMazmoon = item.type === 'mazmoon';
             const titleToUse = item.displayTitle || item.title || (isMazmoon ? "Mazmoon" : "Fatwa");
+            const muftiName = getMuftiNameForItem(item);
             const combinedText = (item.answer || "") + (item.question || "");
             const hasUrduScript = /[\u0600-\u06FF]/.test(combinedText);
             const dir = (item.lang === "ur" || hasUrduScript) ? "rtl" : "ltr";
@@ -776,11 +813,14 @@
             }
 
             const safeTitle = escapeHTML(titleToUse);
+            const safeMufti = escapeHTML(muftiName);
             const safeQ = escapeHTML(item.question || titleToUse);
             const safeA = escapeHTML(item.answer || "");
-            const safeUrl = escapeHTML(shareUrl);
+            const safeUrlHref = escapeAttr(shareUrl);
+            const safeUrlText = escapeHTML(shareUrl);
             const docSub = isMazmoon ? "Official Mazmoon Document" : "Official Fatwa Document";
             const ansLabel = isMazmoon ? "Mazmoon / Tafseel" : "Jawab / Fatwa";
+            const muftiBannerHTML = safeMufti ? `<div class="mufti-name">${safeMufti}</div>` : "";
             const qBoxHTML = isMazmoon ? "" : `
     <div class="box-q">
       <div class="lbl">Sawal / Masla</div>
@@ -798,12 +838,14 @@
   .sheet { max-width: 720px; margin: 0 auto; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 28px; direction: ${dir}; text-align: ${align}; }
   .top-banner { text-align: center; border-bottom: 2px solid #0f5132; padding-bottom: 14px; margin-bottom: 18px; direction: ltr; }
   .top-banner h1 { margin: 0 0 4px; font-size: 21px; color: #0f5132; }
+  .top-banner .mufti-name { margin: 2px 0 6px; font-size: 14px; font-weight: bold; color: #14532d; }
   .top-banner p { margin: 0; font-size: 12px; color: #475569; }
   .fatwa-title { font-size: 18px; font-weight: bold; color: #0f5132; margin-bottom: 14px; }
   .box-q { background: #f0fdf4; border-left: 4px solid #16a34a; padding: 12px 14px; border-radius: 6px; margin-bottom: 16px; }
   .lbl { font-size: 12px; font-weight: bold; color: #166534; margin-bottom: 6px; }
   .body-txt { font-size: 15px; line-height: 1.8; white-space: pre-line; }
   .foot-link { margin-top: 20px; padding-top: 12px; border-top: 1px dashed #cbd5e1; font-size: 11.5px; color: #64748b; word-break: break-all; direction: ltr; text-align: left; }
+  .foot-link a { color: #0f5132; text-decoration: underline; word-break: break-all; }
   .no-print { text-align: center; margin-bottom: 16px; direction: ltr; }
   .print-btn { background: #0f5132; color: #fff; border: none; padding: 10px 18px; border-radius: 7px; font-size: 14px; font-weight: bold; cursor: pointer; }
   @media print {
@@ -820,6 +862,7 @@
   <div class="sheet">
     <div class="top-banner">
       <h1>Darul Ifta Gulzar-e-Taiba</h1>
+      ${muftiBannerHTML}
       <p>${docSub}</p>
     </div>
     <div class="fatwa-title">${safeTitle}</div>
@@ -828,7 +871,7 @@
       <div class="lbl" style="color:#0f5132;">${ansLabel}</div>
       <div class="body-txt">${safeA}</div>
     </div>
-    <div class="foot-link">Link: ${safeUrl}</div>
+    <div class="foot-link">Link: <a href="${safeUrlHref}" target="_blank" rel="noopener noreferrer">${safeUrlText}</a></div>
   </div>
   <script>
     window.addEventListener("load", function() {
@@ -1083,83 +1126,4 @@
             openFatwaFromHashIfPresent();
         };
     </script>
-
-    <script type="module">
-        import { db, auth } from "./firebase-config.js";
-        import { collection, getDocs, addDoc, doc, getDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-
-        console.log("Firebase connected:", db, auth);
-
-        async function loadSiteConfigFromFirestore() {
-            try {
-                const snap = await getDoc(doc(db, "settings", "siteConfig"));
-                if (snap.exists() && typeof window.setLiveSiteConfig === "function") {
-                    window.setLiveSiteConfig(snap.data());
-                }
-            } catch (err) {
-                console.warn("Firestore se siteConfig load nahi ho paya:", err);
-            }
-        }
-
-        window.saveSawaalToFirestore = async function(payload) {
-            const colRef = collection(db, "sawaalat");
-            let maxNum = 0;
-
-            try {
-                const snap = await getDocs(colRef);
-                snap.forEach(d => {
-                    const n = Number(d.data()?.sawaalNumber || 0);
-                    if (n > maxNum) maxNum = n;
-                });
-            } catch (_) {}
-
-            const nextNumber = maxNum + 1;
-
-            await addDoc(colRef, {
-                sawaalNumber: nextNumber,
-                name: payload.name,
-                phone: payload.phone,
-                address: payload.address,
-                question: payload.question,
-                savedDateText: payload.savedDateText,
-                createdAtClient: payload.createdAt,
-                createdAt: serverTimestamp()
-            });
-
-            return nextNumber;
-        };
-
-        async function loadItemsFromFirestore() {
-            try {
-                const snap = await getDocs(collection(db, "items"));
-                const docsData = [];
-                snap.forEach(doc => {
-                    const data = doc.data();
-                    const isFatwa = data && data.type === "fatwa" && data.title && data.answer;
-                    const isMazmoon = data && data.type === "mazmoon" && data.title && data.answer;
-                    const isLinkItem = data && data.title && data.url && data.type;
-
-                    if (isFatwa || isMazmoon || isLinkItem) {
-                        docsData.push({
-                            id: doc.id,
-                            num: (data.num !== undefined && data.num !== null) ? data.num : ((data.number !== undefined && data.number !== null) ? data.number : null),
-                            lang: data.lang || "hi",
-                            type: data.type,
-                            title: data.title,
-                            question: data.question || "",
-                            answer: data.answer || "",
-                            url: data.url || ""
-                        });
-                    }
-                });
-                if (docsData.length > 0 && typeof window.setLiveWebsiteItems === "function") {
-                    window.setLiveWebsiteItems(docsData);
-                }
-            } catch (err) {
-                console.warn("Firestore se data load nahi ho paya, fallback data dikh raha hai:", err);
-            }
-        }
-
-        loadSiteConfigFromFirestore();
-        loadItemsFromFirestore();
-    </script>
+             
