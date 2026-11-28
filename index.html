@@ -1224,3 +1224,68 @@ const FALLBACK_DATA = [
             openFatwaFromHashIfPresent();
         };
     </script>
+<script type="module">
+    import { db } from "./firebase-config.js";
+    import {
+        collection,
+        getDocs,
+        doc,
+        getDoc,
+        addDoc,
+        serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+    window.saveSawaalToFirestore = async function(payload) {
+        const snap = await getDocs(collection(db, "sawaalat"));
+        const nextNum = snap.size + 1;
+        await addDoc(collection(db, "sawaalat"), {
+            ...payload,
+            sawaalNumber: nextNum,
+            createdAtClient: payload.createdAt || new Date().toISOString(),
+            createdAt: serverTimestamp()
+        });
+        return nextNum;
+    };
+
+    async function loadLiveData() {
+        try {
+            const cfgSnap = await getDoc(doc(db, "settings", "siteConfig"));
+            if (cfgSnap.exists() && typeof window.setLiveSiteConfig === "function") {
+                window.setLiveSiteConfig(cfgSnap.data());
+            }
+        } catch (err) {
+            console.warn("Site config load error:", err);
+        }
+
+        try {
+            const snap = await getDocs(collection(db, "items"));
+            const docsData = [];
+            snap.forEach(d => {
+                const data = d.data();
+                if (!data || !data.type || !data.title) return;
+                const isTextItem = (data.type === "fatwa" || data.type === "mazmoon") && data.answer;
+                const isLinkItem = data.type !== "fatwa" && data.type !== "mazmoon" && data.url;
+                if (isTextItem || isLinkItem) {
+                    docsData.push({
+                        id: d.id,
+                        num: data.num ?? data.number ?? null,
+                        lang: data.lang || "hi",
+                        type: data.type,
+                        title: data.title,
+                        question: data.question || "",
+                        answer: data.answer || "",
+                        url: data.url || "",
+                        mufti: data.mufti || data.muftiName || data.mufti_name || ""
+                    });
+                }
+            });
+            if (docsData.length > 0 && typeof window.setLiveWebsiteItems === "function") {
+                window.setLiveWebsiteItems(docsData);
+            }
+        } catch (err) {
+            console.warn("Items load error:", err);
+        }
+    }
+
+    loadLiveData();
+</script>
