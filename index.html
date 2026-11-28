@@ -340,7 +340,8 @@
     { lang: 'ur', type: 'pdf', title: 'کفر پر مرنے والوں کی نماز', url: 'https://drive.google.com/file/d/1tPnOx91dM6y_mk_4wR69sbA4F5h07uLR/view?usp=drivesdk' },
 ];
 
-                           const MUFTI_SAHAB_NAME = "Mufti Mj. Akbari";
+                  const MUFTI_SAHAB_NAME = "Mufti Abu Ahmad Muhammad Raza Noori Qadri Hanafi Popularly Known as M. J. Akbari";
+        const DARUL_IFTA_EMAIL = "gulzaretaibah284@gmail.com";
 
         function attachMuftiToItemsList(items) {
             if (!Array.isArray(items)) return [];
@@ -360,6 +361,21 @@
         function getMuftiNameForItem(item) {
             const itemMufti = item && (item.mufti || item.muftiName || item.mufti_name);
             return (itemMufti && String(itemMufti).trim()) ? String(itemMufti).trim() : MUFTI_SAHAB_NAME;
+        }
+
+        function buildFatwaPdfFooterHTML(item, shareUrl) {
+            const muftiName = getMuftiNameForItem(item);
+            const safeMufti = escapeHTML(muftiName);
+            const safeEmail = escapeHTML(DARUL_IFTA_EMAIL);
+            const safeUrlHref = escapeAttr(shareUrl);
+            const safeUrlText = escapeHTML(shareUrl);
+
+            return `
+    <div class="foot-link">
+      <div><strong>${safeMufti}</strong></div>
+      <div>Email: ${safeEmail}</div>
+      <div>Link: <a href="${safeUrlHref}" target="_blank" rel="noopener noreferrer">${safeUrlText}</a></div>
+    </div>`;
         }
 
         const LANG_TITLES = {
@@ -816,8 +832,6 @@
             const safeMufti = escapeHTML(muftiName);
             const safeQ = escapeHTML(item.question || titleToUse);
             const safeA = escapeHTML(item.answer || "");
-            const safeUrlHref = escapeAttr(shareUrl);
-            const safeUrlText = escapeHTML(shareUrl);
             const docSub = isMazmoon ? "Official Mazmoon Document" : "Official Fatwa Document";
             const ansLabel = isMazmoon ? "Mazmoon / Tafseel" : "Jawab / Fatwa";
             const muftiBannerHTML = safeMufti ? `<div class="mufti-name">${safeMufti}</div>` : "";
@@ -871,7 +885,7 @@
       <div class="lbl" style="color:#0f5132;">${ansLabel}</div>
       <div class="body-txt">${safeA}</div>
     </div>
-    <div class="foot-link">Link: <a href="${safeUrlHref}" target="_blank" rel="noopener noreferrer">${safeUrlText}</a></div>
+    ${buildFatwaPdfFooterHTML(item, shareUrl)}
   </div>
   <script>
     window.addEventListener("load", function() {
@@ -1126,4 +1140,3 @@
             openFatwaFromHashIfPresent();
         };
     </script>
-             
