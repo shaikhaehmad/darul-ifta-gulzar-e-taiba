@@ -248,6 +248,17 @@
         const MUFTI_SAHAB_NAME = "Mufti Abu Ahmad Muhammad Raza Noori Qadri Hanafi Popularly Known as M. J. Akbari";
         const DARUL_IFTA_EMAIL = "gulzaretaibah284@gmail.com";
 
+        function normalizeTextForDisplay(str) {
+            if (!str) return "";
+            return String(str)
+                .replace(/\\r\\n/g, "\n")
+                .replace(/\\n/g, "\n")
+                .replace(/\r\n/g, "\n")
+                .replace(/#{2,}/g, "")
+                .replace(/\n{3,}/g, "\n\n")
+                .trim();
+        }
+
         function getFallbackDataSafe() {
             if (typeof window.FALLBACK_DATA !== "undefined" && Array.isArray(window.FALLBACK_DATA)) {
                 return window.FALLBACK_DATA;
@@ -266,10 +277,16 @@
                     const existingMufti = item.mufti || item.muftiName || item.mufti_name;
                     return {
                         ...item,
+                        title: normalizeTextForDisplay(item.title || ""),
+                        question: normalizeTextForDisplay(item.question || ""),
+                        answer: normalizeTextForDisplay(item.answer || ""),
                         mufti: (existingMufti && String(existingMufti).trim()) ? String(existingMufti).trim() : MUFTI_SAHAB_NAME
                     };
                 }
-                return item;
+                return {
+                    ...item,
+                    title: normalizeTextForDisplay(item.title || "")
+                };
             });
         }
 
@@ -316,7 +333,7 @@
 
         function normalizeSiteConfig(cfg) {
             const rawLogo = (cfg && cfg.logoUrl) ? String(cfg.logoUrl).trim() : "";
-            const rawIntro = (cfg && cfg.introText) ? String(cfg.introText).trim() : "";
+            const rawIntro = (cfg && cfg.introText) ? normalizeTextForDisplay(cfg.introText) : "";
             return {
                 logoUrl: rawLogo,
                 logoEnabled: Boolean(cfg && cfg.logoEnabled && rawLogo),
@@ -442,7 +459,7 @@
 
                 const manualNum = getManualNum(item, useHindiFatwaSeries && isHindiFatwaItem);
                 const finalNum = manualNum !== null ? manualNum : groupCounters[groupKey];
-                let displayTitle = item.title || "";
+                let displayTitle = normalizeTextForDisplay(item.title || "");
 
                 const prefixMap = {
                     fatwa: "Fatva no.",
@@ -463,6 +480,8 @@
 
                 return {
                     ...item,
+                    question: normalizeTextForDisplay(item.question || ""),
+                    answer: normalizeTextForDisplay(item.answer || ""),
                     mufti: resolvedMufti,
                     _key: key,
                     _manualNum: manualNum,
@@ -620,17 +639,19 @@
 
         function formatFatwaPlainText(item, itemKey) {
             const isMazmoon = item.type === 'mazmoon';
-            const titleToUse = item.displayTitle || item.title || (isMazmoon ? "Mazmoon" : "Fatwa");
+            const titleToUse = normalizeTextForDisplay(item.displayTitle || item.title || (isMazmoon ? "Mazmoon" : "Fatwa"));
             const muftiName = getMuftiNameForItem(item);
+            const cleanQ = normalizeTextForDisplay(item.question || "");
+            const cleanA = normalizeTextForDisplay(item.answer || "");
             const parts = [];
             parts.push("دارالافتاء گلزار طیبہ");
             if (muftiName) parts.push(muftiName);
             if (titleToUse) parts.push(`عنوان: ${titleToUse}`);
-            if (!isMazmoon && item.question) {
-                parts.push(`\n--- سوال / مسئلہ ---\n${item.question}`);
+            if (!isMazmoon && cleanQ) {
+                parts.push(`\n--- سوال / مسئلہ ---\n${cleanQ}`);
             }
-            if (item.answer) {
-                parts.push(isMazmoon ? `\n--- مضمون ---\n${item.answer}` : `\n--- جواب / فتویٰ ---\n${item.answer}`);
+            if (cleanA) {
+                parts.push(isMazmoon ? `\n--- مضمون ---\n${cleanA}` : `\n--- جواب / فتویٰ ---\n${cleanA}`);
             }
             if (itemKey) {
                 parts.push(`\nلنک: ${getFatwaShareUrl(itemKey, item.type)}`);
@@ -689,7 +710,7 @@
             if (!item) return;
             activeShareKey = String(item._key);
 
-            const titleToUse = item.displayTitle || item.title || (item.type === 'mazmoon' ? "Mazmoon" : "Fatwa");
+            const titleToUse = normalizeTextForDisplay(item.displayTitle || item.title || (item.type === 'mazmoon' ? "Mazmoon" : "Fatwa"));
             const shareUrl = getFatwaShareUrl(activeShareKey, item.type);
             const shareText = formatFatwaPlainText(item, activeShareKey);
             const waUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
@@ -743,7 +764,7 @@
             if (!activeShareKey || !navigator.share) return;
             const item = getTextItemByKey(activeShareKey);
             if (!item) return;
-            const titleToUse = item.displayTitle || item.title || (item.type === 'mazmoon' ? "Mazmoon" : "Fatwa");
+            const titleToUse = normalizeTextForDisplay(item.displayTitle || item.title || (item.type === 'mazmoon' ? "Mazmoon" : "Fatwa"));
             const shareUrl = getFatwaShareUrl(activeShareKey, item.type);
             try {
                 await navigator.share({
@@ -758,7 +779,7 @@
             if (!activeShareKey) return;
             const item = getTextItemByKey(activeShareKey);
             if (!item) return;
-            const titleToUse = item.displayTitle || item.title || (item.type === 'mazmoon' ? "mazmoon" : "fatwa");
+            const titleToUse = normalizeTextForDisplay(item.displayTitle || item.title || (item.type === 'mazmoon' ? "mazmoon" : "fatwa"));
             const content = formatFatwaPlainText(item, activeShareKey);
             const safeSlug = titleToUse
                 .replace(/[\\/:*?"<>|]+/g, "_")
@@ -782,9 +803,11 @@
             if (!item) return;
 
             const isMazmoon = item.type === 'mazmoon';
-            const titleToUse = item.displayTitle || item.title || (isMazmoon ? "Mazmoon" : "Fatwa");
+            const titleToUse = normalizeTextForDisplay(item.displayTitle || item.title || (isMazmoon ? "Mazmoon" : "Fatwa"));
             const muftiName = getMuftiNameForItem(item);
-            const combinedText = (item.answer || "") + (item.question || "");
+            const cleanQ = normalizeTextForDisplay(item.question || "");
+            const cleanA = normalizeTextForDisplay(item.answer || "");
+            const combinedText = cleanA + cleanQ;
             const hasUrduScript = /[\u0600-\u06FF]/.test(combinedText);
             const dir = (item.lang === "ur" || hasUrduScript) ? "rtl" : "ltr";
             const align = dir === "rtl" ? "right" : "left";
@@ -798,8 +821,8 @@
 
             const safeTitle = escapeHTML(titleToUse);
             const safeMufti = escapeHTML(muftiName);
-            const safeQ = escapeHTML(item.question || titleToUse);
-            const safeA = escapeHTML(item.answer || "");
+            const safeQ = escapeHTML(cleanQ || titleToUse);
+            const safeA = escapeHTML(cleanA);
             const docSub = isMazmoon ? "Official Mazmoon Document" : "Official Fatwa Document";
             const ansLabel = isMazmoon ? "Mazmoon / Tafseel" : "Jawab / Fatwa";
             const muftiBannerHTML = safeMufti ? `<div class="mufti-name">${safeMufti}</div>` : "";
@@ -882,14 +905,16 @@
             if (!item) return;
 
             const isMazmoon = item.type === 'mazmoon';
+            const cleanQ = normalizeTextForDisplay(item.question || "");
+            const cleanA = normalizeTextForDisplay(item.answer || "");
             const modal = document.getElementById("fatwa-modal");
             const card = document.getElementById("fatwa-modal-card");
-            const hasUrduScript = /[\u0600-\u06FF]/.test((item.answer || "") + (item.question || ""));
+            const hasUrduScript = /[\u0600-\u06FF]/.test(cleanA + cleanQ);
             const isRtl = (item.lang === "ur" || hasUrduScript);
             card.style.direction = isRtl ? "rtl" : "ltr";
             card.style.textAlign = isRtl ? "right" : "left";
 
-            document.getElementById("modal-fatwa-title").innerText = item.displayTitle || item.title || (isMazmoon ? "Mazmoon" : "Fatwa");
+            document.getElementById("modal-fatwa-title").innerText = normalizeTextForDisplay(item.displayTitle || item.title || (isMazmoon ? "Mazmoon" : "Fatwa"));
             document.getElementById("modal-fatwa-actions").innerHTML = buildFatwaActionButtonsHTML(item._key);
 
             const qWrap = document.getElementById("modal-question-wrap");
@@ -899,9 +924,9 @@
             } else {
                 qWrap.style.display = "block";
                 document.getElementById("modal-answer-label").innerText = "Jawab / Fatwa";
-                document.getElementById("modal-fatwa-question").innerText = item.question || item.displayTitle || item.title || "";
+                document.getElementById("modal-fatwa-question").innerText = cleanQ || normalizeTextForDisplay(item.displayTitle || item.title || "");
             }
-            document.getElementById("modal-fatwa-answer").innerText = item.answer || "";
+            document.getElementById("modal-fatwa-answer").innerText = cleanA;
             modal.style.display = "block";
         }
 
@@ -924,14 +949,16 @@
         }
 
         function buildCardHTML(item, fallbackKey) {
-            const hasUrduScript = /[\u0600-\u06FF]/.test((item.answer || "") + (item.question || ""));
+            const cleanQ = normalizeTextForDisplay(item.question || "");
+            const cleanA = normalizeTextForDisplay(item.answer || "");
+            const hasUrduScript = /[\u0600-\u06FF]/.test(cleanA + cleanQ);
             const isRtl = (item.lang === 'ur' || hasUrduScript);
             const rtlClass = isRtl ? 'rtl-card' : '';
-            const safeTitle = escapeHTML(item.displayTitle || item.title);
+            const safeTitle = escapeHTML(normalizeTextForDisplay(item.displayTitle || item.title));
             const itemKey = item.id || fallbackKey;
 
             if (item.type === 'fatwa') {
-                const rawText = item.answer || item.question || "";
+                const rawText = cleanA || cleanQ || "";
                 const snippet = escapeHTML(rawText.slice(0, 120));
                 const suffix = rawText.length > 120 ? "..." : "";
                 return `
@@ -950,7 +977,7 @@
             }
 
             if (item.type === 'mazmoon') {
-                const rawText = item.answer || item.question || "";
+                const rawText = cleanA || cleanQ || "";
                 const snippet = escapeHTML(rawText.slice(0, 120));
                 const suffix = rawText.length > 120 ? "..." : "";
                 return `
