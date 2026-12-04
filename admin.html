@@ -211,11 +211,14 @@
 
     <hr style="margin: 20px 0;">
 
-    <h3>Backup Code (Optional — Agar index.html mein fallback rakhna ho)</h3>
+    <h3>Backup Code (Optional — Agar fallback-data.js update karna ho)</h3>
     <div class="form-group" style="margin-top: 10px;">
         <textarea id="export-code-box" rows="6" readonly onclick="this.select()"></textarea>
     </div>
-    <button class="btn" style="background-color: #2563eb;" onclick="copyCode()">Code Copy Karein</button>
+    <div class="btn-row-2">
+        <button type="button" class="btn" style="background-color: #0b5e2e;" onclick="downloadFallbackFile()">fallback-data.js Download Karein</button>
+        <button type="button" class="btn" style="background-color: #2563eb;" onclick="copyCode()">Code Copy Karein</button>
+    </div>
 
     <hr style="margin: 20px 0;">
 
@@ -318,6 +321,15 @@
             .replace(/'/g, "&#39;");
     }
 
+    function cleanContentText(str) {
+        if (!str) return "";
+        return String(str)
+            .replace(/\r\n/g, "\n")
+            .replace(/#{2,}/g, "")
+            .replace(/\n{3,}/g, "\n\n")
+            .trim();
+    }
+
     function parseOptionalNum(val) {
         if (val === "" || val === null || val === undefined) return null;
         const n = Number(val);
@@ -416,8 +428,8 @@
         const normalized = {
             logoUrl: (nextCfg.logoUrl || "").trim(),
             logoEnabled: Boolean(nextCfg.logoEnabled && (nextCfg.logoUrl || "").trim()),
-            introText: (nextCfg.introText || "").trim(),
-            introEnabled: Boolean(nextCfg.introEnabled && (nextCfg.introText || "").trim())
+            introText: cleanContentText(nextCfg.introText || ""),
+            introEnabled: Boolean(nextCfg.introEnabled && cleanContentText(nextCfg.introText || ""))
         };
 
         if (typeof window.firestoreSaveSiteConfig === "function") {
@@ -566,26 +578,67 @@
         }
     }
 
-    function updateExportBox(items) {
+    function buildFallbackCodeString(items) {
         let codeStr = "const FALLBACK_DATA = [\n";
-        items.forEach(item => {
+        (Array.isArray(items) ? items : []).forEach(item => {
             const lang = item.lang || "hi";
-            const safeTitle = (item.title || "").replace(/'/g, "\\'");
-            const numPart = (item.num !== null && item.num !== undefined && item.num !== "") ? `num: ${Number(item.num)}, ` : "";
+            const safeTitle = JSON.stringify(cleanContentText(item.title || ""));
+            const numPart = (item.num !== null && item.num !== undefined && item.num !== "")
+                ? `num: ${Number(item.num)}, `
+                : "";
+
             if (item.type === "fatwa") {
-                const safeQ = (item.question || "").replace(/'/g, "\\'").replace(/\n/g, "\\n");
-                const safeA = (item.answer || "").replace(/'/g, "\\'").replace(/\n/g, "\\n");
-                codeStr += `    { ${numPart}lang: '${lang}', type: 'fatwa', title: '${safeTitle}', question: '${safeQ}', answer: '${safeA}' },\n`;
+                const safeQ = JSON.stringify(cleanContentText(item.question || ""));
+                const safeA = JSON.stringify(cleanContentText(item.answer || ""));
+                codeStr += `    { ${numPart}lang: ${JSON.stringify(lang)}, type: 'fatwa', title: ${safeTitle}, question: ${safeQ}, answer: ${safeA} },\n`;
             } else if (item.type === "mazmoon") {
-                const safeA = (item.answer || "").replace(/'/g, "\\'").replace(/\n/g, "\\n");
-                codeStr += `    { ${numPart}lang: '${lang}', type: 'mazmoon', title: '${safeTitle}', answer: '${safeA}' },\n`;
+                const safeA = JSON.stringify(cleanContentText(item.answer || ""));
+                codeStr += `    { ${numPart}lang: ${JSON.stringify(lang)}, type: 'mazmoon', title: ${safeTitle}, answer: ${safeA} },\n`;
             } else {
-                const safeUrl = (item.url || "").replace(/'/g, "\\'");
-                codeStr += `    { ${numPart}lang: '${lang}', type: '${item.type}', title: '${safeTitle}', url: '${safeUrl}' },\n`;
+                const safeUrl = JSON.stringify((item.url || "").trim());
+                codeStr += `    { ${numPart}lang: ${JSON.stringify(lang)}, type: ${JSON.stringify(item.type)}, title: ${safeTitle}, url: ${safeUrl} },\n`;
             }
         });
         codeStr += "];";
-        document.getElementById('export-code-box').value = codeStr;
+        return codeStr;
+    }
+
+    function updateExportBox(items) {
+        const box = document.getElementById('export-code-box');
+        if (!box) return;
+        box.value = buildFallbackCodeString(items);
+    }
+
+    function downloadFallbackFile() {
+        const sourceItems = currentAdminItems.length > 0 ? currentAdminItems : getLocalItems();
+        const boxEl = document.getElementById("export-code-box");
+        const content = sourceItems.length > 0
+            ? buildFallbackCodeString(sourceItems)
+            : (boxEl ? boxEl.value : "");
+
+        if (boxEl && content) {
+            boxEl.value = content;
+        }
+
+        if (!content.trim()) {
+            alert("Download karne ke liye backup code khali hai.");
+            return;
+        }
+        try {
+            const blob = new Blob(["\uFEFF" + content], { type: "application/javascript;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "fallback-data.js";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1200);
+            setStatus("✓ fallback-data.js file download shuru ho gayi hai!", "#16a34a");
+        } catch (err) {
+            console.error("File download error:", err);
+            alert("File download nahi ho saki.");
+        }
     }
 
     function openEditItemModal(index, docId) {
@@ -641,10 +694,10 @@
         const existing = currentAdminItems[editingItemIndex];
         const nextNum = parseOptionalNum(document.getElementById('edit-item-num').value);
         const nextLang = document.getElementById('edit-item-lang').value;
-        const nextTitle = document.getElementById('edit-item-title').value.trim();
+        const nextTitle = cleanContentText(document.getElementById('edit-item-title').value);
         const nextUrl = document.getElementById('edit-item-url').value.trim();
-        const nextQuestion = document.getElementById('edit-item-question').value.trim();
-        const nextAnswer = document.getElementById('edit-item-answer').value.trim();
+        const nextQuestion = cleanContentText(document.getElementById('edit-item-question').value);
+        const nextAnswer = cleanContentText(document.getElementById('edit-item-answer').value);
 
         if (!nextTitle) {
             alert("Kripya Title zaroor likhein!");
@@ -851,11 +904,11 @@
         const lang = document.getElementById('item-lang').value;
         const type = document.getElementById('item-type').value;
         const num = parseOptionalNum(document.getElementById('item-num')?.value);
-        const title = document.getElementById('item-title').value.trim();
+        const title = cleanContentText(document.getElementById('item-title').value);
         const url = document.getElementById('item-url-input').value.trim();
-        const question = document.getElementById('item-question').value.trim();
-        const answer = document.getElementById('item-answer').value.trim();
-        const mazmoonText = document.getElementById('item-mazmoon').value.trim();
+        const question = cleanContentText(document.getElementById('item-question').value);
+        const answer = cleanContentText(document.getElementById('item-answer').value);
+        const mazmoonText = cleanContentText(document.getElementById('item-mazmoon').value);
 
         if (!title) {
             alert("Kripya Title zaroor likhein!");
@@ -920,12 +973,40 @@
         setStatus("Item list se hat gaya!", "#16a34a");
     }
 
-    function copyCode() {
+    async function copyCode() {
         const copyText = document.getElementById("export-code-box");
+        const sourceItems = currentAdminItems.length > 0 ? currentAdminItems : getLocalItems();
+        const val = sourceItems.length > 0
+            ? buildFallbackCodeString(sourceItems)
+            : (copyText ? copyText.value : "");
+
+        if (copyText && val) {
+            copyText.value = val;
+        }
+        if (!val) return;
+
+        if (navigator.clipboard && window.isSecureContext && typeof navigator.clipboard.writeText === "function") {
+            try {
+                await navigator.clipboard.writeText(val);
+                alert("Backup code copy ho gaya!");
+                return;
+            } catch (_) {}
+        }
+
         copyText.select();
-        copyText.setSelectionRange(0, 99999);
-        navigator.clipboard.writeText(copyText.value);
-        alert("Backup code copy ho gaya!");
+        copyText.setSelectionRange(0, val.length);
+        let ok = false;
+        try {
+            ok = document.execCommand("copy");
+        } catch (_) {
+            ok = false;
+        }
+
+        if (ok) {
+            alert("Backup code copy ho gaya!");
+        } else {
+            alert("Bada code hone ke karan clipboard block hai; 'fallback-data.js Download Karein' button ka istemal karein.");
+        }
     }
 
     window.addEventListener("DOMContentLoaded", function() {
