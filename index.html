@@ -150,6 +150,7 @@
         <div id="tab-fatwa" class="nav-tab inactive" onclick="switchSection('fatwa')">Fatwe <span id="tab-count-fatwa" class="tab-count">0</span></div>
         <div id="tab-hindi-fatwa" class="nav-tab inactive" onclick="openHindiFatwa()">Hindi Fatwa <span id="tab-count-hindi-fatwa" class="tab-count">0</span></div>
         <div id="tab-mazmoon" class="nav-tab inactive" onclick="switchSection('mazmoon')">Mazmoon <span id="tab-count-mazmoon" class="tab-count">0</span></div>
+        <div id="tab-gujarati-mazmoon" class="nav-tab inactive" onclick="openGujaratiMazmoon()">Gujarati Mazmoon <span id="tab-count-gujarati-mazmoon" class="tab-count">0</span></div>
         <div id="tab-sawaal" class="nav-tab inactive" onclick="switchSection('sawaal')">Fatwa / Sawaal</div>
     </div>
 
@@ -159,7 +160,7 @@
             <input type="text" id="search-input" placeholder="Gujarati, Hindi, Urdu mein search karein..." oninput="handleSearch(this.value)">
             <div class="lang-filters">
                 <button type="button" class="lang-btn active" data-lang="all" onclick="setLangFilter('all')">Sabhi Bhasha</button>
-                <button type="button" class="lang-btn" data-lang="gu" onclick="setLangFilter('gu')">ગુજરાતી</button>
+                <button type="button" id="lang-btn-gu" class="lang-btn" data-lang="gu" onclick="setLangFilter('gu')">ગુજરાતી</button>
                 <button type="button" id="lang-btn-hi" class="lang-btn" data-lang="hi" onclick="setLangFilter('hi')">हिन्दी</button>
                 <button type="button" class="lang-btn" data-lang="ur" onclick="setLangFilter('ur')">اردو</button>
             </div>
@@ -322,6 +323,7 @@
         let currentTab = "pdf";
         let currentLang = "all";
         let isHindiFatwaMode = false;
+        let isGujaratiMazmoonMode = false;
         let searchQuery = "";
         let activeShareKey = null;
         let currentSiteConfig = {
@@ -398,6 +400,7 @@
                     isIntroExpanded = false;
                     sectionIntroText.classList.add("collapsed");
                     if (introToggleBtn) {
+                        introToggleBtn.innerText = "Read More";
                         introToggleBtn.style.display = "none";
                     }
                     sectionIntroBox.style.display = "none";
@@ -409,12 +412,19 @@
             applySiteBrandingToDOM(cfg);
         };
 
-        function getManualNum(item, useHindiFatwaSeries = false) {
+        function getManualNum(item, useHindiFatwaSeries = false, useGujaratiMazmoonSeries = false) {
             if (useHindiFatwaSeries) {
                 const rawHindi = item && (item.hindiFatwaNum !== undefined ? item.hindiFatwaNum : (item.hindiNum !== undefined ? item.hindiNum : item.hindi_num));
                 if (rawHindi !== "" && rawHindi !== null && rawHindi !== undefined) {
                     const hn = Number(rawHindi);
                     if (Number.isFinite(hn)) return hn;
+                }
+            }
+            if (useGujaratiMazmoonSeries) {
+                const rawGujarati = item && (item.gujaratiMazmoonNum !== undefined ? item.gujaratiMazmoonNum : (item.gujaratiNum !== undefined ? item.gujaratiNum : item.gujarati_num));
+                if (rawGujarati !== "" && rawGujarati !== null && rawGujarati !== undefined) {
+                    const gn = Number(rawGujarati);
+                    if (Number.isFinite(gn)) return gn;
                 }
             }
             const raw = item && (item.num !== undefined ? item.num : (item.number !== undefined ? item.number : item.serialNo));
@@ -433,16 +443,27 @@
             const hindiFatwaTotal = activeItems.filter(it => it && it.type === "fatwa" && (it.lang || "hi") === "hi").length;
             const hindiCountEl = document.getElementById("tab-count-hindi-fatwa");
             if (hindiCountEl) hindiCountEl.innerText = String(hindiFatwaTotal);
+
+            const gujaratiMazmoonTotal = activeItems.filter(it => it && it.type === "mazmoon" && (it.lang || "hi") === "gu").length;
+            const gujaratiCountEl = document.getElementById("tab-count-gujarati-mazmoon");
+            if (gujaratiCountEl) gujaratiCountEl.innerText = String(gujaratiMazmoonTotal);
         }
 
         function updateHindiFilterButtonVisibility() {
             const hiBtn = document.getElementById("lang-btn-hi");
-            if (!hiBtn) return;
-            const hideInFatwaSection = (currentTab === "fatwa" && !isHindiFatwaMode);
-            hiBtn.style.display = hideInFatwaSection ? "none" : "inline-block";
+            if (hiBtn) {
+                const hideInFatwaSection = (currentTab === "fatwa" && !isHindiFatwaMode);
+                hiBtn.style.display = hideInFatwaSection ? "none" : "inline-block";
+            }
+
+            const guBtn = document.getElementById("lang-btn-gu");
+            if (guBtn) {
+                const hideInMazmoonSection = (currentTab === "mazmoon" && !isGujaratiMazmoonMode);
+                guBtn.style.display = hideInMazmoonSection ? "none" : "inline-block";
+            }
         }
 
-        function getIndexedItems(useHindiFatwaSeries = false) {
+        function getIndexedItems(useHindiFatwaSeries = false, useGujaratiMazmoonSeries = false) {
             const fb = getFallbackDataSafe();
             const sourceList = (activeItems && activeItems.length > 0) ? activeItems : fb;
             const groupCounters = {};
@@ -452,12 +473,17 @@
                 const itemType = item.type || "item";
                 const itemLang = item.lang || "hi";
                 const isHindiFatwaItem = (itemType === "fatwa" && itemLang === "hi");
-                const groupKey = (useHindiFatwaSeries && isHindiFatwaItem)
-                    ? "hindi_fatwa_series_from_1"
-                    : `${itemType}__${itemLang}`;
+                const isGujaratiMazmoonItem = (itemType === "mazmoon" && itemLang === "gu");
+
+                let groupKey = `${itemType}__${itemLang}`;
+                if (useHindiFatwaSeries && isHindiFatwaItem) {
+                    groupKey = "hindi_fatwa_series_from_1";
+                } else if (useGujaratiMazmoonSeries && isGujaratiMazmoonItem) {
+                    groupKey = "gujarati_mazmoon_series_from_1";
+                }
                 groupCounters[groupKey] = (groupCounters[groupKey] || 0) + 1;
 
-                const manualNum = getManualNum(item, useHindiFatwaSeries && isHindiFatwaItem);
+                const manualNum = getManualNum(item, useHindiFatwaSeries && isHindiFatwaItem, useGujaratiMazmoonSeries && isGujaratiMazmoonItem);
                 const finalNum = manualNum !== null ? manualNum : groupCounters[groupKey];
                 let displayTitle = normalizeTextForDisplay(item.title || "");
 
@@ -523,11 +549,19 @@
             document.getElementById("header-socials").innerHTML = markup;
         }
 
-        function switchSection(sectionName, isHindiFatwaButton = false) {
+        function switchSection(sectionName, isHindiFatwaButton = false, isGujaratiMazmoonButton = false) {
             currentTab = sectionName;
             isHindiFatwaMode = Boolean(sectionName === 'fatwa' && isHindiFatwaButton);
+            isGujaratiMazmoonMode = Boolean(sectionName === 'mazmoon' && isGujaratiMazmoonButton);
 
             if (sectionName === 'fatwa' && !isHindiFatwaButton && currentLang === 'hi') {
+                currentLang = 'all';
+                document.querySelectorAll(".lang-btn").forEach(btn => {
+                    btn.classList.toggle("active", btn.dataset.lang === "all");
+                });
+            }
+
+            if (sectionName === 'mazmoon' && !isGujaratiMazmoonButton && currentLang === 'gu') {
                 currentLang = 'all';
                 document.querySelectorAll(".lang-btn").forEach(btn => {
                     btn.classList.toggle("active", btn.dataset.lang === "all");
@@ -537,7 +571,14 @@
             ['pdf', 'telegram', 'video', 'fatwa', 'mazmoon', 'sawaal'].forEach(sec => {
                 const tabEl = document.getElementById('tab-' + sec);
                 if (tabEl) {
-                    const isActive = (sec === sectionName) && !isHindiFatwaMode;
+                    let isActive = false;
+                    if (sec === 'fatwa' && sectionName === 'fatwa') {
+                        isActive = !isHindiFatwaMode;
+                    } else if (sec === 'mazmoon' && sectionName === 'mazmoon') {
+                        isActive = !isGujaratiMazmoonMode;
+                    } else {
+                        isActive = (sec === sectionName);
+                    }
                     tabEl.className = isActive ? "nav-tab active" : "nav-tab inactive";
                 }
             });
@@ -545,6 +586,11 @@
             const hindiFatwaTabEl = document.getElementById('tab-hindi-fatwa');
             if (hindiFatwaTabEl) {
                 hindiFatwaTabEl.className = isHindiFatwaMode ? "nav-tab active" : "nav-tab inactive";
+            }
+
+            const gujaratiMazmoonTabEl = document.getElementById('tab-gujarati-mazmoon');
+            if (gujaratiMazmoonTabEl) {
+                gujaratiMazmoonTabEl.className = isGujaratiMazmoonMode ? "nav-tab active" : "nav-tab inactive";
             }
 
             updateHindiFilterButtonVisibility();
@@ -574,6 +620,13 @@
                 const fatwaTabEl = document.getElementById('tab-fatwa');
                 if (fatwaTabEl && currentTab === "fatwa") fatwaTabEl.className = "nav-tab active";
             }
+            if (isGujaratiMazmoonMode && !(currentTab === "mazmoon" && langCode === "gu")) {
+                isGujaratiMazmoonMode = false;
+                const gujaratiMazmoonTabEl = document.getElementById('tab-gujarati-mazmoon');
+                if (gujaratiMazmoonTabEl) gujaratiMazmoonTabEl.className = "nav-tab inactive";
+                const mazmoonTabEl = document.getElementById('tab-mazmoon');
+                if (mazmoonTabEl && currentTab === "mazmoon") mazmoonTabEl.className = "nav-tab active";
+            }
             updateHindiFilterButtonVisibility();
             document.querySelectorAll(".lang-btn").forEach(btn => {
                 btn.classList.toggle("active", btn.dataset.lang === langCode);
@@ -588,7 +641,15 @@
             document.querySelectorAll(".lang-btn").forEach(btn => {
                 btn.classList.toggle("active", btn.dataset.lang === "hi");
             });
-            switchSection("fatwa", true);
+            switchSection("fatwa", true, false);
+        }
+
+        function openGujaratiMazmoon() {
+            currentLang = "gu";
+            document.querySelectorAll(".lang-btn").forEach(btn => {
+                btn.classList.toggle("active", btn.dataset.lang === "gu");
+            });
+            switchSection("mazmoon", false, true);
         }
 
         function handleSearch(val) {
@@ -627,7 +688,8 @@
         // --- Fatwa & Mazmoon Copy, Direct App Share & PDF/Download Helpers ---
         function getTextItemByKey(itemKey) {
             const useHindiSeries = Boolean(isHindiFatwaMode && currentTab === "fatwa" && currentLang === "hi");
-            const indexed = getIndexedItems(useHindiSeries);
+            const useGujaratiSeries = Boolean(isGujaratiMazmoonMode && currentTab === "mazmoon" && currentLang === "gu");
+            const indexed = getIndexedItems(useHindiSeries, useGujaratiSeries);
             return indexed.find(x => String(x._key) === String(itemKey) && (x.type === 'fatwa' || x.type === 'mazmoon')) || null;
         }
 
@@ -1027,7 +1089,8 @@
         function loadFilteredContent() {
             const listContainer = document.getElementById('content-list');
             const useHindiSeries = Boolean(isHindiFatwaMode && currentTab === "fatwa" && currentLang === "hi");
-            const byType = getIndexedItems(useHindiSeries)
+            const useGujaratiSeries = Boolean(isGujaratiMazmoonMode && currentTab === "mazmoon" && currentLang === "gu");
+            const byType = getIndexedItems(useHindiSeries, useGujaratiSeries)
                 .filter(item => item.type === currentTab);
             const langsToRender = currentLang === "all" ? ["gu", "hi", "ur"] : [currentLang];
 
@@ -1182,6 +1245,7 @@
                             id: d.id,
                             num: data.num ?? data.number ?? null,
                             hindiFatwaNum: data.hindiFatwaNum ?? data.hindiNum ?? data.hindi_num ?? null,
+                            gujaratiMazmoonNum: data.gujaratiMazmoonNum ?? data.gujaratiNum ?? data.gujarati_num ?? null,
                             lang: data.lang || "hi",
                             type: data.type,
                             title: data.title,
