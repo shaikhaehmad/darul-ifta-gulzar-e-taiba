@@ -63,6 +63,7 @@
 
         .badge-fatwa { font-size: 11px; padding: 3px 8px; border-radius: 5px; font-weight: bold; background-color: #dcfce7; color: #166534; display: inline-block; }
         .badge-mazmoon { font-size: 11px; padding: 3px 8px; border-radius: 5px; font-weight: bold; background-color: #ede9fe; color: #5b21b6; display: inline-block; }
+        .badge-tahqeeqat { font-size: 11px; padding: 3px 8px; border-radius: 5px; font-weight: bold; background-color: #fef3c7; color: #92400e; display: inline-block; }
         .badge-pdf { font-size: 11px; padding: 3px 8px; border-radius: 5px; font-weight: bold; background-color: #e0f2fe; color: #0369a1; display: inline-block; }
         .badge-tele { font-size: 11px; padding: 3px 8px; border-radius: 5px; font-weight: bold; background-color: #fef3c7; color: #92400e; display: inline-block; }
         .badge-video { font-size: 11px; padding: 3px 8px; border-radius: 5px; font-weight: bold; background-color: #fee2e2; color: #991b1b; display: inline-block; }
@@ -71,7 +72,7 @@
         .btn-view { background: linear-gradient(135deg, #0f5132, #157347); color: #ffffff; text-decoration: none; border: none; cursor: pointer; padding: 9px 14px; border-radius: 8px; font-size: 13px; font-weight: bold; text-align: center; white-space: nowrap; box-shadow: 0 2px 4px rgba(15,81,50,0.2); transition: transform 0.12s ease, opacity 0.15s ease; }
         .btn-view:hover { opacity: 0.94; transform: translateY(-1px); }
 
-        /* 3-Option Fatwa / Mazmoon Buttons (Copy, Share, Download) */
+        /* 3-Option Fatwa / Mazmoon / Tahqeeqat Buttons (Copy, Share, Download) */
         .fatwa-3btn-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
         .f-btn { border: 1px solid transparent; cursor: pointer; padding: 7px 6px; border-radius: 8px; font-size: 11.5px; font-weight: bold; display: inline-flex; align-items: center; justify-content: center; gap: 3px; white-space: nowrap; box-shadow: 0 1px 2px rgba(15,23,42,0.06); transition: transform 0.12s ease, filter 0.15s ease; }
         .f-btn:hover { filter: brightness(0.97); transform: translateY(-1px); }
@@ -106,7 +107,7 @@
         .form-group input, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 14px; background-color: #f8fafc; }
         .btn-submit { background-color: #0f5132; color: #ffffff; border: none; padding: 11px; width: 100%; border-radius: 7px; font-weight: bold; cursor: pointer; font-size: 15px; }
 
-        /* Direct Fatwa / Mazmoon Text Reader Modal */
+        /* Direct Fatwa / Mazmoon / Tahqeeqat Text Reader Modal */
         .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); z-index: 999; padding: 16px; overflow-y: auto; }
         .modal-card { background: #ffffff; max-width: 680px; margin: 30px auto; border-radius: 12px; padding: 22px; box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
         .modal-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; border-bottom: 2px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 14px; }
@@ -151,6 +152,8 @@
         <div id="tab-hindi-fatwa" class="nav-tab inactive" onclick="openHindiFatwa()">Hindi Fatwa <span id="tab-count-hindi-fatwa" class="tab-count">0</span></div>
         <div id="tab-mazmoon" class="nav-tab inactive" onclick="switchSection('mazmoon')">Mazmoon <span id="tab-count-mazmoon" class="tab-count">0</span></div>
         <div id="tab-gujarati-mazmoon" class="nav-tab inactive" onclick="openGujaratiMazmoon()">Gujarati Mazmoon <span id="tab-count-gujarati-mazmoon" class="tab-count">0</span></div>
+        <div id="tab-tahqeeqat" class="nav-tab inactive" onclick="switchSection('tahqeeqat')">Tahqeeqat
+ <span id="tab-count-tahqeeqat" class="tab-count">0</span></div>
         <div id="tab-sawaal" class="nav-tab inactive" onclick="switchSection('sawaal')">Fatwa / Sawaal</div>
     </div>
 
@@ -162,7 +165,7 @@
                 <button type="button" class="lang-btn active" data-lang="all" onclick="setLangFilter('all')">Sabhi Bhasha</button>
                 <button type="button" id="lang-btn-gu" class="lang-btn" data-lang="gu" onclick="setLangFilter('gu')">ગુજરાતી</button>
                 <button type="button" id="lang-btn-hi" class="lang-btn" data-lang="hi" onclick="setLangFilter('hi')">हिन्दी</button>
-                <button type="button" class="lang-btn" data-lang="ur" onclick="setLangFilter('ur')">اردو</button>
+                <button type="button" id="lang-btn-ur" class="lang-btn" data-lang="ur" onclick="setLangFilter('ur')">اردو</button>
             </div>
         </div>
 
@@ -199,7 +202,7 @@
         </div>
     </div>
 
-    <!-- Direct Fatwa / Mazmoon Text Reader Modal -->
+    <!-- Direct Fatwa / Mazmoon / Tahqeeqat Text Reader Modal -->
     <div id="fatwa-modal" class="modal-backdrop" onclick="closeFatwaModal(event)">
         <div class="modal-card" id="fatwa-modal-card">
             <div class="modal-header">
@@ -249,6 +252,10 @@
         const MUFTI_SAHAB_NAME = "Mufti Abu Ahmad Muhammad Raza Noori Qadri Hanafi Popularly Known as M. J. Akbari";
         const DARUL_IFTA_EMAIL = "gulzaretaibah284@gmail.com";
 
+        function isTextArticleType(type) {
+            return type === "fatwa" || type === "mazmoon" || type === "tahqeeqat";
+        }
+
         function normalizeTextForDisplay(str) {
             if (!str) return "";
             return String(str)
@@ -274,7 +281,7 @@
             if (!Array.isArray(items)) return [];
             return items.map(item => {
                 if (!item || typeof item !== "object") return item;
-                if (item.type === "fatwa" || item.type === "mazmoon") {
+                if (isTextArticleType(item.type)) {
                     const existingMufti = item.mufti || item.muftiName || item.mufti_name;
                     return {
                         ...item,
@@ -312,9 +319,9 @@
         }
 
         const LANG_TITLES = {
-            gu: "ગુજરાતી Kitabein / Bayanat / Fatwe / Mazmoon",
-            hi: "हिन्दी Kitabein / Bayanat / Fatwe / Mazmoon",
-            ur: "اردو Kitabein / Bayanat / Fatwe / Mazmoon"
+            gu: "ગુજરાતી Kitabein / Bayanat / Fatwe / Mazmoon / Tahqeeqat",
+            hi: "हिन्दी Kitabein / Bayanat / Fatwe / Mazmoon / Tahqeeqat",
+            ur: "اردو Kitabein / Bayanat / Fatwe / Mazmoon / Tahqeeqat"
         };
 
         const SITE_CONFIG_STORAGE_KEY = "darul_ifta_site_config";
@@ -434,7 +441,7 @@
         }
 
         function updateTotalsDisplay() {
-            const types = ["pdf", "telegram", "video", "fatwa", "mazmoon"];
+            const types = ["pdf", "telegram", "video", "fatwa", "mazmoon", "tahqeeqat"];
             types.forEach(type => {
                 const total = activeItems.filter(it => it && it.type === type).length;
                 const el = document.getElementById("tab-count-" + type);
@@ -490,6 +497,7 @@
                 const prefixMap = {
                     fatwa: "Fatva no.",
                     mazmoon: "Mazmoon no.",
+                    tahqeeqat: "Tahqeeqat no.",
                     pdf: "Kitab no.",
                     telegram: "Telegram no.",
                     video: "Bayan no."
@@ -500,7 +508,7 @@
                     displayTitle = `${prefix} ${finalNum} - ${cleanTitle || displayTitle.trim()}`;
                 }
 
-                const resolvedMufti = (item.type === "fatwa" || item.type === "mazmoon")
+                const resolvedMufti = isTextArticleType(item.type)
                     ? getMuftiNameForItem(item)
                     : (item.mufti || "");
 
@@ -568,7 +576,7 @@
                 });
             }
 
-            ['pdf', 'telegram', 'video', 'fatwa', 'mazmoon', 'sawaal'].forEach(sec => {
+            ['pdf', 'telegram', 'video', 'fatwa', 'mazmoon', 'tahqeeqat', 'sawaal'].forEach(sec => {
                 const tabEl = document.getElementById('tab-' + sec);
                 if (tabEl) {
                     let isActive = false;
@@ -685,23 +693,29 @@
             return escapeHTML(str);
         }
 
-        // --- Fatwa & Mazmoon Copy, Direct App Share & PDF/Download Helpers ---
+        // --- Fatwa, Mazmoon & Tahqeeqat Copy, Direct App Share & PDF/Download Helpers ---
         function getTextItemByKey(itemKey) {
             const useHindiSeries = Boolean(isHindiFatwaMode && currentTab === "fatwa" && currentLang === "hi");
             const useGujaratiSeries = Boolean(isGujaratiMazmoonMode && currentTab === "mazmoon" && currentLang === "gu");
             const indexed = getIndexedItems(useHindiSeries, useGujaratiSeries);
-            return indexed.find(x => String(x._key) === String(itemKey) && (x.type === 'fatwa' || x.type === 'mazmoon')) || null;
+            return indexed.find(x => String(x._key) === String(itemKey) && isTextArticleType(x.type)) || null;
         }
 
         function getFatwaShareUrl(itemKey, itemType = 'fatwa') {
             const base = `${window.location.origin}${window.location.pathname}${window.location.search}`;
-            const prefix = itemType === 'mazmoon' ? 'mazmoon' : 'fatwa';
+            const prefix = isTextArticleType(itemType) ? itemType : 'fatwa';
             return `${base}#${prefix}=${encodeURIComponent(String(itemKey))}`;
         }
 
+        function getArticleDefaultLabel(itemType) {
+            if (itemType === 'mazmoon') return 'Mazmoon';
+            if (itemType === 'tahqeeqat') return 'Tahqeeqat';
+            return 'Fatwa';
+        }
+
         function formatFatwaPlainText(item, itemKey) {
-            const isMazmoon = item.type === 'mazmoon';
-            const titleToUse = normalizeTextForDisplay(item.displayTitle || item.title || (isMazmoon ? "Mazmoon" : "Fatwa"));
+            const isQuestionArticle = item.type === 'fatwa';
+            const titleToUse = normalizeTextForDisplay(item.displayTitle || item.title || getArticleDefaultLabel(item.type));
             const muftiName = getMuftiNameForItem(item);
             const cleanQ = normalizeTextForDisplay(item.question || "");
             const cleanA = normalizeTextForDisplay(item.answer || "");
@@ -709,11 +723,17 @@
             parts.push("دارالافتاء گلزار طیبہ");
             if (muftiName) parts.push(muftiName);
             if (titleToUse) parts.push(`عنوان: ${titleToUse}`);
-            if (!isMazmoon && cleanQ) {
+            if (isQuestionArticle && cleanQ) {
                 parts.push(`\n--- سوال / مسئلہ ---\n${cleanQ}`);
             }
             if (cleanA) {
-                parts.push(isMazmoon ? `\n--- مضمون ---\n${cleanA}` : `\n--- جواب / فتویٰ ---\n${cleanA}`);
+                if (item.type === 'mazmoon') {
+                    parts.push(`\n--- مضمون ---\n${cleanA}`);
+                } else if (item.type === 'tahqeeqat') {
+                    parts.push(`\n--- تحقیق ---\n${cleanA}`);
+                } else {
+                    parts.push(`\n--- جواب / فتویٰ ---\n${cleanA}`);
+                }
             }
             if (itemKey) {
                 parts.push(`\nلنک: ${getFatwaShareUrl(itemKey, item.type)}`);
@@ -772,7 +792,7 @@
             if (!item) return;
             activeShareKey = String(item._key);
 
-            const titleToUse = normalizeTextForDisplay(item.displayTitle || item.title || (item.type === 'mazmoon' ? "Mazmoon" : "Fatwa"));
+            const titleToUse = normalizeTextForDisplay(item.displayTitle || item.title || getArticleDefaultLabel(item.type));
             const shareUrl = getFatwaShareUrl(activeShareKey, item.type);
             const shareText = formatFatwaPlainText(item, activeShareKey);
             const waUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
@@ -826,7 +846,7 @@
             if (!activeShareKey || !navigator.share) return;
             const item = getTextItemByKey(activeShareKey);
             if (!item) return;
-            const titleToUse = normalizeTextForDisplay(item.displayTitle || item.title || (item.type === 'mazmoon' ? "Mazmoon" : "Fatwa"));
+            const titleToUse = normalizeTextForDisplay(item.displayTitle || item.title || getArticleDefaultLabel(item.type));
             const shareUrl = getFatwaShareUrl(activeShareKey, item.type);
             try {
                 await navigator.share({
@@ -841,7 +861,7 @@
             if (!activeShareKey) return;
             const item = getTextItemByKey(activeShareKey);
             if (!item) return;
-            const titleToUse = normalizeTextForDisplay(item.displayTitle || item.title || (item.type === 'mazmoon' ? "mazmoon" : "fatwa"));
+            const titleToUse = normalizeTextForDisplay(item.displayTitle || item.title || getArticleDefaultLabel(item.type).toLowerCase());
             const content = formatFatwaPlainText(item, activeShareKey);
             const safeSlug = titleToUse
                 .replace(/[\\/:*?"<>|]+/g, "_")
@@ -865,7 +885,9 @@
             if (!item) return;
 
             const isMazmoon = item.type === 'mazmoon';
-            const titleToUse = normalizeTextForDisplay(item.displayTitle || item.title || (isMazmoon ? "Mazmoon" : "Fatwa"));
+            const isTahqeeqat = item.type === 'tahqeeqat';
+            const hideQuestionBox = isMazmoon || isTahqeeqat;
+            const titleToUse = normalizeTextForDisplay(item.displayTitle || item.title || getArticleDefaultLabel(item.type));
             const muftiName = getMuftiNameForItem(item);
             const cleanQ = normalizeTextForDisplay(item.question || "");
             const cleanA = normalizeTextForDisplay(item.answer || "");
@@ -885,10 +907,14 @@
             const safeMufti = escapeHTML(muftiName);
             const safeQ = escapeHTML(cleanQ || titleToUse);
             const safeA = escapeHTML(cleanA);
-            const docSub = isMazmoon ? "Official Mazmoon Document" : "Official Fatwa Document";
-            const ansLabel = isMazmoon ? "Mazmoon / Tafseel" : "Jawab / Fatwa";
+            const docSub = isMazmoon
+                ? "Official Mazmoon Document"
+                : (isTahqeeqat ? "Official Tahqeeqat Document" : "Official Fatwa Document");
+            const ansLabel = isMazmoon
+                ? "Mazmoon / Tafseel"
+                : (isTahqeeqat ? "Tahqeeqat / Tafseel" : "Jawab / Fatwa");
             const muftiBannerHTML = safeMufti ? `<div class="mufti-name">${safeMufti}</div>` : "";
-            const qBoxHTML = isMazmoon ? "" : `
+            const qBoxHTML = hideQuestionBox ? "" : `
     <div class="box-q">
       <div class="lbl">Sawal / Masla</div>
       <div class="body-txt">${safeQ}</div>
@@ -967,6 +993,8 @@
             if (!item) return;
 
             const isMazmoon = item.type === 'mazmoon';
+            const isTahqeeqat = item.type === 'tahqeeqat';
+            const hideQuestionBox = isMazmoon || isTahqeeqat;
             const cleanQ = normalizeTextForDisplay(item.question || "");
             const cleanA = normalizeTextForDisplay(item.answer || "");
             const modal = document.getElementById("fatwa-modal");
@@ -976,13 +1004,13 @@
             card.style.direction = isRtl ? "rtl" : "ltr";
             card.style.textAlign = isRtl ? "right" : "left";
 
-            document.getElementById("modal-fatwa-title").innerText = normalizeTextForDisplay(item.displayTitle || item.title || (isMazmoon ? "Mazmoon" : "Fatwa"));
+            document.getElementById("modal-fatwa-title").innerText = normalizeTextForDisplay(item.displayTitle || item.title || getArticleDefaultLabel(item.type));
             document.getElementById("modal-fatwa-actions").innerHTML = buildFatwaActionButtonsHTML(item._key);
 
             const qWrap = document.getElementById("modal-question-wrap");
-            if (isMazmoon) {
+            if (hideQuestionBox) {
                 qWrap.style.display = "none";
-                document.getElementById("modal-answer-label").innerText = "Mazmoon / Tafseel";
+                document.getElementById("modal-answer-label").innerText = isTahqeeqat ? "Tahqeeqat / Tafseel" : "Mazmoon / Tafseel";
             } else {
                 qWrap.style.display = "block";
                 document.getElementById("modal-answer-label").innerText = "Jawab / Fatwa";
@@ -1000,7 +1028,7 @@
 
         function openFatwaFromHashIfPresent() {
             const hash = window.location.hash || "";
-            const match = hash.match(/^#(fatwa|mazmoon)=(.+)$/);
+            const match = hash.match(/^#(fatwa|mazmoon|tahqeeqat)=(.+)$/);
             if (!match) return;
             const targetSection = match[1];
             const targetKey = decodeURIComponent(match[2]);
@@ -1051,6 +1079,25 @@
                         </div>
                         <div class="card-actions">
                             <button type="button" class="btn-view" onclick="openFatwaModalById('${escapeAttr(itemKey)}')">Mazmoon Padhein</button>
+                            ${buildFatwaActionButtonsHTML(itemKey)}
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (item.type === 'tahqeeqat') {
+                const rawText = cleanA || cleanQ || "";
+                const snippet = escapeHTML(rawText.slice(0, 120));
+                const suffix = rawText.length > 120 ? "..." : "";
+                return `
+                    <div class="card ${rtlClass}">
+                        <div class="card-info">
+                            <h3>${safeTitle}</h3>
+                            <span class="badge-tahqeeqat">तहकीकात</span>
+                            <p class="card-preview">${snippet}${suffix}</p>
+                        </div>
+                        <div class="card-actions">
+                            <button type="button" class="btn-view" onclick="openFatwaModalById('${escapeAttr(itemKey)}')">तहकीकात पढ़ें</button>
                             ${buildFatwaActionButtonsHTML(itemKey)}
                         </div>
                     </div>
@@ -1238,8 +1285,8 @@
                 snap.forEach(d => {
                     const data = d.data();
                     if (!data || !data.type || !data.title) return;
-                    const isTextItem = (data.type === "fatwa" || data.type === "mazmoon") && data.answer;
-                    const isLinkItem = data.type !== "fatwa" && data.type !== "mazmoon" && data.url;
+                    const isTextItem = (data.type === "fatwa" || data.type === "mazmoon" || data.type === "tahqeeqat") && data.answer;
+                    const isLinkItem = data.type !== "fatwa" && data.type !== "mazmoon" && data.type !== "tahqeeqat" && data.url;
                     if (isTextItem || isLinkItem) {
                         docsData.push({
                             id: d.id,
