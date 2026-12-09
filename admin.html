@@ -31,6 +31,7 @@
         .badge-fatwa { background: #dcfce7; color: #166534; }
         .badge-mazmoon { background: #e0f2fe; color: #075985; }
         .badge-tahqeeqat { background: #fef3c7; color: #92400e; }
+        .badge-khitab { background: #fce7f3; color: #9d174d; }
         .badge-pdf { background: #fef3c7; color: #92400e; }
         .badge-telegram { background: #ede9fe; color: #5b21b6; }
         .badge-video { background: #ffe4e6; color: #9f1239; }
@@ -156,6 +157,7 @@
                 <option value="fatwa">Fatwa (Direct Text — Bina PDF / Link)</option>
                 <option value="mazmoon">Mazmoon (Direct Text — Bina PDF / Link)</option>
                 <option value="tahqeeqat">तहकीकात (Direct Text — Bina PDF / Link)</option>
+                <option value="khitab">Khitab (Direct Text — Bina PDF / Link)</option>
             </select>
         </div>
 
@@ -199,6 +201,13 @@
             </div>
         </div>
 
+        <div id="khitab-fields" style="display: none;">
+            <div class="form-group">
+                <label>Khitab Text (Direct Text):</label>
+                <textarea id="item-khitab" rows="6" placeholder="Khitab ka poora text yahan likhein..."></textarea>
+            </div>
+        </div>
+
         <button class="btn" id="btn-add-single" onclick="addNewItem()">Item Jodein</button>
     </div>
 
@@ -234,7 +243,7 @@
     <h3>Maujuda List — Alag Sections (Edit / Number / Delete)</h3>
     <div class="list-total-bar">
         <span>Total Items / Kitabein: <span id="admin-total-items">0</span></span>
-        <span style="font-size: 12px; font-weight: normal;">Har section alag: Fatwa, Mazmoon, तहकीकात, PDF/Kitab, Telegram, Video</span>
+        <span style="font-size: 12px; font-weight: normal;">Har section alag: Fatwa, Mazmoon, तहकीकात, Khitab, PDF/Kitab, Telegram, Video</span>
     </div>
 
     <div class="admin-filter-row">
@@ -243,6 +252,7 @@
             <option value="fatwa">Sirf Fatwa Section</option>
             <option value="mazmoon">Sirf Mazmoon Section</option>
             <option value="tahqeeqat">Sirf तहकीकात Section</option>
+            <option value="khitab">Sirf Khitab Section</option>
             <option value="pdf">Sirf PDF / Kitab Section</option>
             <option value="telegram">Sirf Telegram Section</option>
             <option value="video">Sirf Video Section</option>
@@ -308,6 +318,7 @@
         { type: "fatwa", label: "Fatwe Section (Fatawa)", badgeClass: "badge-fatwa", badgeText: "FATWA" },
         { type: "mazmoon", label: "Mazmoon Section (Articles)", badgeClass: "badge-mazmoon", badgeText: "MAZMOON" },
         { type: "tahqeeqat", label: "तहकीकात Section (Tahqeeqat)", badgeClass: "badge-tahqeeqat", badgeText: "TAHQEEQAT" },
+        { type: "khitab", label: "Khitab Section (Khitab)", badgeClass: "badge-khitab", badgeText: "KHITAB" },
         { type: "pdf", label: "PDF / Kitabein Section", badgeClass: "badge-pdf", badgeText: "PDF / KITAB" },
         { type: "telegram", label: "Telegram Section", badgeClass: "badge-telegram", badgeText: "TELEGRAM" },
         { type: "video", label: "Video Bayan Section", badgeClass: "badge-video", badgeText: "VIDEO" }
@@ -324,7 +335,7 @@
     };
 
     function isTextType(type) {
-        return type === "fatwa" || type === "mazmoon" || type === "tahqeeqat";
+        return type === "fatwa" || type === "mazmoon" || type === "tahqeeqat" || type === "khitab";
     }
 
     function escapeHTML(str) {
@@ -522,27 +533,24 @@
         const fatwaFields = document.getElementById('fatwa-fields');
         const mazmoonFields = document.getElementById('mazmoon-fields');
         const tahqeeqatFields = document.getElementById('tahqeeqat-fields');
+        const khitabFields = document.getElementById('khitab-fields');
+
+        urlField.style.display = 'none';
+        fatwaFields.style.display = 'none';
+        mazmoonFields.style.display = 'none';
+        tahqeeqatFields.style.display = 'none';
+        khitabFields.style.display = 'none';
 
         if (type === 'fatwa') {
-            urlField.style.display = 'none';
             fatwaFields.style.display = 'block';
-            mazmoonFields.style.display = 'none';
-            tahqeeqatFields.style.display = 'none';
         } else if (type === 'mazmoon') {
-            urlField.style.display = 'none';
-            fatwaFields.style.display = 'none';
             mazmoonFields.style.display = 'block';
-            tahqeeqatFields.style.display = 'none';
         } else if (type === 'tahqeeqat') {
-            urlField.style.display = 'none';
-            fatwaFields.style.display = 'none';
-            mazmoonFields.style.display = 'none';
             tahqeeqatFields.style.display = 'block';
+        } else if (type === 'khitab') {
+            khitabFields.style.display = 'block';
         } else {
             urlField.style.display = 'block';
-            fatwaFields.style.display = 'none';
-            mazmoonFields.style.display = 'none';
-            tahqeeqatFields.style.display = 'none';
         }
     }
 
@@ -615,7 +623,7 @@
                 const safeQ = JSON.stringify(cleanContentText(item.question || ""));
                 const safeA = JSON.stringify(cleanContentText(item.answer || ""));
                 codeStr += `    { ${numPart}lang: ${JSON.stringify(lang)}, type: 'fatwa', title: ${safeTitle}, question: ${safeQ}, answer: ${safeA} },\n`;
-            } else if (item.type === "mazmoon" || item.type === "tahqeeqat") {
+            } else if (item.type === "mazmoon" || item.type === "tahqeeqat" || item.type === "khitab") {
                 const safeA = JSON.stringify(cleanContentText(item.answer || ""));
                 codeStr += `    { ${numPart}lang: ${JSON.stringify(lang)}, type: ${JSON.stringify(item.type)}, title: ${safeTitle}, answer: ${safeA} },\n`;
             } else {
@@ -700,6 +708,11 @@
             qField.style.display = "none";
             aField.style.display = "block";
             aLabel.innerText = "तहकीकात Text:";
+        } else if (item.type === "khitab") {
+            urlField.style.display = "none";
+            qField.style.display = "none";
+            aField.style.display = "block";
+            aLabel.innerText = "Khitab Text:";
         } else {
             urlField.style.display = "block";
             qField.style.display = "none";
@@ -939,6 +952,7 @@
         const answer = cleanContentText(document.getElementById('item-answer').value);
         const mazmoonText = cleanContentText(document.getElementById('item-mazmoon').value);
         const tahqeeqatText = cleanContentText(document.getElementById('item-tahqeeqat').value);
+        const khitabText = cleanContentText(document.getElementById('item-khitab').value);
 
         if (!title) {
             alert("Kripya Title zaroor likhein!");
@@ -964,6 +978,12 @@
                 return;
             }
             newItem = { num, lang, type, title, question: "", answer: tahqeeqatText, url: "" };
+        } else if (type === "khitab") {
+            if (!khitabText) {
+                alert("Kripya Khitab ka Text zaroor likhein!");
+                return;
+            }
+            newItem = { num, lang, type, title, question: "", answer: khitabText, url: "" };
         } else {
             if (!url) {
                 alert("Kripya Title aur Link dono zaroor bharein!");
@@ -990,6 +1010,7 @@
         document.getElementById('item-answer').value = "";
         document.getElementById('item-mazmoon').value = "";
         document.getElementById('item-tahqeeqat').value = "";
+        document.getElementById('item-khitab').value = "";
     }
 
     async function deleteItem(index, docId) {
@@ -1219,9 +1240,10 @@
                 const isFatwa = data && data.type === "fatwa" && data.title && data.answer;
                 const isMazmoon = data && data.type === "mazmoon" && data.title && data.answer;
                 const isTahqeeqat = data && data.type === "tahqeeqat" && data.title && data.answer;
+                const isKhitab = data && data.type === "khitab" && data.title && data.answer;
                 const isLinkItem = data && data.title && data.url && data.type;
 
-                if (isFatwa || isMazmoon || isTahqeeqat || isLinkItem) {
+                if (isFatwa || isMazmoon || isTahqeeqat || isKhitab || isLinkItem) {
                     rawList.push({
                         id: d.id,
                         num: (data.num !== undefined && data.num !== null) ? data.num : ((data.number !== undefined && data.number !== null) ? data.number : null),
