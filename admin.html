@@ -65,7 +65,8 @@
         .sawaal-date { color: #475569; font-size: 12px; font-weight: bold; }
         .sawaal-meta { font-size: 12.5px; color: #334155; margin-bottom: 8px; line-height: 1.5; word-break: break-word; }
         .sawaal-body { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px; font-size: 14px; color: #0f172a; white-space: pre-line; line-height: 1.6; word-break: break-word; }
-        .sawaal-actions { display: flex; gap: 8px; margin-top: 10px; }
+        .sawaal-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+        .rev-stars-admin { color: #f59e0b; font-weight: bold; letter-spacing: 1px; }
 
         /* Tablet & Laptop */
         @media (min-width: 768px) {
@@ -229,6 +230,20 @@
 
     <hr style="margin: 20px 0;">
 
+    <!-- 2B. Saved Reviews Box (Edit & Delete Control) -->
+    <div class="section-box">
+        <h3>Saved Reviews (Edit &amp; Delete)</h3>
+        <div class="sawaal-summary-bar">
+            <span class="sawaal-total-badge">Total Reviews: <span id="admin-total-reviews">0</span></span>
+            <button type="button" class="btn-copy-sm" onclick="refreshAdminReviewsList()">Refresh</button>
+        </div>
+        <div id="admin-reviews-list">
+            <p style="color: #64748b; font-size: 13px;">Reviews load ho rahe hain...</p>
+        </div>
+    </div>
+
+    <hr style="margin: 20px 0;">
+
     <h3>Backup Code (Optional — Agar fallback-data.js update karna ho)</h3>
     <div class="form-group" style="margin-top: 10px;">
         <textarea id="export-code-box" rows="6" readonly onclick="this.select()"></textarea>
@@ -309,6 +324,44 @@
     </div>
 </div>
 
+<!-- Edit Review Modal -->
+<div id="edit-review-modal" class="edit-modal-backdrop" onclick="closeEditReviewModal(event)">
+    <div class="edit-modal-card" onclick="event.stopPropagation()">
+        <div class="edit-modal-header">
+            <h3>Review Edit Karein</h3>
+            <button type="button" class="edit-modal-close" onclick="closeEditReviewModal()">Band Karein</button>
+        </div>
+
+        <div class="form-group">
+            <label>Naam:</label>
+            <input type="text" id="edit-rev-name" placeholder="Reviewer ka naam">
+        </div>
+
+        <div class="form-group">
+            <label>Email (Optional):</label>
+            <input type="email" id="edit-rev-email" placeholder="example@gmail.com">
+        </div>
+
+        <div class="form-group">
+            <label>Rating (1 se 5 Star):</label>
+            <select id="edit-rev-rating">
+                <option value="5">★★★★★ (5)</option>
+                <option value="4">★★★★☆ (4)</option>
+                <option value="3">★★★☆☆ (3)</option>
+                <option value="2">★★☆☆☆ (2)</option>
+                <option value="1">★☆☆☆☆ (1)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Review Comment:</label>
+            <textarea id="edit-rev-comment" rows="4" placeholder="Review comment likhein..."></textarea>
+        </div>
+
+        <button type="button" class="btn" onclick="saveEditedReviewAction()">Review Badlav Save Karein</button>
+    </div>
+</div>
+
 <script>
     const SECRET_PIN = "2013";
     const STORAGE_KEY = "darul_ifta_permanent_data";
@@ -325,6 +378,8 @@
     ];
 
     let currentAdminItems = [];
+    let currentAdminReviews = [];
+    let editingReviewDocId = null;
     let editingItemIndex = null;
     let editingItemDocId = null;
     let currentSiteConfig = {
@@ -585,6 +640,9 @@
                 if (typeof window.refreshAdminSawaalatList === "function") {
                     await window.refreshAdminSawaalatList();
                 }
+                if (typeof window.refreshAdminReviewsList === "function") {
+                    await window.refreshAdminReviewsList();
+                }
             }
         } catch (err) {
             console.error("Admin auth failed:", err);
@@ -671,6 +729,53 @@
             console.error("File download error:", err);
             alert("File download nahi ho saki.");
         }
+    }
+
+    function openEditReviewModal(docId) {
+        const rev = currentAdminReviews.find(r => r.id === docId);
+        if (!rev) return;
+
+        editingReviewDocId = docId;
+        document.getElementById("edit-rev-name").value = rev.name || "";
+        document.getElementById("edit-rev-email").value = rev.email || "";
+        document.getElementById("edit-rev-rating").value = String(Math.min(5, Math.max(1, Number(rev.rating) || 5)));
+        document.getElementById("edit-rev-comment").value = rev.comment || "";
+        document.getElementById("edit-review-modal").classList.add("open");
+    }
+
+    function closeEditReviewModal(event) {
+        if (!event || event.target.id === "edit-review-modal") {
+            document.getElementById("edit-review-modal").classList.remove("open");
+            editingReviewDocId = null;
+        }
+    }
+
+    async function saveEditedReviewAction() {
+        if (!editingReviewDocId) return;
+
+        const name = cleanContentText(document.getElementById("edit-rev-name")?.value || "");
+        const email = (document.getElementById("edit-rev-email")?.value || "").trim();
+        const rating = Math.min(5, Math.max(1, Number(document.getElementById("edit-rev-rating")?.value) || 5));
+        const comment = cleanContentText(document.getElementById("edit-rev-comment")?.value || "");
+
+        if (!name || !comment) {
+            alert("Kripya Naam aur Review comment zaroor likhein!");
+            return;
+        }
+
+        if (typeof window.firestoreUpdateReview === "function") {
+            setStatus("Review update ho raha hai...", "#0284c7");
+            const ok = await window.firestoreUpdateReview(editingReviewDocId, {
+                name,
+                email,
+                rating,
+                comment
+            });
+            if (!ok) return;
+        }
+
+        closeEditReviewModal();
+        setStatus("✓ Review update ho gaya!", "#16a34a");
     }
 
     function openEditItemModal(index, docId) {
@@ -1152,6 +1257,99 @@
         return 0;
     }
 
+    window.refreshAdminReviewsList = async function() {
+        const totalEl = document.getElementById("admin-total-reviews");
+        const listEl = document.getElementById("admin-reviews-list");
+        if (!listEl) return;
+
+        listEl.innerHTML = `<p style="color:#475569; font-size:13px;">Reviews load ho rahe hain...</p>`;
+
+        try {
+            const snap = await getDocs(collection(db, "reviews"));
+            const rawRows = [];
+            snap.forEach(d => {
+                rawRows.push({ id: d.id, ...d.data() });
+            });
+
+            rawRows.sort((a, b) => {
+                const na = Number(a.reviewNumber || 0);
+                const nb = Number(b.reviewNumber || 0);
+                if (na > 0 && nb > 0 && na !== nb) return na - nb;
+                return getSortTime(a) - getSortTime(b);
+            });
+
+            const numberedRows = rawRows.map((r, i) => ({
+                ...r,
+                displayNumber: Number(r.reviewNumber || (i + 1))
+            }));
+
+            const rowsToShow = numberedRows.slice().reverse();
+            currentAdminReviews = rowsToShow;
+
+            if (totalEl) totalEl.innerText = String(rowsToShow.length);
+
+            if (rowsToShow.length === 0) {
+                listEl.innerHTML = `<p style="color:#64748b; font-size:13px;">Abhi koi review save nahi hai.</p>`;
+                return;
+            }
+
+            listEl.innerHTML = rowsToShow.map(r => {
+                const dt = formatSawaalDate(r);
+                const starsCount = Math.min(5, Math.max(1, Number(r.rating) || 5));
+                const starsStr = "★".repeat(starsCount) + "☆".repeat(5 - starsCount);
+                return `
+                    <div class="sawaal-card">
+                        <div class="sawaal-top">
+                            <span class="sawaal-num">Review #${r.displayNumber} <span class="rev-stars-admin">${starsStr} (${starsCount}/5)</span></span>
+                            <span class="sawaal-date">Date: ${escapeHTML(dt)}</span>
+                        </div>
+                        <div class="sawaal-meta">
+                            <strong>Naam:</strong> ${escapeHTML(r.name || "-")} |
+                            <strong>Email:</strong> ${escapeHTML(r.email || "-")}
+                        </div>
+                        <div class="sawaal-body">${escapeHTML(r.comment || "")}</div>
+                        <div class="sawaal-actions">
+                            <button type="button" class="btn-edit-item" onclick="openEditReviewModal('${escapeHTML(r.id)}')">Edit</button>
+                            <button type="button" class="btn-delete" onclick="deleteSavedReviewDoc('${escapeHTML(r.id)}')">Delete</button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        } catch (err) {
+            console.error("Reviews admin load error:", err);
+            listEl.innerHTML = `<p style="color:#dc2626; font-size:13px;">Reviews load nahi ho sake. Firebase rules check karein.</p>`;
+        }
+    };
+
+    window.firestoreUpdateReview = async function(docId, payload) {
+        try {
+            await updateDoc(doc(db, "reviews", docId), {
+                name: payload.name,
+                email: payload.email || "",
+                rating: Number(payload.rating) || 5,
+                comment: payload.comment
+            });
+            await window.refreshAdminReviewsList();
+            return true;
+        } catch (err) {
+            console.error("Review update error:", err);
+            window.setStatus("Review update nahi ho saka. Rules check karein.", "#dc2626");
+            return false;
+        }
+    };
+
+    window.deleteSavedReviewDoc = async function(docId) {
+        if (!docId || !confirm("Kya aap is review ko delete karna chahte hain?")) return;
+        try {
+            await deleteDoc(doc(db, "reviews", docId));
+            await window.refreshAdminReviewsList();
+            window.setStatus("Review delete ho gaya!", "#16a34a");
+        } catch (err) {
+            console.error("Review delete error:", err);
+            window.setStatus("Review delete nahi ho saka. Rules check karein.", "#dc2626");
+        }
+    };
+
     window.refreshAdminSawaalatList = async function() {
         const totalEl = document.getElementById("admin-total-sawaal");
         const listEl = document.getElementById("admin-sawaalat-list");
@@ -1274,7 +1472,8 @@
         await Promise.all([
             window.refreshAdminSiteConfig(),
             fetchAndRenderAdminItems(),
-            window.refreshAdminSawaalatList()
+            window.refreshAdminSawaalatList(),
+            window.refreshAdminReviewsList()
         ]);
     };
 
