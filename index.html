@@ -38,8 +38,8 @@
         .s-blog { background-color: #FF5722; }
         .s-blog:hover { background-color: #E64A19; }
 
-        .nav-container { display: flex; gap: 7px; padding: 14px 15px 6px; max-width: 760px; margin: 0 auto; overflow-x: auto; }
-        .nav-tab { flex: 1; padding: 10px 8px; text-align: center; border-radius: 8px; font-weight: bold; font-size: 13px; cursor: pointer; white-space: nowrap; transition: 0.2s; }
+        .nav-container { display: flex; flex-wrap: wrap; gap: 7px; padding: 14px 15px 6px; max-width: 760px; margin: 0 auto; }
+        .nav-tab { flex: 1 1 auto; min-width: 110px; padding: 10px 8px; text-align: center; border-radius: 8px; font-weight: bold; font-size: 13px; cursor: pointer; white-space: nowrap; transition: 0.2s; }
         .nav-tab.active { background-color: #0f5132; color: #ffffff; box-shadow: 0 2px 6px rgba(15,81,50,0.25); }
         .nav-tab.inactive { background-color: #e2e8f0; color: #334155; }
         .tab-count { display: inline-block; margin-left: 5px; padding: 1px 7px; border-radius: 999px; font-size: 11.5px; background-color: rgba(255, 255, 255, 0.22); }
@@ -101,12 +101,42 @@
         .share-sys { background-color: #475569; }
         .share-txt-dl { background-color: #d97706; grid-column: 1 / -1; }
 
-        .sawaal-box { background-color: #ffffff; padding: 20px; border-radius: 10px; box-shadow: 0 2px 6px rgba(15,23,42,0.06); border: 1px solid #e2e8f0; margin-top: 10px; }
-        .sawaal-box h3 { color: #0f5132; margin-bottom: 15px; font-size: 18px; }
+        .sawaal-box { background-color: #ffffff; padding: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(15,23,42,0.06); border: 1px solid #e2e8f0; margin-top: 10px; }
+        .sawaal-box h3 { color: #0f5132; margin-bottom: 12px; font-size: 18px; }
         .form-group { margin-bottom: 12px; }
         .form-group label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 5px; color: #1e293b; }
-        .form-group input, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 14px; background-color: #f8fafc; }
-        .btn-submit { background-color: #0f5132; color: #ffffff; border: none; padding: 11px; width: 100%; border-radius: 7px; font-weight: bold; cursor: pointer; font-size: 15px; }
+        .form-group input, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; background-color: #f8fafc; color: #0f172a; }
+        .form-group input:focus, .form-group textarea:focus { outline: none; border-color: #0f5132; background-color: #ffffff; }
+        .btn-submit { background: linear-gradient(135deg, #0f5132, #157347); color: #ffffff; border: none; padding: 11px; width: 100%; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 15px; }
+        .btn-submit:hover { opacity: 0.96; }
+
+        /* Play Store Style Rating & Reviews */
+        .ps-summary-card { display: grid; grid-template-columns: 165px 1fr; gap: 20px; align-items: center; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; margin-bottom: 18px; }
+        .ps-score-box { text-align: center; border-right: 1px solid #e2e8f0; padding-right: 14px; }
+        .ps-big-score { font-size: 42px; font-weight: bold; color: #0f172a; line-height: 1.1; }
+        .ps-stars-row { color: #f59e0b; font-size: 16px; margin: 5px 0; letter-spacing: 1px; }
+        .ps-total-txt { font-size: 12px; color: #64748b; font-weight: bold; }
+
+        .ps-bars-box { display: flex; flex-direction: column; gap: 6px; }
+        .ps-bar-line { display: grid; grid-template-columns: 18px 1fr 34px; align-items: center; gap: 8px; font-size: 12px; font-weight: bold; color: #334155; }
+        .ps-track { height: 9px; background-color: #e2e8f0; border-radius: 999px; overflow: hidden; }
+        .ps-fill { height: 100%; background: linear-gradient(90deg, #0f5132, #198754); border-radius: 999px; width: 0%; transition: width 0.25s ease; }
+
+        .ps-star-picker { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .ps-star-btn { background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 7px 11px; font-size: 18px; line-height: 1; color: #cbd5e1; cursor: pointer; transition: all 0.15s ease; }
+        .ps-star-btn.active, .ps-star-btn:hover { color: #f59e0b; border-color: #f59e0b; background-color: #fffbeb; }
+        .ps-rating-label { font-size: 13px; font-weight: bold; color: #0f5132; margin-left: 4px; }
+
+        .public-reviews-wrap { margin-top: 22px; padding-top: 18px; border-top: 1px solid #e2e8f0; }
+        .public-reviews-title { font-size: 16px; font-weight: bold; color: #0f172a; margin-bottom: 12px; }
+        .public-review-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 13px 15px; margin-bottom: 10px; }
+        .pub-rev-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+        .pub-rev-author { font-size: 14px; font-weight: bold; color: #0f172a; }
+        .pub-rev-email { font-size: 12px; color: #0f5132; font-weight: bold; margin-top: 2px; }
+        .pub-rev-meta { text-align: right; }
+        .pub-rev-stars { color: #f59e0b; font-size: 13px; letter-spacing: 1px; }
+        .pub-rev-date { font-size: 11px; color: #64748b; margin-top: 2px; }
+        .pub-rev-comment { font-size: 13.5px; color: #334155; line-height: 1.55; white-space: pre-line; margin-top: 4px; }
 
         /* Direct Fatwa / Mazmoon / Tahqeeqat / Khitab Text Reader Modal */
         .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); z-index: 999; padding: 16px; overflow-y: auto; }
@@ -123,6 +153,8 @@
             .card-actions { min-width: 0; }
             .f-btn { padding: 8px 6px; font-size: 11.5px; }
             .before-lang-intro-box { margin: 12px 15px 4px; }
+            .ps-summary-card { grid-template-columns: 1fr; gap: 14px; }
+            .ps-score-box { border-right: none; border-bottom: 1px solid #e2e8f0; padding-right: 0; padding-bottom: 12px; }
         }
     </style>
 </head>
@@ -156,6 +188,7 @@
         <div id="tab-tahqeeqat" class="nav-tab inactive" onclick="switchSection('tahqeeqat')">Tahqeeqat <span id="tab-count-tahqeeqat" class="tab-count">0</span></div>
         <div id="tab-khitab" class="nav-tab inactive" onclick="switchSection('khitab')">Khitab <span id="tab-count-khitab" class="tab-count">0</span></div>
         <div id="tab-sawaal" class="nav-tab inactive" onclick="switchSection('sawaal')">Fatwa / Sawaal</div>
+        <div id="tab-review" class="nav-tab inactive" onclick="switchSection('review')">★ Review</div>
     </div>
 
     <div class="container">
@@ -199,6 +232,60 @@
 
                 <button type="button" class="btn-submit" onclick="submitSawaal()">Sawaal Save Karein &amp; Gmail Kholein</button>
                 <div id="sawaal-status-msg" style="font-size: 13px; margin-top: 10px; font-weight: bold;"></div>
+            </div>
+        </div>
+
+        <!-- Play Store Style Website Review Section -->
+        <div id="section-review" style="display: none;">
+            <div class="sawaal-box">
+                <h3>Ratings &amp; Reviews</h3>
+                <p style="font-size: 12.5px; color: #64748b; margin-bottom: 14px;">Aapko hamari website kaisi lagi? Apni rating aur rai zaroor dein.</p>
+
+                <!-- Play Store Rating Summary -->
+                <div class="ps-summary-card">
+                    <div class="ps-score-box">
+                        <div id="ps-avg-score" class="ps-big-score">0.0</div>
+                        <div id="ps-avg-stars" class="ps-stars-row">☆☆☆☆☆</div>
+                        <div id="ps-total-count" class="ps-total-txt">0 reviews</div>
+                    </div>
+                    <div class="ps-bars-box" id="ps-rating-bars"></div>
+                </div>
+
+                <!-- Review Submit Form -->
+                <div class="form-group">
+                    <label>Aapka Naam:</label>
+                    <input type="text" id="r-name" placeholder="Apna naam likhein">
+                </div>
+                <div class="form-group">
+                    <label>Email ID (Optional):</label>
+                    <input type="email" id="r-email" placeholder="example@gmail.com">
+                </div>
+                <div class="form-group">
+                    <label>Aapki Rating (1 se 5 Star):</label>
+                    <div class="ps-star-picker" id="ps-star-picker">
+                        <button type="button" class="ps-star-btn active" data-star="1" onclick="selectReviewRating(1)" onmouseover="previewReviewRating(1)" onmouseleave="resetReviewRatingPreview()">★</button>
+                        <button type="button" class="ps-star-btn active" data-star="2" onclick="selectReviewRating(2)" onmouseover="previewReviewRating(2)" onmouseleave="resetReviewRatingPreview()">★</button>
+                        <button type="button" class="ps-star-btn active" data-star="3" onclick="selectReviewRating(3)" onmouseover="previewReviewRating(3)" onmouseleave="resetReviewRatingPreview()">★</button>
+                        <button type="button" class="ps-star-btn active" data-star="4" onclick="selectReviewRating(4)" onmouseover="previewReviewRating(4)" onmouseleave="resetReviewRatingPreview()">★</button>
+                        <button type="button" class="ps-star-btn active" data-star="5" onclick="selectReviewRating(5)" onmouseover="previewReviewRating(5)" onmouseleave="resetReviewRatingPreview()">★</button>
+                        <span id="ps-rating-text" class="ps-rating-label">5 / 5 — Behtareen</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Aapka Review / Rai:</label>
+                    <textarea id="r-comment" rows="4" placeholder="Website kaisi lagi? Apna anubhav ya sujhav likhein..."></textarea>
+                </div>
+
+                <button type="button" class="btn-submit" onclick="submitReview()">Review Submit Karein</button>
+                <div id="review-status-msg" style="font-size: 13px; margin-top: 10px; font-weight: bold;"></div>
+
+                <!-- Public Reviews List -->
+                <div class="public-reviews-wrap">
+                    <div class="public-reviews-title">Logon ke Reviews</div>
+                    <div id="public-reviews-list">
+                        <div style="font-size: 13px; color: #64748b;">Reviews load ho rahe hain...</div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -326,6 +413,7 @@
         };
 
         const SITE_CONFIG_STORAGE_KEY = "darul_ifta_site_config";
+        const REVIEWS_CACHE_KEY = "darul_ifta_reviews_cache";
 
         let activeItems = attachMuftiToItemsList(getFallbackDataSafe().slice());
         let currentTab = "pdf";
@@ -334,11 +422,21 @@
         let isGujaratiMazmoonMode = false;
         let searchQuery = "";
         let activeShareKey = null;
+        let selectedReviewRating = 5;
+        let allReviewsList = [];
         let currentSiteConfig = {
             logoUrl: "",
             logoEnabled: false,
             introText: "",
             introEnabled: false
+        };
+
+        const RATING_LABELS = {
+            1: "1 / 5 — Kamzor",
+            2: "2 / 5 — Theek-thaak",
+            3: "3 / 5 — Achha",
+            4: "4 / 5 — Bahut Achha",
+            5: "5 / 5 — Behtareen"
         };
 
         function normalizeSiteConfig(cfg) {
@@ -538,7 +636,7 @@
                 activeItems = [];
             }
             updateTotalsDisplay();
-            if (currentTab !== "sawaal") {
+            if (currentTab !== "sawaal" && currentTab !== "review") {
                 loadFilteredContent();
             }
             openFatwaFromHashIfPresent();
@@ -578,7 +676,7 @@
                 });
             }
 
-            ['pdf', 'telegram', 'video', 'fatwa', 'mazmoon', 'tahqeeqat', 'khitab', 'sawaal'].forEach(sec => {
+            ['pdf', 'telegram', 'video', 'fatwa', 'mazmoon', 'tahqeeqat', 'khitab', 'sawaal', 'review'].forEach(sec => {
                 const tabEl = document.getElementById('tab-' + sec);
                 if (tabEl) {
                     let isActive = false;
@@ -607,18 +705,194 @@
 
             const contentList = document.getElementById('content-list');
             const sawaalSec = document.getElementById('section-sawaal');
+            const reviewSec = document.getElementById('section-review');
             const filterPanel = document.getElementById('filter-panel');
 
             if (sectionName === 'sawaal') {
                 contentList.style.display = 'none';
                 filterPanel.style.display = 'none';
+                if (reviewSec) reviewSec.style.display = 'none';
                 sawaalSec.style.display = 'block';
+            } else if (sectionName === 'review') {
+                contentList.style.display = 'none';
+                filterPanel.style.display = 'none';
+                sawaalSec.style.display = 'none';
+                if (reviewSec) reviewSec.style.display = 'block';
+                renderPlayStoreReviewsUI();
             } else {
                 sawaalSec.style.display = 'none';
+                if (reviewSec) reviewSec.style.display = 'none';
                 filterPanel.style.display = 'block';
                 contentList.style.display = 'block';
                 loadFilteredContent();
             }
+        }
+
+        function paintStarButtons(starNum) {
+            const activeVal = Number(starNum) || 5;
+            document.querySelectorAll("#ps-star-picker .ps-star-btn").forEach(btn => {
+                const btnStar = Number(btn.dataset.star);
+                btn.classList.toggle("active", btnStar <= activeVal);
+            });
+            const labelEl = document.getElementById("ps-rating-text");
+            if (labelEl) {
+                labelEl.innerText = RATING_LABELS[activeVal] || `${activeVal} / 5`;
+            }
+        }
+
+        function previewReviewRating(starNum) {
+            paintStarButtons(starNum);
+        }
+
+        function resetReviewRatingPreview() {
+            paintStarButtons(selectedReviewRating);
+        }
+
+        function selectReviewRating(ratingValue) {
+            selectedReviewRating = Math.min(5, Math.max(1, Number(ratingValue) || 5));
+            paintStarButtons(selectedReviewRating);
+        }
+
+        function formatStarsText(rating) {
+            const r = Math.min(5, Math.max(1, Number(rating) || 5));
+            return "★".repeat(r) + "☆".repeat(5 - r);
+        }
+
+        function renderPlayStoreReviewsUI() {
+            const avgScoreEl = document.getElementById("ps-avg-score");
+            const avgStarsEl = document.getElementById("ps-avg-stars");
+            const totalCountEl = document.getElementById("ps-total-count");
+            const barsEl = document.getElementById("ps-rating-bars");
+            const publicListEl = document.getElementById("public-reviews-list");
+
+            const list = Array.isArray(allReviewsList) ? allReviewsList : [];
+            const total = list.length;
+            const counts = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
+            let sum = 0;
+
+            list.forEach(rev => {
+                const r = Math.min(5, Math.max(1, Number(rev.rating) || 5));
+                counts[r] = (counts[r] || 0) + 1;
+                sum += r;
+            });
+
+            const avg = total > 0 ? (sum / total) : 0;
+            if (avgScoreEl) avgScoreEl.innerText = total > 0 ? avg.toFixed(1) : "0.0";
+            if (avgStarsEl) avgStarsEl.innerText = total > 0 ? formatStarsText(Math.round(avg)) : "☆☆☆☆☆";
+            if (totalCountEl) totalCountEl.innerText = `${total} ${total === 1 ? "review" : "reviews"}`;
+
+            if (barsEl) {
+                barsEl.innerHTML = [5, 4, 3, 2, 1].map(star => {
+                    const c = counts[star] || 0;
+                    const pct = total > 0 ? Math.round((c / total) * 100) : 0;
+                    return `
+                        <div class="ps-bar-line">
+                            <span>${star}</span>
+                            <div class="ps-track"><div class="ps-fill" style="width: ${pct}%;"></div></div>
+                            <span>${c}</span>
+                        </div>
+                    `;
+                }).join("");
+            }
+
+            if (publicListEl) {
+                if (total === 0) {
+                    publicListEl.innerHTML = `<div style="font-size: 13px; color: #64748b;">Abhi tak koi review darj nahi hua hai. Sabse pehle aap apni rai dein!</div>`;
+                    return;
+                }
+
+                publicListEl.innerHTML = list.map(rev => {
+                    const safeName = escapeHTML(rev.name || "User");
+                    const safeEmail = rev.email ? `<div class="pub-rev-email">${escapeHTML(rev.email)}</div>` : "";
+                    const starsStr = formatStarsText(rev.rating);
+                    const safeDate = escapeHTML(rev.savedDateText || "");
+                    const safeComment = escapeHTML(rev.comment || "");
+
+                    return `
+                        <div class="public-review-card">
+                            <div class="pub-rev-head">
+                                <div>
+                                    <div class="pub-rev-author">${safeName}</div>
+                                    ${safeEmail}
+                                </div>
+                                <div class="pub-rev-meta">
+                                    <div class="pub-rev-stars">${starsStr}</div>
+                                    <div class="pub-rev-date">${safeDate}</div>
+                                </div>
+                            </div>
+                            <div class="pub-rev-comment">${safeComment}</div>
+                        </div>
+                    `;
+                }).join("");
+            }
+        }
+
+        window.setLiveReviewsList = function(reviews) {
+            allReviewsList = Array.isArray(reviews) ? reviews.slice() : [];
+            try {
+                localStorage.setItem(REVIEWS_CACHE_KEY, JSON.stringify(allReviewsList));
+            } catch (_) {}
+            renderPlayStoreReviewsUI();
+        };
+
+        async function submitReview() {
+            const nameEl = document.getElementById('r-name');
+            const emailEl = document.getElementById('r-email');
+            const commentEl = document.getElementById('r-comment');
+            const statusEl = document.getElementById('review-status-msg');
+
+            const name = nameEl ? nameEl.value.trim() : "";
+            const email = emailEl ? emailEl.value.trim() : "";
+            const comment = commentEl ? commentEl.value.trim() : "";
+
+            if (!name || !comment) {
+                if (statusEl) {
+                    statusEl.style.color = "#dc2626";
+                    statusEl.innerText = "Kripya apna naam aur review zaroor likhein!";
+                }
+                return;
+            }
+
+            const now = new Date();
+            const payload = {
+                name: name,
+                email: email,
+                rating: selectedReviewRating,
+                comment: comment,
+                createdAt: now.toISOString(),
+                savedDateText: now.toLocaleString("en-IN")
+            };
+
+            let savedNo = null;
+
+            if (typeof window.saveReviewToFirestore === "function") {
+                try {
+                    savedNo = await window.saveReviewToFirestore(payload);
+                } catch (err) {
+                    console.error("Review save error:", err);
+                }
+            }
+
+            allReviewsList = [
+                {
+                    ...payload,
+                    reviewNumber: savedNo || (allReviewsList.length + 1)
+                },
+                ...allReviewsList
+            ];
+            renderPlayStoreReviewsUI();
+
+            if (statusEl) {
+                statusEl.style.color = "#166534";
+                statusEl.innerText = savedNo
+                    ? `✓ Shukriya! Aapka review save ho gaya hai (Review No. #${savedNo}).`
+                    : "✓ Shukriya! Aapka review record kar liya gaya hai.";
+            }
+
+            nameEl.value = "";
+            if (emailEl) emailEl.value = "";
+            commentEl.value = "";
+            selectReviewRating(5);
         }
 
         function setLangFilter(langCode) {
@@ -641,7 +915,7 @@
             document.querySelectorAll(".lang-btn").forEach(btn => {
                 btn.classList.toggle("active", btn.dataset.lang === langCode);
             });
-            if (currentTab !== "sawaal") {
+            if (currentTab !== "sawaal" && currentTab !== "review") {
                 loadFilteredContent();
             }
         }
@@ -664,7 +938,7 @@
 
         function handleSearch(val) {
             searchQuery = val || "";
-            if (currentTab !== "sawaal") {
+            if (currentTab !== "sawaal" && currentTab !== "review") {
                 loadFilteredContent();
             }
         }
@@ -1268,8 +1542,16 @@
             } catch (_) {
                 applySiteBrandingToDOM({});
             }
+            try {
+                const cachedReviews = JSON.parse(localStorage.getItem(REVIEWS_CACHE_KEY) || "[]");
+                if (Array.isArray(cachedReviews) && cachedReviews.length > 0) {
+                    allReviewsList = cachedReviews;
+                }
+            } catch (_) {}
             renderSocialLinks();
             updateTotalsDisplay();
+            selectReviewRating(5);
+            renderPlayStoreReviewsUI();
             switchSection('pdf');
             openFatwaFromHashIfPresent();
         };
@@ -1296,6 +1578,50 @@
             });
             return nextNum;
         };
+
+        window.saveReviewToFirestore = async function(payload) {
+            const snap = await getDocs(collection(db, "reviews"));
+            const nextNum = snap.size + 1;
+            await addDoc(collection(db, "reviews"), {
+                ...payload,
+                reviewNumber: nextNum,
+                createdAtClient: payload.createdAt || new Date().toISOString(),
+                createdAt: serverTimestamp()
+            });
+            return nextNum;
+        };
+
+        async function loadLiveReviews() {
+            try {
+                const snap = await getDocs(collection(db, "reviews"));
+                const list = [];
+                snap.forEach(d => {
+                    const data = d.data();
+                    if (!data || !data.comment) return;
+                    list.push({
+                        id: d.id,
+                        reviewNumber: data.reviewNumber || null,
+                        name: data.name || "User",
+                        email: data.email || "",
+                        rating: Number(data.rating) || 5,
+                        comment: data.comment || "",
+                        createdAtClient: data.createdAtClient || data.createdAt || "",
+                        savedDateText: data.savedDateText || ""
+                    });
+                });
+                list.sort((a, b) => {
+                    const numA = Number(a.reviewNumber) || 0;
+                    const numB = Number(b.reviewNumber) || 0;
+                    if (numB !== numA) return numB - numA;
+                    return String(b.createdAtClient || "").localeCompare(String(a.createdAtClient || ""));
+                });
+                if (typeof window.setLiveReviewsList === "function") {
+                    window.setLiveReviewsList(list);
+                }
+            } catch (err) {
+                console.warn("Reviews load error:", err);
+            }
+        }
 
         async function loadLiveData() {
             try {
@@ -1337,6 +1663,8 @@
             } catch (err) {
                 console.warn("Items load error:", err);
             }
+
+            await loadLiveReviews();
         }
 
         loadLiveData();
