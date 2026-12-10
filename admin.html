@@ -107,9 +107,9 @@
     <a href="index.html" class="back-link">Website par Wapas Jayein</a>
     <h2>Darul Ifta Admin Panel</h2>
 
-    <!-- 0. Logo, Mufti Name & Introduction Settings Box -->
+    <!-- 0. Logo, Mufti Name, Tagline & Introduction Settings Box -->
     <div class="section-box" style="background-color: #eff6ff; border-color: #bfdbfe;">
-        <h3 style="color: #1e3a8a;">Logo, Mufti Sahab ka Naam &amp; Introduction (Badlein / Hatayein)</h3>
+        <h3 style="color: #1e3a8a;">Logo, Mufti Sahab ka Naam, Tagline &amp; Introduction (Badlein / Hatayein)</h3>
 
         <div class="form-group">
             <label>Logo Image URL ya File Upload:</label>
@@ -127,11 +127,21 @@
 
         <div class="form-group">
             <label>Mufti Sahab ka Naam (Header Name):</label>
-            <input type="text" id="cfg-mufti-name" placeholder="Mufti Sahab ka naam yahan likhein ya baad mein badlein...">
+            <input type="text" id="cfg-mufti-name" placeholder="Mufti Sahab ka naam yahan likhein ya baad mein badlein..." oninput="updateMuftiStatusLabel()">
             <div id="cfg-mufti-status" style="font-size: 12px; color: #475569; margin-top: 5px;">Header mein Mufti Sahab ka naam abhi set nahi hai.</div>
             <div class="btn-row-2">
                 <button type="button" class="btn-sm-sec btn-toggle-soft" onclick="toggleMuftiVisibility()">Naam Hide / Show</button>
                 <button type="button" class="btn-sm-sec btn-remove-soft" onclick="removeMuftiSetting()">Naam Hatayein</button>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Header Tagline (Research Is Our Identity, Truth Is Our Voice!):</label>
+            <input type="text" id="cfg-tagline" placeholder="Research Is Our Identity, Truth Is Our Voice!" oninput="updateTaglineStatusLabel()">
+            <div id="cfg-tagline-status" style="font-size: 12px; color: #475569; margin-top: 5px;">Tagline Active (Header mein dikhegi)</div>
+            <div class="btn-row-2">
+                <button type="button" class="btn-sm-sec btn-toggle-soft" onclick="toggleTaglineVisibility()">Tagline Hide / Show</button>
+                <button type="button" class="btn-sm-sec btn-remove-soft" onclick="removeTaglineSetting()">Tagline Hatayein</button>
             </div>
         </div>
 
@@ -144,7 +154,7 @@
             </div>
         </div>
 
-        <button type="button" class="btn" id="btn-save-site-config" style="background-color: #1d4ed8;" onclick="saveSiteConfigAction()">Logo, Mufti Naam &amp; Intro Save Karein</button>
+        <button type="button" class="btn" id="btn-save-site-config" style="background-color: #1d4ed8;" onclick="saveSiteConfigAction()">Logo, Mufti Naam, Tagline &amp; Intro Save Karein</button>
     </div>
 
     <!-- 1. Single Item Add Box -->
@@ -376,6 +386,7 @@
     const SECRET_PIN = "2013";
     const STORAGE_KEY = "darul_ifta_permanent_data";
     const SITE_CONFIG_STORAGE_KEY = "darul_ifta_site_config";
+    const DEFAULT_TAGLINE_TEXT = "Research Is Our Identity, Truth Is Our Voice!";
 
     const ADMIN_SECTIONS = [
         { type: "fatwa", label: "Fatwe Section (Fatawa)", badgeClass: "badge-fatwa", badgeText: "FATWA" },
@@ -397,6 +408,8 @@
         logoEnabled: false,
         muftiName: "",
         muftiEnabled: false,
+        tagline: DEFAULT_TAGLINE_TEXT,
+        taglineEnabled: true,
         introText: "",
         introEnabled: false
     };
@@ -448,11 +461,42 @@
         }
     }
 
+    function updateTaglineStatusLabel() {
+        const statusEl = document.getElementById("cfg-tagline-status");
+        const val = (document.getElementById("cfg-tagline")?.value || "").trim();
+        if (!statusEl) return;
+        if (val) {
+            statusEl.innerText = currentSiteConfig.taglineEnabled
+                ? "Tagline Active (Header mein dikhegi)"
+                : "Tagline Hidden (Save karne par header se chhupi rahegi)";
+        } else {
+            statusEl.innerText = "Tagline hata hua / khali hai.";
+        }
+    }
+
     function syncSiteConfigForm(cfg) {
         const rawMufti = (cfg && (cfg.muftiName || cfg.headerMuftiName || cfg.mufti_name))
             ? String(cfg.muftiName || cfg.headerMuftiName || cfg.mufti_name)
             : "";
         const hasExplicitMuftiFlag = cfg && (cfg.muftiEnabled !== undefined || cfg.headerMuftiEnabled !== undefined);
+
+        const hasTaglineField = cfg && (
+            cfg.tagline !== undefined ||
+            cfg.taglineText !== undefined ||
+            cfg.identityTagline !== undefined ||
+            cfg.headerTagline !== undefined
+        );
+        const rawTaglineInput = hasTaglineField
+            ? (cfg.tagline ?? cfg.taglineText ?? cfg.identityTagline ?? cfg.headerTagline)
+            : DEFAULT_TAGLINE_TEXT;
+        const cleanTagline = String(rawTaglineInput ?? "");
+        const hasExplicitTaglineFlag = cfg && (
+            cfg.taglineEnabled !== undefined ||
+            cfg.headerTaglineEnabled !== undefined
+        );
+        const taglineEnabled = hasExplicitTaglineFlag
+            ? Boolean(cfg.taglineEnabled ?? cfg.headerTaglineEnabled)
+            : Boolean(cleanTagline.trim());
 
         currentSiteConfig = {
             logoUrl: (cfg && cfg.logoUrl) ? String(cfg.logoUrl) : "",
@@ -461,6 +505,8 @@
             muftiEnabled: hasExplicitMuftiFlag
                 ? Boolean(cfg.muftiEnabled ?? cfg.headerMuftiEnabled)
                 : Boolean(rawMufti.trim()),
+            tagline: cleanTagline,
+            taglineEnabled: taglineEnabled,
             introText: (cfg && cfg.introText) ? String(cfg.introText) : "",
             introEnabled: Boolean(cfg && cfg.introEnabled)
         };
@@ -471,13 +517,16 @@
 
         const urlInput = document.getElementById("cfg-logo-url");
         const muftiInput = document.getElementById("cfg-mufti-name");
+        const taglineInput = document.getElementById("cfg-tagline");
         const introInput = document.getElementById("cfg-intro-text");
         if (urlInput) urlInput.value = currentSiteConfig.logoUrl;
         if (muftiInput) muftiInput.value = currentSiteConfig.muftiName;
+        if (taglineInput) taglineInput.value = currentSiteConfig.tagline;
         if (introInput) introInput.value = currentSiteConfig.introText;
 
         renderLogoPreview();
         updateMuftiStatusLabel();
+        updateTaglineStatusLabel();
     }
 
     function renderLogoPreview() {
@@ -544,11 +593,14 @@
 
     async function persistSiteConfig(nextCfg, successMsg) {
         const cleanMufti = cleanContentText(nextCfg.muftiName || "");
+        const cleanTagline = cleanContentText(nextCfg.tagline || "");
         const normalized = {
             logoUrl: (nextCfg.logoUrl || "").trim(),
             logoEnabled: Boolean(nextCfg.logoEnabled && (nextCfg.logoUrl || "").trim()),
             muftiName: cleanMufti,
             muftiEnabled: Boolean(nextCfg.muftiEnabled && cleanMufti),
+            tagline: cleanTagline,
+            taglineEnabled: Boolean(nextCfg.taglineEnabled && cleanTagline),
             introText: cleanContentText(nextCfg.introText || ""),
             introEnabled: Boolean(nextCfg.introEnabled && cleanContentText(nextCfg.introText || ""))
         };
@@ -566,20 +618,24 @@
     async function saveSiteConfigAction() {
         const logoUrl = (document.getElementById("cfg-logo-url")?.value || "").trim();
         const muftiName = (document.getElementById("cfg-mufti-name")?.value || "").trim();
+        const tagline = (document.getElementById("cfg-tagline")?.value || "").trim();
         const introText = (document.getElementById("cfg-intro-text")?.value || "").trim();
         await persistSiteConfig({
             logoUrl: logoUrl,
             logoEnabled: Boolean(logoUrl),
             muftiName: muftiName,
             muftiEnabled: Boolean(muftiName),
+            tagline: tagline,
+            taglineEnabled: Boolean(tagline),
             introText: introText,
             introEnabled: Boolean(introText)
-        }, "✓ Logo, Mufti Sahab ka Naam aur Introduction save ho gaye!");
+        }, "✓ Logo, Mufti Sahab ka Naam, Tagline aur Introduction save ho gaye!");
     }
 
     async function toggleMuftiVisibility() {
         const logoUrl = (document.getElementById("cfg-logo-url")?.value || "").trim();
         const muftiName = (document.getElementById("cfg-mufti-name")?.value || "").trim();
+        const tagline = (document.getElementById("cfg-tagline")?.value || "").trim();
         const introText = (document.getElementById("cfg-intro-text")?.value || "").trim();
         const nextEnabled = !currentSiteConfig.muftiEnabled;
         await persistSiteConfig({
@@ -587,6 +643,8 @@
             logoEnabled: currentSiteConfig.logoEnabled && Boolean(logoUrl),
             muftiName: muftiName,
             muftiEnabled: nextEnabled && Boolean(muftiName),
+            tagline: tagline,
+            taglineEnabled: currentSiteConfig.taglineEnabled && Boolean(tagline),
             introText: introText,
             introEnabled: currentSiteConfig.introEnabled && Boolean(introText)
         }, nextEnabled ? "✓ Mufti Sahab ka naam show mode mein save ho gaya." : "✓ Mufti Sahab ka naam hide mode mein save ho gaya.");
@@ -595,20 +653,59 @@
     async function removeMuftiSetting() {
         if (!confirm("Kya aap header se Mufti Sahab ka naam hatana chahte hain?")) return;
         const logoUrl = (document.getElementById("cfg-logo-url")?.value || "").trim();
+        const tagline = (document.getElementById("cfg-tagline")?.value || "").trim();
         const introText = (document.getElementById("cfg-intro-text")?.value || "").trim();
         await persistSiteConfig({
             logoUrl: logoUrl,
             logoEnabled: currentSiteConfig.logoEnabled && Boolean(logoUrl),
             muftiName: "",
             muftiEnabled: false,
+            tagline: tagline,
+            taglineEnabled: currentSiteConfig.taglineEnabled && Boolean(tagline),
             introText: introText,
             introEnabled: currentSiteConfig.introEnabled && Boolean(introText)
         }, "✓ Mufti Sahab ka naam hata diya gaya hai!");
     }
 
+    async function toggleTaglineVisibility() {
+        const logoUrl = (document.getElementById("cfg-logo-url")?.value || "").trim();
+        const muftiName = (document.getElementById("cfg-mufti-name")?.value || "").trim();
+        const tagline = (document.getElementById("cfg-tagline")?.value || "").trim();
+        const introText = (document.getElementById("cfg-intro-text")?.value || "").trim();
+        const nextEnabled = !currentSiteConfig.taglineEnabled;
+        await persistSiteConfig({
+            logoUrl: logoUrl,
+            logoEnabled: currentSiteConfig.logoEnabled && Boolean(logoUrl),
+            muftiName: muftiName,
+            muftiEnabled: currentSiteConfig.muftiEnabled && Boolean(muftiName),
+            tagline: tagline,
+            taglineEnabled: nextEnabled && Boolean(tagline),
+            introText: introText,
+            introEnabled: currentSiteConfig.introEnabled && Boolean(introText)
+        }, nextEnabled ? "✓ Tagline show mode mein save ho gayi." : "✓ Tagline hide mode mein save ho gayi.");
+    }
+
+    async function removeTaglineSetting() {
+        if (!confirm("Kya aap header se Tagline hatana chahte hain?")) return;
+        const logoUrl = (document.getElementById("cfg-logo-url")?.value || "").trim();
+        const muftiName = (document.getElementById("cfg-mufti-name")?.value || "").trim();
+        const introText = (document.getElementById("cfg-intro-text")?.value || "").trim();
+        await persistSiteConfig({
+            logoUrl: logoUrl,
+            logoEnabled: currentSiteConfig.logoEnabled && Boolean(logoUrl),
+            muftiName: muftiName,
+            muftiEnabled: currentSiteConfig.muftiEnabled && Boolean(muftiName),
+            tagline: "",
+            taglineEnabled: false,
+            introText: introText,
+            introEnabled: currentSiteConfig.introEnabled && Boolean(introText)
+        }, "✓ Tagline hata di gayi hai!");
+    }
+
     async function toggleLogoVisibility() {
         const logoUrl = (document.getElementById("cfg-logo-url")?.value || "").trim();
         const muftiName = (document.getElementById("cfg-mufti-name")?.value || "").trim();
+        const tagline = (document.getElementById("cfg-tagline")?.value || "").trim();
         const introText = (document.getElementById("cfg-intro-text")?.value || "").trim();
         const nextEnabled = !currentSiteConfig.logoEnabled;
         await persistSiteConfig({
@@ -616,6 +713,8 @@
             logoEnabled: nextEnabled && Boolean(logoUrl),
             muftiName: muftiName,
             muftiEnabled: currentSiteConfig.muftiEnabled && Boolean(muftiName),
+            tagline: tagline,
+            taglineEnabled: currentSiteConfig.taglineEnabled && Boolean(tagline),
             introText: introText,
             introEnabled: currentSiteConfig.introEnabled && Boolean(introText)
         }, nextEnabled ? "✓ Logo show mode mein save ho gaya." : "✓ Logo hide mode mein save ho gaya.");
@@ -624,6 +723,7 @@
     async function removeLogoSetting() {
         if (!confirm("Kya aap website se Logo hatana chahte hain?")) return;
         const muftiName = (document.getElementById("cfg-mufti-name")?.value || "").trim();
+        const tagline = (document.getElementById("cfg-tagline")?.value || "").trim();
         const introText = (document.getElementById("cfg-intro-text")?.value || "").trim();
         const fileInput = document.getElementById("cfg-logo-file");
         if (fileInput) fileInput.value = "";
@@ -632,6 +732,8 @@
             logoEnabled: false,
             muftiName: muftiName,
             muftiEnabled: currentSiteConfig.muftiEnabled && Boolean(muftiName),
+            tagline: tagline,
+            taglineEnabled: currentSiteConfig.taglineEnabled && Boolean(tagline),
             introText: introText,
             introEnabled: currentSiteConfig.introEnabled && Boolean(introText)
         }, "✓ Logo hata diya gaya hai!");
@@ -640,6 +742,7 @@
     async function toggleIntroVisibility() {
         const logoUrl = (document.getElementById("cfg-logo-url")?.value || "").trim();
         const muftiName = (document.getElementById("cfg-mufti-name")?.value || "").trim();
+        const tagline = (document.getElementById("cfg-tagline")?.value || "").trim();
         const introText = (document.getElementById("cfg-intro-text")?.value || "").trim();
         const nextEnabled = !currentSiteConfig.introEnabled;
         await persistSiteConfig({
@@ -647,6 +750,8 @@
             logoEnabled: currentSiteConfig.logoEnabled && Boolean(logoUrl),
             muftiName: muftiName,
             muftiEnabled: currentSiteConfig.muftiEnabled && Boolean(muftiName),
+            tagline: tagline,
+            taglineEnabled: currentSiteConfig.taglineEnabled && Boolean(tagline),
             introText: introText,
             introEnabled: nextEnabled && Boolean(introText)
         }, nextEnabled ? "✓ Intro show mode mein save ho gaya." : "✓ Intro hide mode mein save ho gaya.");
@@ -656,11 +761,14 @@
         if (!confirm("Kya aap website se Introduction hatana chahte hain?")) return;
         const logoUrl = (document.getElementById("cfg-logo-url")?.value || "").trim();
         const muftiName = (document.getElementById("cfg-mufti-name")?.value || "").trim();
+        const tagline = (document.getElementById("cfg-tagline")?.value || "").trim();
         await persistSiteConfig({
             logoUrl: logoUrl,
             logoEnabled: currentSiteConfig.logoEnabled && Boolean(logoUrl),
             muftiName: muftiName,
             muftiEnabled: currentSiteConfig.muftiEnabled && Boolean(muftiName),
+            tagline: tagline,
+            taglineEnabled: currentSiteConfig.taglineEnabled && Boolean(tagline),
             introText: "",
             introEnabled: false
         }, "✓ Introduction hata diya gaya hai!");
@@ -1260,7 +1368,9 @@
         try {
             const cached = JSON.parse(localStorage.getItem(SITE_CONFIG_STORAGE_KEY) || "{}");
             syncSiteConfigForm(cached);
-        } catch (_) {}
+        } catch (_) {
+            syncSiteConfigForm({});
+        }
     });
 </script>
 
@@ -1308,6 +1418,8 @@
                 logoEnabled: Boolean(cfg.logoEnabled),
                 muftiName: cfg.muftiName || "",
                 muftiEnabled: Boolean(cfg.muftiEnabled),
+                tagline: cfg.tagline || "",
+                taglineEnabled: Boolean(cfg.taglineEnabled),
                 introText: cfg.introText || "",
                 introEnabled: Boolean(cfg.introEnabled),
                 updatedAt: serverTimestamp()
