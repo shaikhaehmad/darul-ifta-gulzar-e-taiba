@@ -190,7 +190,7 @@
         .card { background-color: #ffffff; border-radius: 10px; padding: 14px; margin-bottom: 10px; box-shadow: 0 2px 5px rgba(15,23,42,0.05); border: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
         .rtl-card { direction: rtl; text-align: right; }
         .card-info h3 { font-size: 15.5px; margin-bottom: 5px; color: #0f172a; }
-        .card-preview { font-size: 13px; color: #475569; margin-top: 6px; line-height: 1.45; }
+        .card-preview { font-size: 16px; color: #475569; margin-top: 6px; line-height: 1.55; }
 
         .badge-fatwa { font-size: 11px; padding: 3px 8px; border-radius: 5px; font-weight: bold; background-color: #dcfce7; color: #166534; display: inline-block; }
         .badge-mazmoon { font-size: 11px; padding: 3px 8px; border-radius: 5px; font-weight: bold; background-color: #ede9fe; color: #5b21b6; display: inline-block; }
@@ -313,7 +313,7 @@
         .fatwa-q-box { background: #f0fdf4; border-left: 4px solid #16a34a; padding: 12px 14px; border-radius: 6px; margin-bottom: 16px; }
         .fatwa-q-label { font-size: 12px; font-weight: bold; color: #166534; margin-bottom: 4px; }
         .fatwa-a-label { font-size: 12px; font-weight: bold; color: #0f5132; margin-bottom: 6px; }
-        .fatwa-text-body { font-size: 15px; line-height: 1.75; color: #0f172a; white-space: pre-line; }
+        .fatwa-text-body { font-size: 17px; line-height: 1.8; color: #0f172a; white-space: pre-line; }
 
         @media (max-width: 600px) {
             body { padding-bottom: 24px; }
@@ -343,7 +343,7 @@
             .lang-heading { font-size: 14.5px; margin-bottom: 8px; }
             .card { flex-direction: column; align-items: stretch; padding: 11px 12px; gap: 8px; }
             .card-info h3 { font-size: 14px; }
-            .card-preview { font-size: 12px; }
+            .card-preview { font-size: 16px; }
             .card-actions { min-width: 0; }
             .btn-view { padding: 7px 10px; font-size: 12px; }
             .f-btn { padding: 6px 5px; font-size: 11px; }
@@ -352,6 +352,7 @@
             .ps-summary-card { grid-template-columns: 1fr; gap: 12px; padding: 12px; }
             .ps-score-box { border-right: none; border-bottom: 1px solid #e2e8f0; padding-right: 0; padding-bottom: 10px; }
             .ps-big-score { font-size: 34px; }
+            .fatwa-text-body { font-size: 16px; }
         }
     </style>
 </head>
@@ -400,6 +401,18 @@
                 <span class="grid-icon">📜</span>
                 <span class="grid-title-main">Fatwe <span id="tab-count-fatwa" class="tab-count">0</span></span>
                 <span class="grid-subtitle">फ़तावे</span>
+            </div>
+
+            <div id="tab-latest-fatwa" class="nav-tab" onclick="switchSection('latest-fatwa')">
+                <span class="grid-icon">🆕</span>
+                <span class="grid-title-main">Taaza Tareen Fatwa <span id="tab-count-latest-fatwa" class="tab-count">0</span></span>
+                <span class="grid-subtitle">ताज़ा तरीन फ़तवा</span>
+            </div>
+
+            <div id="tab-read-fatwa" class="nav-tab" onclick="switchSection('read-fatwa')">
+                <span class="grid-icon">👁️</span>
+                <span class="grid-title-main">Padhe Gaye Fatwe <span id="tab-count-read-fatwa" class="tab-count">0</span></span>
+                <span class="grid-subtitle">पढ़े गए फ़तवे</span>
             </div>
 
             <div id="tab-hindi-fatwa" class="nav-tab" onclick="openHindiFatwa()">
@@ -609,6 +622,8 @@
             "telegram": "Telegram (टेलीग्राम)",
             "video": "Video Bayan (वीडियो बयान)",
             "fatwa": "Fatwe (फ़तावे)",
+            "latest-fatwa": "Taaza Tareen Fatwa (ताज़ा तरीन फ़तवा — 1–2 din)",
+            "read-fatwa": "Padhe Gaye Fatwe (पढ़े गए फ़तवे)",
             "hindi-fatwa": "Hindi Fatwa (हिन्दी फ़तवा)",
             "mazmoon": "Mazmoon (मज़मून)",
             "gujarati-mazmoon": "Gujarati Mazmoon (ગુજરાતી મઝમૂન)",
@@ -621,6 +636,9 @@
         const MUFTI_SAHAB_NAME = "Mufti Abu Ahmad Muhammad Raza Noori Qadri Hanafi Popularly Known as M. J. Akbari";
         const DEFAULT_TAGLINE_TEXT = "Research Is Our Identity, Truth Is Our Voice!";
         const DARUL_IFTA_EMAIL = "gulzaretaibah284@gmail.com";
+
+        const READ_FATWAS_STORAGE_KEY = "darul_ifta_recent_read_fatwas";
+        const LATEST_FATWA_WINDOW_MS = 48 * 60 * 60 * 1000; // 1–2 din (48 hours)
 
         function isTextArticleType(type) {
             return type === "fatwa" || type === "mazmoon" || type === "tahqeeqat" || type === "khitab";
@@ -671,6 +689,44 @@
         function getMuftiNameForItem(item) {
             const itemMufti = item && (item.mufti || item.muftiName || item.mufti_name);
             return (itemMufti && String(itemMufti).trim()) ? String(itemMufti).trim() : MUFTI_SAHAB_NAME;
+        }
+
+        function parseItemTimestampMs(item) {
+            if (!item || typeof item !== "object") return 0;
+            const raw = item.createdAt || item.created_at || item.updatedAt || item.updated_at || item.timestamp || item.date;
+            if (!raw) return 0;
+            if (typeof raw === "number") return raw > 1e12 ? raw : raw * 1000;
+            if (typeof raw === "object" && typeof raw.seconds === "number") return raw.seconds * 1000;
+            const ms = Date.parse(String(raw));
+            return Number.isFinite(ms) ? ms : 0;
+        }
+
+        function isFatwaUploadedRecently(item) {
+            if (!item || item.type !== "fatwa") return false;
+            const ts = parseItemTimestampMs(item);
+            if (!ts) return false;
+            return (Date.now() - ts) <= LATEST_FATWA_WINDOW_MS;
+        }
+
+        function getReadFatwasMap() {
+            try {
+                const raw = JSON.parse(localStorage.getItem(READ_FATWAS_STORAGE_KEY) || "{}");
+                return (raw && typeof raw === "object") ? raw : {};
+            } catch (_) {
+                return {};
+            }
+        }
+
+        function recordReadFatwa(item) {
+            if (!item || item.type !== "fatwa") return;
+            const key = String(item.id || item._key || "");
+            if (!key) return;
+            const map = getReadFatwasMap();
+            map[key] = Date.now();
+            try {
+                localStorage.setItem(READ_FATWAS_STORAGE_KEY, JSON.stringify(map));
+            } catch (_) {}
+            updateTotalsDisplay();
         }
 
         function buildFatwaPdfFooterHTML(item, shareUrl) {
@@ -892,6 +948,15 @@
             const gujaratiMazmoonTotal = activeItems.filter(it => it && it.type === "mazmoon" && (it.lang || "hi") === "gu").length;
             const gujaratiCountEl = document.getElementById("tab-count-gujarati-mazmoon");
             if (gujaratiCountEl) gujaratiCountEl.innerText = String(gujaratiMazmoonTotal);
+
+            const latestTotal = activeItems.filter(it => isFatwaUploadedRecently(it)).length;
+            const latestCountEl = document.getElementById("tab-count-latest-fatwa");
+            if (latestCountEl) latestCountEl.innerText = String(latestTotal);
+
+            const readMap = getReadFatwasMap();
+            const readTotal = activeItems.filter(it => it && it.type === "fatwa" && Boolean(readMap[String(it.id || "")])).length;
+            const readCountEl = document.getElementById("tab-count-read-fatwa");
+            if (readCountEl) readCountEl.innerText = String(readTotal);
         }
 
         function updateHindiFilterButtonVisibility() {
@@ -1027,7 +1092,7 @@
                 });
             }
 
-            ['pdf', 'telegram', 'video', 'fatwa', 'mazmoon', 'tahqeeqat', 'khitab', 'sawaal', 'review'].forEach(sec => {
+            ['pdf', 'telegram', 'video', 'fatwa', 'latest-fatwa', 'read-fatwa', 'mazmoon', 'tahqeeqat', 'khitab', 'sawaal', 'review'].forEach(sec => {
                 const tabEl = document.getElementById('tab-' + sec);
                 if (tabEl) {
                     let isActive = false;
@@ -1577,7 +1642,7 @@
   .fatwa-title { font-size: 18px; font-weight: bold; color: #0f5132; margin-bottom: 14px; }
   .box-q { background: #f0fdf4; border-left: 4px solid #16a34a; padding: 12px 14px; border-radius: 6px; margin-bottom: 16px; }
   .lbl { font-size: 12px; font-weight: bold; color: #166534; margin-bottom: 6px; }
-  .body-txt { font-size: 15px; line-height: 1.8; white-space: pre-line; }
+  .body-txt { font-size: 17px; line-height: 1.85; white-space: pre-line; }
   .foot-link { margin-top: 20px; padding-top: 12px; border-top: 1px dashed #cbd5e1; font-size: 11.5px; color: #64748b; word-break: break-all; direction: ltr; text-align: left; }
   .foot-link a { color: #0f5132; text-decoration: underline; word-break: break-all; }
   .no-print { text-align: center; margin-bottom: 16px; direction: ltr; }
@@ -1633,6 +1698,8 @@
             const item = getTextItemByKey(itemId);
             if (!item) return;
 
+            recordReadFatwa(item);
+
             const isMazmoon = item.type === 'mazmoon';
             const isTahqeeqat = item.type === 'tahqeeqat';
             const isKhitab = item.type === 'khitab';
@@ -1662,6 +1729,10 @@
             }
             document.getElementById("modal-fatwa-answer").innerText = cleanA;
             modal.style.display = "block";
+
+            if (currentTab === "read-fatwa") {
+                loadFilteredContent();
+            }
         }
 
         function closeFatwaModal(event) {
@@ -1800,8 +1871,23 @@
             const listContainer = document.getElementById('content-list');
             const useHindiSeries = Boolean(isHindiFatwaMode && currentTab === "fatwa" && currentLang === "hi");
             const useGujaratiSeries = Boolean(isGujaratiMazmoonMode && currentTab === "mazmoon" && currentLang === "gu");
-            const byType = getIndexedItems(useHindiSeries, useGujaratiSeries)
-                .filter(item => item.type === currentTab);
+            const allIndexed = getIndexedItems(useHindiSeries, useGujaratiSeries);
+
+            let byType;
+            if (currentTab === "latest-fatwa") {
+                byType = allIndexed.filter(item => isFatwaUploadedRecently(item));
+            } else if (currentTab === "read-fatwa") {
+                const readMap = getReadFatwasMap();
+                byType = allIndexed
+                    .filter(item => item.type === "fatwa" && Boolean(readMap[String(item.id || item._key || "")]))
+                    .map(item => ({
+                        ...item,
+                        _readAt: Number(readMap[String(item.id || item._key || "")] || 0)
+                    }));
+            } else {
+                byType = allIndexed.filter(item => item.type === currentTab);
+            }
+
             const langsToRender = currentLang === "all" ? ["gu", "hi", "ur"] : [currentLang];
 
             let htmlOut = "";
@@ -1811,7 +1897,11 @@
                 const items = byType
                     .filter(item => (item.lang || "hi") === langCode && matchesQuery(item))
                     .slice()
-                    .sort((a, b) => b._seriesNum - a._seriesNum);
+                    .sort((a, b) => {
+                        if (currentTab === "read-fatwa") return (b._readAt || 0) - (a._readAt || 0);
+                        if (currentTab === "latest-fatwa") return parseItemTimestampMs(b) - parseItemTimestampMs(a);
+                        return b._seriesNum - a._seriesNum;
+                    });
 
                 if (items.length === 0) return;
                 totalFound += items.length;
@@ -1823,7 +1913,12 @@
             });
 
             if (totalFound === 0) {
-                listContainer.innerHTML = `<div style="text-align: center; color: #64748b; margin-top: 32px;">Is section ya bhasha mein abhi koi item nahi mila.</div>`;
+                const emptyMsg = currentTab === "latest-fatwa"
+                    ? "Pichle 1–2 din mein koi naya fatwa upload nahi hua hai."
+                    : (currentTab === "read-fatwa"
+                        ? "Abhi tak koi fatwa padha nahi gaya hai. Kisi fatwe ko kholne par woh yahan dikhega."
+                        : "Is section ya bhasha mein abhi koi item nahi mila.");
+                listContainer.innerHTML = `<div style="text-align: center; color: #64748b; margin-top: 32px;">${emptyMsg}</div>`;
                 return;
             }
 
@@ -2003,6 +2098,10 @@
                     const isTextItem = (data.type === "fatwa" || data.type === "mazmoon" || data.type === "tahqeeqat" || data.type === "khitab") && data.answer;
                     const isLinkItem = data.type !== "fatwa" && data.type !== "mazmoon" && data.type !== "tahqeeqat" && data.type !== "khitab" && data.url;
                     if (isTextItem || isLinkItem) {
+                        const rawCreated = data.createdAt || data.createdAtClient || data.updatedAt || "";
+                        const createdIso = (rawCreated && typeof rawCreated.toDate === "function")
+                            ? rawCreated.toDate().toISOString()
+                            : rawCreated;
                         docsData.push({
                             id: d.id,
                             num: data.num ?? data.number ?? null,
@@ -2014,7 +2113,8 @@
                             question: data.question || "",
                             answer: data.answer || "",
                             url: data.url || "",
-                            mufti: data.mufti || data.muftiName || data.mufti_name || ""
+                            mufti: data.mufti || data.muftiName || data.mufti_name || "",
+                            createdAt: createdIso
                         });
                     }
                 });
