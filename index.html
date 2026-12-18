@@ -112,7 +112,7 @@
             font-size: 11.5px;
             color: #64748b;
             font-weight: 500;
-            line-height: 1.2;
+            line-height: 1.25;
         }
         .nav-tab.active .grid-subtitle {
             color: #157347;
@@ -236,7 +236,7 @@
         .form-group label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 5px; color: #1e293b; }
         .form-group input, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; background-color: #f8fafc; color: #0f172a; }
         .form-group input:focus, .form-group textarea:focus { outline: none; border-color: #0f5132; background-color: #ffffff; }
-        .btn-submit { background: linear-gradient(135deg, #0f5132, #157347); color: #ffffff; border: none; padding: 11px; width: 100%; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 15px; }
+        .btn-submit { background: linear-gradient(135deg, #0f5132, #157347); color: #ffffff; border: none; padding: 11px; width: 100%; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 14.5px; line-height: 1.45; }
         .btn-submit:hover { opacity: 0.96; }
 
         .google-review-cta-box {
@@ -349,7 +349,7 @@
     <div id="before-lang-intro-box" class="before-lang-intro-box">
         <div class="intro-heading-bold">Introduction(हमारा परिचय)</div>
         <div id="before-lang-intro-text" class="intro-text-body collapsed"></div>
-        <button type="button" id="intro-toggle-btn" class="intro-toggle-btn" onclick="toggleIntroReadMore()">Read More</button>
+        <button type="button" id="intro-toggle-btn" class="intro-toggle-btn" onclick="toggleIntroReadMore()">Read More • مزید پڑھیں</button>
     </div>
 
     <!-- Compact 2-Column Grid Card Navigation Buttons -->
@@ -358,73 +358,73 @@
             <div id="tab-pdf" class="nav-tab active" onclick="switchSection('pdf')">
                 <span class="grid-icon">📕</span>
                 <span class="grid-title-main">PDF Kitabein <span id="tab-count-pdf" class="tab-count">0</span></span>
-                <span class="grid-subtitle">पीडीएफ किताबें</span>
+                <span class="grid-subtitle">पीडीएफ किताबें • پی ڈی ایف کتابیں</span>
             </div>
 
             <div id="tab-telegram" class="nav-tab" onclick="switchSection('telegram')">
                 <span class="grid-icon">✈️</span>
                 <span class="grid-title-main">Telegram <span id="tab-count-telegram" class="tab-count">0</span></span>
-                <span class="grid-subtitle">टेलीग्राम</span>
+                <span class="grid-subtitle">टेलीग्राम • ٹیلی گرام</span>
             </div>
 
             <div id="tab-video" class="nav-tab" onclick="switchSection('video')">
                 <span class="grid-icon">🎬</span>
                 <span class="grid-title-main">Video Bayan <span id="tab-count-video" class="tab-count">0</span></span>
-                <span class="grid-subtitle">वीडियो बयान</span>
+                <span class="grid-subtitle">वीडियो बयान • ویڈیو بیان</span>
             </div>
 
             <div id="tab-fatwa" class="nav-tab" onclick="switchSection('fatwa')">
                 <span class="grid-icon">📜</span>
                 <span class="grid-title-main">Fatwe <span id="tab-count-fatwa" class="tab-count">0</span></span>
-                <span class="grid-subtitle">फ़तावे</span>
+                <span class="grid-subtitle">फ़तावे • فتاویٰ</span>
             </div>
 
             <div id="tab-latest-fatwa" class="nav-tab" onclick="switchSection('latest-fatwa')">
                 <span class="grid-icon">🆕</span>
                 <span class="grid-title-main">Taaza Tareen Fatwe &amp; Mazmoon <span id="tab-count-latest-fatwa" class="tab-count">0</span></span>
-                <span class="grid-subtitle">ताज़ा तरीन फ़तवे और मज़मून</span>
+                <span class="grid-subtitle">ताज़ा तरीन फ़तवे और मज़मून • تازہ ترین فتاویٰ اور مضمون</span>
             </div>
 
             <div id="tab-read-fatwa" class="nav-tab" onclick="switchSection('read-fatwa')">
                 <span class="grid-icon">👁️</span>
                 <span class="grid-title-main">Padhe Gaye Fatwe &amp; Mazmoon <span id="tab-count-read-fatwa" class="tab-count">0</span></span>
-                <span class="grid-subtitle">24 घंटे में पढ़े गए (सबके)</span>
+                <span class="grid-subtitle">24 घंटे में पढ़े गए (सबके) • 24 گھنٹے میں پڑھے گئے</span>
             </div>
 
             <div id="tab-hindi-fatwa" class="nav-tab" onclick="openHindiFatwa()">
                 <span class="grid-icon">🕌</span>
                 <span class="grid-title-main">Hindi Fatwa <span id="tab-count-hindi-fatwa" class="tab-count">0</span></span>
-                <span class="grid-subtitle">हिन्दी फ़तवा</span>
+                <span class="grid-subtitle">हिन्दी फ़तवा • ہندی فتویٰ</span>
             </div>
 
             <div id="tab-mazmoon" class="nav-tab" onclick="switchSection('mazmoon')">
                 <span class="grid-icon">📝</span>
                 <span class="grid-title-main">Mazmoon <span id="tab-count-mazmoon" class="tab-count">0</span></span>
-                <span class="grid-subtitle">मज़मून</span>
+                <span class="grid-subtitle">मज़मून • مضمون</span>
             </div>
 
             <div id="tab-gujarati-mazmoon" class="nav-tab" onclick="openGujaratiMazmoon()">
                 <span class="grid-icon">📖</span>
                 <span class="grid-title-main">Gujarati Mazmoon <span id="tab-count-gujarati-mazmoon" class="tab-count">0</span></span>
-                <span class="grid-subtitle">ગુજરાતી મઝમૂન</span>
+                <span class="grid-subtitle">ગુજરાતી મઝમૂન • گجراتی مضمون</span>
             </div>
 
             <div id="tab-tahqeeqat" class="nav-tab" onclick="switchSection('tahqeeqat')">
                 <span class="grid-icon">🔍</span>
                 <span class="grid-title-main">Tahqeeqat <span id="tab-count-tahqeeqat" class="tab-count">0</span></span>
-                <span class="grid-subtitle">तहक़ीक़ात</span>
+                <span class="grid-subtitle">तहक़ीक़ात • تحقیقات</span>
             </div>
 
             <div id="tab-khitab" class="nav-tab" onclick="switchSection('khitab')">
                 <span class="grid-icon">🎙️</span>
                 <span class="grid-title-main">Khitab <span id="tab-count-khitab" class="tab-count">0</span></span>
-                <span class="grid-subtitle">ख़िताब</span>
+                <span class="grid-subtitle">ख़िताब • خطاب</span>
             </div>
 
             <div id="tab-sawaal" class="nav-tab" onclick="switchSection('sawaal')">
                 <span class="grid-icon">✉️</span>
                 <span class="grid-title-main">Sawaal</span>
-                <span class="grid-subtitle">सवाल</span>
+                <span class="grid-subtitle">सवाल • سوال</span>
             </div>
         </div>
 
@@ -433,25 +433,25 @@
             <div id="tab-review" class="nav-tab" onclick="switchSection('review')">
                 <span class="grid-icon">⭐</span>
                 <span class="grid-title-main">Review</span>
-                <span class="grid-subtitle">रिव्यू और रेटिंग</span>
+                <span class="grid-subtitle">रिव्यू और रेटिंग • ریویو اور ریٹنگ</span>
             </div>
         </div>
     </div>
 
     <div class="container">
         <div id="active-section-banner" class="active-section-banner">
-            <span id="active-section-label">PDF Kitabein (पीडीएफ किताबें)</span>
-            <span style="font-size: 11.5px; font-weight: 600;">नीचे देखें</span>
+            <span id="active-section-label">PDF Kitabein (पीडीएफ किताबें • پی ڈی ایف کتابیں)</span>
+            <span style="font-size: 11.5px; font-weight: 600;">नीचे देखें • نیچے دیکھیں</span>
         </div>
 
         <!-- Search & Language Filter -->
         <div id="filter-panel" class="filter-box">
             <input type="text" id="search-input" placeholder="Gujarati, Hindi, Urdu mein search karein..." oninput="handleSearch(this.value)">
             <div class="lang-filters">
-                <button type="button" class="lang-btn active" data-lang="all" onclick="setLangFilter('all')">Sabhi Bhasha</button>
-                <button type="button" id="lang-btn-gu" class="lang-btn" data-lang="gu" onclick="setLangFilter('gu')">ગુજરાતી</button>
-                <button type="button" id="lang-btn-hi" class="lang-btn" data-lang="hi" onclick="setLangFilter('hi')">हिन्दी</button>
-                <button type="button" id="lang-btn-ur" class="lang-btn" data-lang="ur" onclick="setLangFilter('ur')">اردو</button>
+                <button type="button" class="lang-btn active" data-lang="all" onclick="setLangFilter('all')">Sabhi Bhasha • سب زبانیں</button>
+                <button type="button" id="lang-btn-gu" class="lang-btn" data-lang="gu" onclick="setLangFilter('gu')">ગુજરાતી • گجراتی</button>
+                <button type="button" id="lang-btn-hi" class="lang-btn" data-lang="hi" onclick="setLangFilter('hi')">हिन्दी • ہندی</button>
+                <button type="button" id="lang-btn-ur" class="lang-btn" data-lang="ur" onclick="setLangFilter('ur')">اردو • اردو</button>
             </div>
         </div>
 
@@ -461,7 +461,7 @@
         <!-- Sawaal Section -->
         <div id="section-sawaal" style="display: none;">
             <div class="sawaal-box">
-                <h3>सवाल</h3>
+                <h3>सवाल • سوال</h3>
                 <p style="font-size: 13.5px; color: #475569; margin-bottom: 15px; font-weight: bold;">دارالافتاء گلزار طیبہ — جدید سوال / مسئلہ</p>
 
                 <div class="form-group">
@@ -482,7 +482,7 @@
                 </div>
                 <p style="font-size: 11px; color: #64748b; margin-bottom: 12px; font-style: italic;">(Note: Agar koi photo/document hai, toh kripya email ke zariye bhej dein.)</p>
 
-                <button type="button" class="btn-submit" onclick="submitSawaal()">Sawaal Save Karein &amp; Gmail Kholein</button>
+                <button type="button" class="btn-submit" onclick="submitSawaal()">Sawaal Save Karein &amp; Gmail Kholein • سوال محفوظ کریں</button>
                 <div id="sawaal-status-msg" style="font-size: 13px; margin-top: 10px; font-weight: bold;"></div>
             </div>
         </div>
@@ -531,7 +531,7 @@
                     <textarea id="r-comment" rows="4" placeholder="Website kaisi lagi? Apna anubhav ya sujhav likhein..."></textarea>
                 </div>
 
-                <button type="button" class="btn-submit" onclick="submitReview()">Review Submit Karein</button>
+                <button type="button" class="btn-submit" onclick="submitReview()">Review Submit Karein • ریویو جمع کریں</button>
                 <div id="review-status-msg" style="font-size: 13px; margin-top: 10px; font-weight: bold;"></div>
 
                 <div class="public-reviews-wrap">
@@ -591,19 +591,19 @@
         ];
 
         const SECTION_BANNERS = {
-            "pdf": "PDF Kitabein (पीडीएफ किताबें)",
-            "telegram": "Telegram (टेलीग्राम)",
-            "video": "Video Bayan (वीडियो बयान)",
-            "fatwa": "Fatwe (फ़तावे)",
-            "latest-fatwa": "Taaza Tareen Fatwe & Mazmoon (ताज़ा तरीन फ़तवे और मज़मून — 1–2 din)",
-            "read-fatwa": "Padhe Gaye Fatwe & Mazmoon (24 घंटे में पढ़े गए — सबके)",
-            "hindi-fatwa": "Hindi Fatwa (हिन्दी फ़तवा)",
-            "mazmoon": "Mazmoon (मज़मून)",
-            "gujarati-mazmoon": "Gujarati Mazmoon (ગુજરાતી મઝમૂન)",
-            "tahqeeqat": "Tahqeeqat (तहक़ीक़ात)",
-            "khitab": "Khitab (ख़िताब)",
-            "sawaal": "Sawaal (सवाल)",
-            "review": "Review (रिव्यू और रेटिंग)"
+            "pdf": "PDF Kitabein (पीडीएफ किताबें • پی ڈی ایف کتابیں)",
+            "telegram": "Telegram (टेलीग्राम • ٹیلی گرام)",
+            "video": "Video Bayan (वीडियो बयान • ویڈیو بیان)",
+            "fatwa": "Fatwe (फ़तावे • فتاویٰ)",
+            "latest-fatwa": "Taaza Tareen Fatwe & Mazmoon (ताज़ा तरीन फ़तवे और मज़मून • تازہ ترین فتاویٰ اور مضمون — 1–2 din)",
+            "read-fatwa": "Padhe Gaye Fatwe & Mazmoon (24 घंटे में पढ़े गए • 24 گھنٹے میں پڑھے گئے — सबके)",
+            "hindi-fatwa": "Hindi Fatwa (हिन्दी फ़तवा • ہندی فتویٰ)",
+            "mazmoon": "Mazmoon (मज़मून • مضمون)",
+            "gujarati-mazmoon": "Gujarati Mazmoon (ગુજરાતી મઝમૂન • گجراتی مضمون)",
+            "tahqeeqat": "Tahqeeqat (तहक़ीक़ात • تحقیقات)",
+            "khitab": "Khitab (ख़िताब • خطاب)",
+            "sawaal": "Sawaal (सवाल • سوال)",
+            "review": "Review (रिव्यू और रेटिंग • ریویو اور ریٹنگ)"
         };
 
         const MUFTI_SAHAB_NAME = "Mufti Abu Ahmad Muhammad Raza Noori Qadri Hanafi Popularly Known as M. J. Akbari";
@@ -612,8 +612,8 @@
 
         const READ_HISTORY_STORAGE_KEY = "darul_ifta_shared_read_history_24h";
         const ITEMS_CACHE_STORAGE_KEY = "darul_ifta_items_cache_v1";
-        const READ_HISTORY_WINDOW_MS = 24 * 60 * 60 * 1000; // 24 hours
-        const LATEST_FATWA_WINDOW_MS = 48 * 60 * 60 * 1000; // 1–2 din (48 hours)
+        const READ_HISTORY_WINDOW_MS = 24 * 60 * 60 * 1000;
+        const LATEST_FATWA_WINDOW_MS = 48 * 60 * 60 * 1000;
 
         function isTextArticleType(type) {
             return type === "fatwa" || type === "mazmoon" || type === "tahqeeqat" || type === "khitab";
@@ -867,10 +867,10 @@
             isIntroExpanded = !isIntroExpanded;
             if (isIntroExpanded) {
                 textEl.classList.remove("collapsed");
-                btnEl.innerText = "Show Less";
+                btnEl.innerText = "Show Less • مختصر کریں";
             } else {
                 textEl.classList.add("collapsed");
-                btnEl.innerText = "Read More";
+                btnEl.innerText = "Read More • مزید پڑھیں";
             }
         }
 
@@ -928,7 +928,7 @@
                     isIntroExpanded = false;
                     sectionIntroText.classList.add("collapsed");
                     if (introToggleBtn) {
-                        introToggleBtn.innerText = "Read More";
+                        introToggleBtn.innerText = "Read More • مزید پڑھیں";
                         introToggleBtn.style.display = "inline-block";
                     }
                     sectionIntroBox.style.display = "block";
@@ -937,7 +937,7 @@
                     isIntroExpanded = false;
                     sectionIntroText.classList.add("collapsed");
                     if (introToggleBtn) {
-                        introToggleBtn.innerText = "Read More";
+                        introToggleBtn.innerText = "Read More • مزید پڑھیں";
                         introToggleBtn.style.display = "none";
                     }
                     sectionIntroBox.style.display = "none";
