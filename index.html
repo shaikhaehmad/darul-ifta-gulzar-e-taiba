@@ -204,7 +204,6 @@
         .btn-view { background: linear-gradient(135deg, #0f5132, #157347); color: #ffffff; text-decoration: none; border: none; cursor: pointer; padding: 9px 14px; border-radius: 8px; font-size: 13px; font-weight: bold; text-align: center; white-space: nowrap; box-shadow: 0 2px 4px rgba(15,81,50,0.2); transition: transform 0.12s ease, opacity 0.15s ease; }
         .btn-view:hover { opacity: 0.94; transform: translateY(-1px); }
 
-        /* 3-Option Fatwa / Mazmoon / Tahqeeqat / Khitab Buttons (Copy, Share, Download) */
         .fatwa-3btn-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
         .f-btn { border: 1px solid transparent; cursor: pointer; padding: 7px 6px; border-radius: 8px; font-size: 11.5px; font-weight: bold; display: inline-flex; align-items: center; justify-content: center; gap: 3px; white-space: nowrap; box-shadow: 0 1px 2px rgba(15,23,42,0.06); transition: transform 0.12s ease, filter 0.15s ease; }
         .f-btn:hover { filter: brightness(0.97); transform: translateY(-1px); }
@@ -216,7 +215,6 @@
         .modal-fatwa-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid #e2e8f0; align-items: center; }
         .modal-fatwa-toolbar .f-btn { padding: 8px 12px; font-size: 12px; }
 
-        /* Direct App Share Popover / Modal */
         .share-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 1200; padding: 16px; align-items: center; justify-content: center; }
         .share-backdrop.open { display: flex; }
         .share-sheet { background: #ffffff; width: 100%; max-width: 380px; border-radius: 14px; padding: 18px; box-shadow: 0 14px 35px rgba(15,23,42,0.3); border: 1px solid #e2e8f0; }
@@ -253,31 +251,10 @@
             gap: 12px;
             flex-wrap: wrap;
         }
-        .google-review-cta-text {
-            font-size: 13px;
-            color: #78350f;
-            font-weight: bold;
-            line-height: 1.4;
-        }
-        .btn-google-review {
-            background: linear-gradient(135deg, #d97706, #b45309);
-            color: #ffffff;
-            text-decoration: none;
-            padding: 9px 14px;
-            border-radius: 8px;
-            font-size: 13px;
-            font-weight: bold;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            white-space: nowrap;
-            box-shadow: 0 2px 5px rgba(180, 83, 9, 0.25);
-        }
-        .btn-google-review:hover {
-            opacity: 0.94;
-        }
+        .google-review-cta-text { font-size: 13px; color: #78350f; font-weight: bold; line-height: 1.4; }
+        .btn-google-review { background: linear-gradient(135deg, #d97706, #b45309); color: #ffffff; text-decoration: none; padding: 9px 14px; border-radius: 8px; font-size: 13px; font-weight: bold; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; box-shadow: 0 2px 5px rgba(180, 83, 9, 0.25); }
+        .btn-google-review:hover { opacity: 0.94; }
 
-        /* Play Store Style Rating & Reviews */
         .ps-summary-card { display: grid; grid-template-columns: 165px 1fr; gap: 20px; align-items: center; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; margin-bottom: 18px; }
         .ps-score-box { text-align: center; border-right: 1px solid #e2e8f0; padding-right: 14px; }
         .ps-big-score { font-size: 42px; font-weight: bold; color: #0f172a; line-height: 1.1; }
@@ -305,7 +282,6 @@
         .pub-rev-date { font-size: 11px; color: #64748b; margin-top: 2px; }
         .pub-rev-comment { font-size: 13.5px; color: #334155; line-height: 1.55; white-space: pre-line; margin-top: 4px; }
 
-        /* Direct Fatwa / Mazmoon / Tahqeeqat / Khitab Text Reader Modal */
         .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); z-index: 999; padding: 16px; overflow-y: auto; }
         .modal-card { background: #ffffff; max-width: 680px; margin: 30px auto; border-radius: 12px; padding: 22px; box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
         .modal-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; border-bottom: 2px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 14px; }
@@ -376,7 +352,7 @@
         <button type="button" id="intro-toggle-btn" class="intro-toggle-btn" onclick="toggleIntroReadMore()">Read More</button>
     </div>
 
-    <!-- Compact 2-Column Grid Card Navigation Buttons (English Top Bold, Hindi/Gujarati Bottom Small) -->
+    <!-- Compact 2-Column Grid Card Navigation Buttons -->
     <div class="nav-wrapper">
         <div class="nav-container">
             <div id="tab-pdf" class="nav-tab active" onclick="switchSection('pdf')">
@@ -405,14 +381,14 @@
 
             <div id="tab-latest-fatwa" class="nav-tab" onclick="switchSection('latest-fatwa')">
                 <span class="grid-icon">🆕</span>
-                <span class="grid-title-main">Taaza Tareen Fatwa <span id="tab-count-latest-fatwa" class="tab-count">0</span></span>
-                <span class="grid-subtitle">ताज़ा तरीन फ़तवा</span>
+                <span class="grid-title-main">Taaza Tareen Fatwe &amp; Mazmoon <span id="tab-count-latest-fatwa" class="tab-count">0</span></span>
+                <span class="grid-subtitle">ताज़ा तरीन फ़तवे और मज़मून</span>
             </div>
 
             <div id="tab-read-fatwa" class="nav-tab" onclick="switchSection('read-fatwa')">
                 <span class="grid-icon">👁️</span>
-                <span class="grid-title-main">Padhe Gaye Fatwe <span id="tab-count-read-fatwa" class="tab-count">0</span></span>
-                <span class="grid-subtitle">पढ़े गए फ़तवे</span>
+                <span class="grid-title-main">Padhe Gaye Fatwe &amp; Mazmoon <span id="tab-count-read-fatwa" class="tab-count">0</span></span>
+                <span class="grid-subtitle">24 घंटे में पढ़े गए (सबके)</span>
             </div>
 
             <div id="tab-hindi-fatwa" class="nav-tab" onclick="openHindiFatwa()">
@@ -522,7 +498,6 @@
                     <a href="https://g.page/r/CZoJqVtzqEStECE/review" target="_blank" rel="noopener noreferrer" class="btn-google-review">⭐ Google par Review Dein</a>
                 </div>
 
-                <!-- Play Store Rating Summary -->
                 <div class="ps-summary-card">
                     <div class="ps-score-box">
                         <div id="ps-avg-score" class="ps-big-score">0.0</div>
@@ -532,7 +507,6 @@
                     <div class="ps-bars-box" id="ps-rating-bars"></div>
                 </div>
 
-                <!-- Review Submit Form -->
                 <div class="form-group">
                     <label>Aapka Naam:</label>
                     <input type="text" id="r-name" placeholder="Apna naam likhein">
@@ -560,7 +534,6 @@
                 <button type="button" class="btn-submit" onclick="submitReview()">Review Submit Karein</button>
                 <div id="review-status-msg" style="font-size: 13px; margin-top: 10px; font-weight: bold;"></div>
 
-                <!-- Public Reviews List -->
                 <div class="public-reviews-wrap">
                     <div class="public-reviews-title">Logon ke Reviews</div>
                     <div id="public-reviews-list">
@@ -622,8 +595,8 @@
             "telegram": "Telegram (टेलीग्राम)",
             "video": "Video Bayan (वीडियो बयान)",
             "fatwa": "Fatwe (फ़तावे)",
-            "latest-fatwa": "Taaza Tareen Fatwa (ताज़ा तरीन फ़तवा — 1–2 din)",
-            "read-fatwa": "Padhe Gaye Fatwe (पढ़े गए फ़तवे)",
+            "latest-fatwa": "Taaza Tareen Fatwe & Mazmoon (ताज़ा तरीन फ़तवे और मज़मून — 1–2 din)",
+            "read-fatwa": "Padhe Gaye Fatwe & Mazmoon (24 घंटे में पढ़े गए — सबके)",
             "hindi-fatwa": "Hindi Fatwa (हिन्दी फ़तवा)",
             "mazmoon": "Mazmoon (मज़मून)",
             "gujarati-mazmoon": "Gujarati Mazmoon (ગુજરાતી મઝમૂન)",
@@ -637,11 +610,17 @@
         const DEFAULT_TAGLINE_TEXT = "Research Is Our Identity, Truth Is Our Voice!";
         const DARUL_IFTA_EMAIL = "gulzaretaibah284@gmail.com";
 
-        const READ_FATWAS_STORAGE_KEY = "darul_ifta_recent_read_fatwas";
+        const READ_HISTORY_STORAGE_KEY = "darul_ifta_shared_read_history_24h";
+        const ITEMS_CACHE_STORAGE_KEY = "darul_ifta_items_cache_v1";
+        const READ_HISTORY_WINDOW_MS = 24 * 60 * 60 * 1000; // 24 hours
         const LATEST_FATWA_WINDOW_MS = 48 * 60 * 60 * 1000; // 1–2 din (48 hours)
 
         function isTextArticleType(type) {
             return type === "fatwa" || type === "mazmoon" || type === "tahqeeqat" || type === "khitab";
+        }
+
+        function isReadHistoryEligibleType(type) {
+            return type === "fatwa" || type === "mazmoon";
         }
 
         function normalizeTextForDisplay(str) {
@@ -691,9 +670,7 @@
             return (itemMufti && String(itemMufti).trim()) ? String(itemMufti).trim() : MUFTI_SAHAB_NAME;
         }
 
-        function parseItemTimestampMs(item) {
-            if (!item || typeof item !== "object") return 0;
-            const raw = item.createdAt || item.created_at || item.updatedAt || item.updated_at || item.timestamp || item.date;
+        function parseTimestampMs(raw) {
             if (!raw) return 0;
             if (typeof raw === "number") return raw > 1e12 ? raw : raw * 1000;
             if (typeof raw === "object" && typeof raw.seconds === "number") return raw.seconds * 1000;
@@ -701,31 +678,90 @@
             return Number.isFinite(ms) ? ms : 0;
         }
 
-        function isFatwaUploadedRecently(item) {
-            if (!item || item.type !== "fatwa") return false;
+        function parseItemTimestampMs(item) {
+            if (!item || typeof item !== "object") return 0;
+            const raw = item.createdAt || item.created_at || item.updatedAt || item.updated_at || item.timestamp || item.date;
+            return parseTimestampMs(raw);
+        }
+
+        function isLatestFatwaOrMazmoon(item) {
+            if (!item || !isReadHistoryEligibleType(item.type)) return false;
             const ts = parseItemTimestampMs(item);
             if (!ts) return false;
             return (Date.now() - ts) <= LATEST_FATWA_WINDOW_MS;
         }
 
-        function getReadFatwasMap() {
+        let sharedReadHistoryMap = {};
+
+        function loadLocalReadHistoryMap() {
             try {
-                const raw = JSON.parse(localStorage.getItem(READ_FATWAS_STORAGE_KEY) || "{}");
+                const raw = JSON.parse(localStorage.getItem(READ_HISTORY_STORAGE_KEY) || "{}");
                 return (raw && typeof raw === "object") ? raw : {};
             } catch (_) {
                 return {};
             }
         }
 
-        function recordReadFatwa(item) {
-            if (!item || item.type !== "fatwa") return;
+        function saveLocalReadHistoryMap(map) {
+            try {
+                localStorage.setItem(READ_HISTORY_STORAGE_KEY, JSON.stringify(map));
+            } catch (_) {}
+        }
+
+        function getActiveReadHistoryMap24h() {
+            const now = Date.now();
+            const merged = { ...loadLocalReadHistoryMap(), ...sharedReadHistoryMap };
+            const active = {};
+            Object.keys(merged).forEach(k => {
+                const ts = Number(merged[k]) || 0;
+                if (ts > 0 && (now - ts) <= READ_HISTORY_WINDOW_MS) {
+                    active[k] = ts;
+                }
+            });
+            return active;
+        }
+
+        window.setLiveReadHistory24h = function(entries) {
+            const now = Date.now();
+            const nextMap = {};
+            if (Array.isArray(entries)) {
+                entries.forEach(e => {
+                    const key = String(e.itemId || e.id || "");
+                    const ts = parseTimestampMs(e.readAtMs || e.readAt || e.createdAt);
+                    if (key && ts > 0 && (now - ts) <= READ_HISTORY_WINDOW_MS) {
+                        if (!nextMap[key] || ts > nextMap[key]) {
+                            nextMap[key] = ts;
+                        }
+                    }
+                });
+            }
+            sharedReadHistoryMap = nextMap;
+            saveLocalReadHistoryMap({ ...loadLocalReadHistoryMap(), ...nextMap });
+            updateTotalsDisplay();
+            if (currentTab === "read-fatwa") {
+                loadFilteredContent();
+            }
+        };
+
+        function recordReadItem(item) {
+            if (!item || !isReadHistoryEligibleType(item.type)) return;
             const key = String(item.id || item._key || "");
             if (!key) return;
-            const map = getReadFatwasMap();
-            map[key] = Date.now();
-            try {
-                localStorage.setItem(READ_FATWAS_STORAGE_KEY, JSON.stringify(map));
-            } catch (_) {}
+            const nowMs = Date.now();
+
+            sharedReadHistoryMap[key] = nowMs;
+            const localMap = loadLocalReadHistoryMap();
+            localMap[key] = nowMs;
+            saveLocalReadHistoryMap(localMap);
+
+            if (typeof window.recordReadHistoryToFirestore === "function") {
+                window.recordReadHistoryToFirestore({
+                    itemId: key,
+                    type: item.type,
+                    readAtMs: nowMs
+                }).catch(err => console.warn("Read history sync error:", err));
+            }
+
             updateTotalsDisplay();
         }
 
@@ -765,8 +801,8 @@
         let currentSiteConfig = {
             logoUrl: "",
             logoEnabled: false,
-            muftiName: "",
-            muftiEnabled: false,
+            muftiName: MUFTI_SAHAB_NAME,
+            muftiEnabled: true,
             tagline: DEFAULT_TAGLINE_TEXT,
             taglineEnabled: true,
             introText: "",
@@ -785,7 +821,7 @@
             const rawLogo = (cfg && cfg.logoUrl) ? String(cfg.logoUrl).trim() : "";
             const rawMufti = (cfg && (cfg.muftiName || cfg.headerMuftiName || cfg.mufti_name))
                 ? normalizeTextForDisplay(cfg.muftiName || cfg.headerMuftiName || cfg.mufti_name)
-                : "";
+                : MUFTI_SAHAB_NAME;
             const hasExplicitMuftiFlag = cfg && (cfg.muftiEnabled !== undefined || cfg.headerMuftiEnabled !== undefined);
 
             const hasTaglineField = cfg && (
@@ -949,12 +985,12 @@
             const gujaratiCountEl = document.getElementById("tab-count-gujarati-mazmoon");
             if (gujaratiCountEl) gujaratiCountEl.innerText = String(gujaratiMazmoonTotal);
 
-            const latestTotal = activeItems.filter(it => isFatwaUploadedRecently(it)).length;
+            const latestTotal = activeItems.filter(it => isLatestFatwaOrMazmoon(it)).length;
             const latestCountEl = document.getElementById("tab-count-latest-fatwa");
             if (latestCountEl) latestCountEl.innerText = String(latestTotal);
 
-            const readMap = getReadFatwasMap();
-            const readTotal = activeItems.filter(it => it && it.type === "fatwa" && Boolean(readMap[String(it.id || "")])).length;
+            const readMap = getActiveReadHistoryMap24h();
+            const readTotal = activeItems.filter(it => it && isReadHistoryEligibleType(it.type) && Boolean(readMap[String(it.id || "")])).length;
             const readCountEl = document.getElementById("tab-count-read-fatwa");
             if (readCountEl) readCountEl.innerText = String(readTotal);
         }
@@ -1034,6 +1070,9 @@
             const fb = getFallbackDataSafe();
             if (Array.isArray(items) && items.length > 0) {
                 activeItems = attachMuftiToItemsList(items);
+                try {
+                    localStorage.setItem(ITEMS_CACHE_STORAGE_KEY, JSON.stringify(activeItems));
+                } catch (_) {}
             } else if (fb.length > 0) {
                 activeItems = attachMuftiToItemsList(fb.slice());
             } else {
@@ -1165,14 +1204,8 @@
             }
         }
 
-        function previewReviewRating(starNum) {
-            paintStarButtons(starNum);
-        }
-
-        function resetReviewRatingPreview() {
-            paintStarButtons(selectedReviewRating);
-        }
-
+        function previewReviewRating(starNum) { paintStarButtons(starNum); }
+        function resetReviewRatingPreview() { paintStarButtons(selectedReviewRating); }
         function selectReviewRating(ratingValue) {
             selectedReviewRating = Math.min(5, Math.max(1, Number(ratingValue) || 5));
             paintStarButtons(selectedReviewRating);
@@ -1289,7 +1322,6 @@
             };
 
             let savedNo = null;
-
             if (typeof window.saveReviewToFirestore === "function") {
                 try {
                     savedNo = await window.saveReviewToFirestore(payload);
@@ -1298,13 +1330,7 @@
                 }
             }
 
-            allReviewsList = [
-                {
-                    ...payload,
-                    reviewNumber: savedNo || (allReviewsList.length + 1)
-                },
-                ...allReviewsList
-            ];
+            allReviewsList = [{ ...payload, reviewNumber: savedNo || (allReviewsList.length + 1) }, ...allReviewsList];
             renderPlayStoreReviewsUI();
 
             if (statusEl) {
@@ -1348,54 +1374,36 @@
 
         function openHindiFatwa() {
             currentLang = "hi";
-            document.querySelectorAll(".lang-btn").forEach(btn => {
-                btn.classList.toggle("active", btn.dataset.lang === "hi");
-            });
+            document.querySelectorAll(".lang-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.lang === "hi"));
             switchSection("fatwa", true, false, false);
         }
 
         function openGujaratiMazmoon() {
             currentLang = "gu";
-            document.querySelectorAll(".lang-btn").forEach(btn => {
-                btn.classList.toggle("active", btn.dataset.lang === "gu");
-            });
+            document.querySelectorAll(".lang-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.lang === "gu"));
             switchSection("mazmoon", false, true, false);
         }
 
         function handleSearch(val) {
             searchQuery = val || "";
-            if (currentTab !== "sawaal" && currentTab !== "review") {
-                loadFilteredContent();
-            }
+            if (currentTab !== "sawaal" && currentTab !== "review") loadFilteredContent();
         }
 
-        function normalizeStr(s) {
-            return (s || "").toLowerCase().normalize("NFKC").trim();
-        }
+        function normalizeStr(s) { return (s || "").toLowerCase().normalize("NFKC").trim(); }
 
         function matchesQuery(item) {
             if (!searchQuery.trim()) return true;
             const q = normalizeStr(searchQuery);
             const hay = [item.displayTitle, item.title, item.question, item.answer, item.lang, item.type, item.mufti]
-                .map(normalizeStr)
-                .join(" ");
+                .map(normalizeStr).join(" ");
             return hay.includes(q);
         }
 
         function escapeHTML(str) {
-            return (str || "")
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;")
-                .replace(/'/g, "&#39;");
+            return (str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
         }
+        function escapeAttr(str) { return escapeHTML(str); }
 
-        function escapeAttr(str) {
-            return escapeHTML(str);
-        }
-
-        // --- Fatwa, Mazmoon, Tahqeeqat & Khitab Copy, Direct App Share & PDF/Download Helpers ---
         function getTextItemByKey(itemKey) {
             const useHindiSeries = Boolean(isHindiFatwaMode && currentTab === "fatwa" && currentLang === "hi");
             const useGujaratiSeries = Boolean(isGujaratiMazmoonMode && currentTab === "mazmoon" && currentLang === "gu");
@@ -1422,27 +1430,17 @@
             const muftiName = getMuftiNameForItem(item);
             const cleanQ = normalizeTextForDisplay(item.question || "");
             const cleanA = normalizeTextForDisplay(item.answer || "");
-            const parts = [];
-            parts.push("دارالافتاء گلزار طیبہ");
+            const parts = ["دارالافتاء گلزار طیبہ"];
             if (muftiName) parts.push(muftiName);
             if (titleToUse) parts.push(`عنوان: ${titleToUse}`);
-            if (isQuestionArticle && cleanQ) {
-                parts.push(`\n--- سوال / مسئلہ ---\n${cleanQ}`);
-            }
+            if (isQuestionArticle && cleanQ) parts.push(`\n--- سوال / مسئلہ ---\n${cleanQ}`);
             if (cleanA) {
-                if (item.type === 'mazmoon') {
-                    parts.push(`\n--- مضمون ---\n${cleanA}`);
-                } else if (item.type === 'tahqeeqat') {
-                    parts.push(`\n--- تحقیق ---\n${cleanA}`);
-                } else if (item.type === 'khitab') {
-                    parts.push(`\n--- خطاب ---\n${cleanA}`);
-                } else {
-                    parts.push(`\n--- جواب / فتویٰ ---\n${cleanA}`);
-                }
+                if (item.type === 'mazmoon') parts.push(`\n--- مضمون ---\n${cleanA}`);
+                else if (item.type === 'tahqeeqat') parts.push(`\n--- تحقیق ---\n${cleanA}`);
+                else if (item.type === 'khitab') parts.push(`\n--- خطاب ---\n${cleanA}`);
+                else parts.push(`\n--- جواب / فتویٰ ---\n${cleanA}`);
             }
-            if (itemKey) {
-                parts.push(`\nلنک: ${getFatwaShareUrl(itemKey, item.type)}`);
-            }
+            if (itemKey) parts.push(`\nلنک: ${getFatwaShareUrl(itemKey, item.type)}`);
             return parts.join("\n").trim();
         }
 
@@ -1451,17 +1449,12 @@
             const prevText = btnEl.dataset.origLabel || btnEl.innerHTML;
             btnEl.dataset.origLabel = prevText;
             btnEl.innerHTML = tempLabel;
-            setTimeout(() => {
-                btnEl.innerHTML = btnEl.dataset.origLabel || prevText;
-            }, durationMs);
+            setTimeout(() => { btnEl.innerHTML = btnEl.dataset.origLabel || prevText; }, durationMs);
         }
 
         async function copyTextFallback(text) {
             if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-                try {
-                    await navigator.clipboard.writeText(text);
-                    return true;
-                } catch (_) {}
+                try { await navigator.clipboard.writeText(text); return true; } catch (_) {}
             }
             const ta = document.createElement("textarea");
             ta.value = text;
@@ -1471,11 +1464,7 @@
             document.body.appendChild(ta);
             ta.select();
             let ok = false;
-            try {
-                ok = document.execCommand("copy");
-            } catch (_) {
-                ok = false;
-            }
+            try { ok = document.execCommand("copy"); } catch (_) { ok = false; }
             document.body.removeChild(ta);
             return ok;
         }
@@ -1483,32 +1472,24 @@
         async function copyFatwaById(itemKey, btnEl) {
             const item = getTextItemByKey(itemKey);
             if (!item) return;
-            const fullText = formatFatwaPlainText(item, itemKey);
-            const copied = await copyTextFallback(fullText);
-            if (copied) {
-                flashButtonText(btnEl, "✓ Copied");
-            } else {
-                alert("Copy nahi ho saka, kripya text select karke copy karein.");
-            }
+            const copied = await copyTextFallback(formatFatwaPlainText(item, itemKey));
+            if (copied) flashButtonText(btnEl, "✓ Copied");
+            else alert("Copy nahi ho saka, kripya text select karke copy karein.");
         }
 
         function openShareMenuById(itemKey) {
             const item = getTextItemByKey(itemKey);
             if (!item) return;
             activeShareKey = String(item._key);
-
             const titleToUse = normalizeTextForDisplay(item.displayTitle || item.title || getArticleDefaultLabel(item.type));
             const shareUrl = getFatwaShareUrl(activeShareKey, item.type);
             const shareText = formatFatwaPlainText(item, activeShareKey);
             const waUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
             const tgUrl = `https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(titleToUse + " - Darul Ifta Gulzar-e-Taiba")}`;
-
             document.getElementById("share-sheet-title").innerText = titleToUse;
-
             const sysBtnHTML = navigator.share
                 ? `<button type="button" class="share-app-btn share-sys" onclick="triggerSystemShare()">📤 Aur Apps</button>`
                 : `<button type="button" class="share-app-btn share-sys" onclick="copyFatwaTextOnly(this)">📋 Poora Text Copy</button>`;
-
             document.getElementById("share-app-buttons").innerHTML = `
                 <a href="${escapeAttr(waUrl)}" target="_blank" rel="noopener noreferrer" class="share-app-btn share-wa">💬 WhatsApp</a>
                 <a href="${escapeAttr(tgUrl)}" target="_blank" rel="noopener noreferrer" class="share-app-btn share-tg">✈️ Telegram</a>
@@ -1516,7 +1497,6 @@
                 ${sysBtnHTML}
                 <button type="button" class="share-app-btn share-txt-dl" onclick="downloadFatwaTxtOnly(this)">📄 Text File (.txt) Download</button>
             `;
-
             document.getElementById("fatwa-share-modal").classList.add("open");
         }
 
@@ -1532,11 +1512,8 @@
             const item = getTextItemByKey(activeShareKey);
             const shareUrl = getFatwaShareUrl(activeShareKey, item ? item.type : 'fatwa');
             const ok = await copyTextFallback(shareUrl);
-            if (ok) {
-                flashButtonText(btnEl, "✓ Link Copied");
-            } else {
-                prompt("Is link ko copy karein:", shareUrl);
-            }
+            if (ok) flashButtonText(btnEl, "✓ Link Copied");
+            else prompt("Is link ko copy karein:", shareUrl);
         }
 
         async function copyFatwaTextOnly(btnEl) {
@@ -1554,11 +1531,7 @@
             const titleToUse = normalizeTextForDisplay(item.displayTitle || item.title || getArticleDefaultLabel(item.type));
             const shareUrl = getFatwaShareUrl(activeShareKey, item.type);
             try {
-                await navigator.share({
-                    title: titleToUse + " - Darul Ifta Gulzar-e-Taiba",
-                    text: formatFatwaPlainText(item, activeShareKey),
-                    url: shareUrl
-                });
+                await navigator.share({ title: titleToUse + " - Darul Ifta Gulzar-e-Taiba", text: formatFatwaPlainText(item, activeShareKey), url: shareUrl });
             } catch (_) {}
         }
 
@@ -1568,19 +1541,12 @@
             if (!item) return;
             const titleToUse = normalizeTextForDisplay(item.displayTitle || item.title || getArticleDefaultLabel(item.type).toLowerCase());
             const content = formatFatwaPlainText(item, activeShareKey);
-            const safeSlug = titleToUse
-                .replace(/[\\/:*?"<>|]+/g, "_")
-                .trim()
-                .slice(0, 50) || "document";
-
+            const safeSlug = titleToUse.replace(/[\\/:*?"<>|]+/g, "_").trim().slice(0, 50) || "document";
             const blob = new Blob(["\uFEFF" + content], { type: "text/plain;charset=utf-8" });
             const url = URL.createObjectURL(blob);
             const a = document.createElement("a");
-            a.href = url;
-            a.download = `${safeSlug}.txt`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
+            a.href = url; a.download = `${safeSlug}.txt`;
+            document.body.appendChild(a); a.click(); document.body.removeChild(a);
             setTimeout(() => URL.revokeObjectURL(url), 1000);
             flashButtonText(btnEl, "✓ TXT Downloaded");
         }
@@ -1588,7 +1554,6 @@
         function downloadFatwaById(itemKey, btnEl) {
             const item = getTextItemByKey(itemKey);
             if (!item) return;
-
             const isMazmoon = item.type === 'mazmoon';
             const isTahqeeqat = item.type === 'tahqeeqat';
             const isKhitab = item.type === 'khitab';
@@ -1597,108 +1562,39 @@
             const muftiName = getMuftiNameForItem(item);
             const cleanQ = normalizeTextForDisplay(item.question || "");
             const cleanA = normalizeTextForDisplay(item.answer || "");
-            const combinedText = cleanA + cleanQ;
-            const hasUrduScript = /[\u0600-\u06FF]/.test(combinedText);
+            const hasUrduScript = /[\u0600-\u06FF]/.test(cleanA + cleanQ);
             const dir = (item.lang === "ur" || hasUrduScript) ? "rtl" : "ltr";
             const align = dir === "rtl" ? "right" : "left";
             const shareUrl = getFatwaShareUrl(item._key, item.type);
-
             const printWin = window.open("", "_blank", "width=760,height=900");
             if (!printWin) {
                 alert("Pop-up block hai; kripya browser pop-up allow karein ya Share se TXT download karein.");
                 return;
             }
-
             const safeTitle = escapeHTML(titleToUse);
             const safeMufti = escapeHTML(muftiName);
             const safeQ = escapeHTML(cleanQ || titleToUse);
             const safeA = escapeHTML(cleanA);
-            const docSub = isMazmoon
-                ? "Official Mazmoon Document"
-                : (isTahqeeqat ? "Official Tahqeeqat Document" : (isKhitab ? "Official Khitab Document" : "Official Fatwa Document"));
-            const ansLabel = isMazmoon
-                ? "Mazmoon / Tafseel"
-                : (isTahqeeqat ? "Tahqeeqat / Tafseel" : (isKhitab ? "Khitab / Tafseel" : "Jawab / Fatwa"));
+            const docSub = isMazmoon ? "Official Mazmoon Document" : (isTahqeeqat ? "Official Tahqeeqat Document" : (isKhitab ? "Official Khitab Document" : "Official Fatwa Document"));
+            const ansLabel = isMazmoon ? "Mazmoon / Tafseel" : (isTahqeeqat ? "Tahqeeqat / Tafseel" : (isKhitab ? "Khitab / Tafseel" : "Jawab / Fatwa"));
             const muftiBannerHTML = safeMufti ? `<div class="mufti-name">${safeMufti}</div>` : "";
-            const qBoxHTML = hideQuestionBox ? "" : `
-    <div class="box-q">
-      <div class="lbl">Sawal / Masla</div>
-      <div class="body-txt">${safeQ}</div>
-    </div>`;
-
+            const qBoxHTML = hideQuestionBox ? "" : `<div class="box-q"><div class="lbl">Sawal / Masla</div><div class="body-txt">${safeQ}</div></div>`;
             printWin.document.open();
-            printWin.document.write(`<!DOCTYPE html>
-<html lang="hi">
-<head>
-<meta charset="UTF-8">
-<title>${safeTitle} - Darul Ifta Gulzar-e-Taiba</title>
-<style>
-  body { font-family: Arial, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; padding: 24px; }
-  .sheet { max-width: 720px; margin: 0 auto; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 28px; direction: ${dir}; text-align: ${align}; }
-  .top-banner { text-align: center; border-bottom: 2px solid #0f5132; padding-bottom: 14px; margin-bottom: 18px; direction: ltr; }
-  .top-banner h1 { margin: 0 0 4px; font-size: 21px; color: #0f5132; }
-  .top-banner .mufti-name { margin: 2px 0 6px; font-size: 14px; font-weight: bold; color: #14532d; }
-  .top-banner p { margin: 0; font-size: 12px; color: #475569; }
-  .fatwa-title { font-size: 18px; font-weight: bold; color: #0f5132; margin-bottom: 14px; }
-  .box-q { background: #f0fdf4; border-left: 4px solid #16a34a; padding: 12px 14px; border-radius: 6px; margin-bottom: 16px; }
-  .lbl { font-size: 12px; font-weight: bold; color: #166534; margin-bottom: 6px; }
-  .body-txt { font-size: 17px; line-height: 1.85; white-space: pre-line; }
-  .foot-link { margin-top: 20px; padding-top: 12px; border-top: 1px dashed #cbd5e1; font-size: 11.5px; color: #64748b; word-break: break-all; direction: ltr; text-align: left; }
-  .foot-link a { color: #0f5132; text-decoration: underline; word-break: break-all; }
-  .no-print { text-align: center; margin-bottom: 16px; direction: ltr; }
-  .print-btn { background: #0f5132; color: #fff; border: none; padding: 10px 18px; border-radius: 7px; font-size: 14px; font-weight: bold; cursor: pointer; }
-  @media print {
-    body { background: #fff; padding: 0; }
-    .sheet { border: none; border-radius: 0; padding: 10px; }
-    .no-print { display: none; }
-  }
-</style>
-</head>
-<body>
-  <div class="no-print">
-    <button class="print-btn" onclick="window.print()">PDF Save / Print Karein</button>
-  </div>
-  <div class="sheet">
-    <div class="top-banner">
-      <h1>Darul Ifta Gulzar-e-Taiba</h1>
-      ${muftiBannerHTML}
-      <p>${docSub}</p>
-    </div>
-    <div class="fatwa-title">${safeTitle}</div>
-    ${qBoxHTML}
-    <div>
-      <div class="lbl" style="color:#0f5132;">${ansLabel}</div>
-      <div class="body-txt">${safeA}</div>
-    </div>
-    ${buildFatwaPdfFooterHTML(item, shareUrl)}
-  </div>
-  <script>
-    window.addEventListener("load", function() {
-      setTimeout(function() { window.print(); }, 250);
-    });
-  <\/script>
-</body>
-</html>`);
+            printWin.document.write(`<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><title>${safeTitle} - Darul Ifta Gulzar-e-Taiba</title><style>body{font-family:Arial,sans-serif;background:#f8fafc;color:#0f172a;margin:0;padding:24px}.sheet{max-width:720px;margin:0 auto;background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:28px;direction:${dir};text-align:${align}}.top-banner{text-align:center;border-bottom:2px solid #0f5132;padding-bottom:14px;margin-bottom:18px;direction:ltr}.top-banner h1{margin:0 0 4px;font-size:21px;color:#0f5132}.top-banner .mufti-name{margin:2px 0 6px;font-size:14px;font-weight:bold;color:#14532d}.top-banner p{margin:0;font-size:12px;color:#475569}.fatwa-title{font-size:18px;font-weight:bold;color:#0f5132;margin-bottom:14px}.box-q{background:#f0fdf4;border-left:4px solid #16a34a;padding:12px 14px;border-radius:6px;margin-bottom:16px}.lbl{font-size:12px;font-weight:bold;color:#166534;margin-bottom:6px}.body-txt{font-size:17px;line-height:1.85;white-space:pre-line}.foot-link{margin-top:20px;padding-top:12px;border-top:1px dashed #cbd5e1;font-size:11.5px;color:#64748b;word-break:break-all;direction:ltr;text-align:left}.foot-link a{color:#0f5132;text-decoration:underline;word-break:break-all}.no-print{text-align:center;margin-bottom:16px;direction:ltr}.print-btn{background:#0f5132;color:#fff;border:none;padding:10px 18px;border-radius:7px;font-size:14px;font-weight:bold;cursor:pointer}@media print{body{background:#fff;padding:0}.sheet{border:none;border-radius:0;padding:10px}.no-print{display:none}}</style></head><body><div class="no-print"><button class="print-btn" onclick="window.print()">PDF Save / Print Karein</button></div><div class="sheet"><div class="top-banner"><h1>Darul Ifta Gulzar-e-Taiba</h1>${muftiBannerHTML}<p>${docSub}</p></div><div class="fatwa-title">${safeTitle}</div>${qBoxHTML}<div><div class="lbl" style="color:#0f5132;">${ansLabel}</div><div class="body-txt">${safeA}</div></div>${buildFatwaPdfFooterHTML(item, shareUrl)}</div><script>window.addEventListener("load",function(){setTimeout(function(){window.print()},250)});<\/script></body></html>`);
             printWin.document.close();
             flashButtonText(btnEl, "✓ PDF View");
         }
 
         function buildFatwaActionButtonsHTML(itemKey) {
             const k = escapeAttr(itemKey);
-            return `
-                <div class="fatwa-3btn-row">
-                    <button type="button" class="f-btn f-btn-copy" onclick="copyFatwaById('${k}', this)">📋 Copy</button>
-                    <button type="button" class="f-btn f-btn-share" onclick="openShareMenuById('${k}')">📤 Share</button>
-                    <button type="button" class="f-btn f-btn-dl" onclick="downloadFatwaById('${k}', this)">⬇️ PDF</button>
-                </div>
-            `;
+            return `<div class="fatwa-3btn-row"><button type="button" class="f-btn f-btn-copy" onclick="copyFatwaById('${k}', this)">📋 Copy</button><button type="button" class="f-btn f-btn-share" onclick="openShareMenuById('${k}')">📤 Share</button><button type="button" class="f-btn f-btn-dl" onclick="downloadFatwaById('${k}', this)">⬇️ PDF</button></div>`;
         }
 
         function openFatwaModalById(itemId) {
             const item = getTextItemByKey(itemId);
             if (!item) return;
 
-            recordReadFatwa(item);
+            recordReadItem(item);
 
             const isMazmoon = item.type === 'mazmoon';
             const isTahqeeqat = item.type === 'tahqeeqat';
@@ -1719,9 +1615,7 @@
             const qWrap = document.getElementById("modal-question-wrap");
             if (hideQuestionBox) {
                 qWrap.style.display = "none";
-                document.getElementById("modal-answer-label").innerText = isTahqeeqat
-                    ? "Tahqeeqat / Tafseel"
-                    : (isKhitab ? "Khitab / Tafseel" : "Mazmoon / Tafseel");
+                document.getElementById("modal-answer-label").innerText = isTahqeeqat ? "Tahqeeqat / Tafseel" : (isKhitab ? "Khitab / Tafseel" : "Mazmoon / Tafseel");
             } else {
                 qWrap.style.display = "block";
                 document.getElementById("modal-answer-label").innerText = "Jawab / Fatwa";
@@ -1766,105 +1660,34 @@
                 const rawText = cleanA || cleanQ || "";
                 const snippet = escapeHTML(rawText.slice(0, 120));
                 const suffix = rawText.length > 120 ? "..." : "";
-                return `
-                    <div class="card ${rtlClass}">
-                        <div class="card-info">
-                            <h3>${safeTitle}</h3>
-                            <span class="badge-fatwa">Direct Fatwa (Text)</span>
-                            <p class="card-preview">${snippet}${suffix}</p>
-                        </div>
-                        <div class="card-actions">
-                            <button type="button" class="btn-view" onclick="openFatwaModalById('${escapeAttr(itemKey)}')">Fatwa Padhein</button>
-                            ${buildFatwaActionButtonsHTML(itemKey)}
-                        </div>
-                    </div>
-                `;
+                return `<div class="card ${rtlClass}"><div class="card-info"><h3>${safeTitle}</h3><span class="badge-fatwa">Direct Fatwa (Text)</span><p class="card-preview">${snippet}${suffix}</p></div><div class="card-actions"><button type="button" class="btn-view" onclick="openFatwaModalById('${escapeAttr(itemKey)}')">Fatwa Padhein</button>${buildFatwaActionButtonsHTML(itemKey)}</div></div>`;
             }
-
             if (item.type === 'mazmoon') {
                 const rawText = cleanA || cleanQ || "";
                 const snippet = escapeHTML(rawText.slice(0, 120));
                 const suffix = rawText.length > 120 ? "..." : "";
-                return `
-                    <div class="card ${rtlClass}">
-                        <div class="card-info">
-                            <h3>${safeTitle}</h3>
-                            <span class="badge-mazmoon">Mazmoon (Article)</span>
-                            <p class="card-preview">${snippet}${suffix}</p>
-                        </div>
-                        <div class="card-actions">
-                            <button type="button" class="btn-view" onclick="openFatwaModalById('${escapeAttr(itemKey)}')">Mazmoon Padhein</button>
-                            ${buildFatwaActionButtonsHTML(itemKey)}
-                        </div>
-                    </div>
-                `;
+                return `<div class="card ${rtlClass}"><div class="card-info"><h3>${safeTitle}</h3><span class="badge-mazmoon">Mazmoon (Article)</span><p class="card-preview">${snippet}${suffix}</p></div><div class="card-actions"><button type="button" class="btn-view" onclick="openFatwaModalById('${escapeAttr(itemKey)}')">Mazmoon Padhein</button>${buildFatwaActionButtonsHTML(itemKey)}</div></div>`;
             }
-
             if (item.type === 'tahqeeqat') {
                 const rawText = cleanA || cleanQ || "";
                 const snippet = escapeHTML(rawText.slice(0, 120));
                 const suffix = rawText.length > 120 ? "..." : "";
-                return `
-                    <div class="card ${rtlClass}">
-                        <div class="card-info">
-                            <h3>${safeTitle}</h3>
-                            <span class="badge-tahqeeqat">तहकीकात</span>
-                            <p class="card-preview">${snippet}${suffix}</p>
-                        </div>
-                        <div class="card-actions">
-                            <button type="button" class="btn-view" onclick="openFatwaModalById('${escapeAttr(itemKey)}')">तहकीकात पढ़ें</button>
-                            ${buildFatwaActionButtonsHTML(itemKey)}
-                        </div>
-                    </div>
-                `;
+                return `<div class="card ${rtlClass}"><div class="card-info"><h3>${safeTitle}</h3><span class="badge-tahqeeqat">तहकीकात</span><p class="card-preview">${snippet}${suffix}</p></div><div class="card-actions"><button type="button" class="btn-view" onclick="openFatwaModalById('${escapeAttr(itemKey)}')">तहकीकात पढ़ें</button>${buildFatwaActionButtonsHTML(itemKey)}</div></div>`;
             }
-
             if (item.type === 'khitab') {
                 const rawText = cleanA || cleanQ || "";
                 const snippet = escapeHTML(rawText.slice(0, 120));
                 const suffix = rawText.length > 120 ? "..." : "";
-                return `
-                    <div class="card ${rtlClass}">
-                        <div class="card-info">
-                            <h3>${safeTitle}</h3>
-                            <span class="badge-khitab">Khitab (Text)</span>
-                            <p class="card-preview">${snippet}${suffix}</p>
-                        </div>
-                        <div class="card-actions">
-                            <button type="button" class="btn-view" onclick="openFatwaModalById('${escapeAttr(itemKey)}')">Khitab Padhein</button>
-                            ${buildFatwaActionButtonsHTML(itemKey)}
-                        </div>
-                    </div>
-                `;
+                return `<div class="card ${rtlClass}"><div class="card-info"><h3>${safeTitle}</h3><span class="badge-khitab">Khitab (Text)</span><p class="card-preview">${snippet}${suffix}</p></div><div class="card-actions"><button type="button" class="btn-view" onclick="openFatwaModalById('${escapeAttr(itemKey)}')">Khitab Padhein</button>${buildFatwaActionButtonsHTML(itemKey)}</div></div>`;
             }
 
             let badgeHTML = '';
             let btnText = 'Dekhein';
+            if (item.type === 'pdf') { badgeHTML = '<span class="badge-pdf">Google Drive PDF</span>'; btnText = 'PDF Padhein'; }
+            else if (item.type === 'telegram') { badgeHTML = '<span class="badge-tele">Telegram Link</span>'; btnText = 'Kholein'; }
+            else if (item.type === 'video') { badgeHTML = '<span class="badge-video">Video Bayan</span>'; btnText = 'Video Dekhein'; }
 
-            if (item.type === 'pdf') {
-                badgeHTML = '<span class="badge-pdf">Google Drive PDF</span>';
-                btnText = 'PDF Padhein';
-            } else if (item.type === 'telegram') {
-                badgeHTML = '<span class="badge-tele">Telegram Link</span>';
-                btnText = 'Kholein';
-            } else if (item.type === 'video') {
-                badgeHTML = '<span class="badge-video">Video Bayan</span>';
-                btnText = 'Video Dekhein';
-            }
-
-            const safeUrl = escapeAttr(item.url);
-
-            return `
-                <div class="card ${rtlClass}">
-                    <div class="card-info">
-                        <h3>${safeTitle}</h3>
-                        <div style="margin-top: 4px;">${badgeHTML}</div>
-                    </div>
-                    <div class="card-actions">
-                        <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="btn-view">${btnText}</a>
-                    </div>
-                </div>
-            `;
+            return `<div class="card ${rtlClass}"><div class="card-info"><h3>${safeTitle}</h3><div style="margin-top: 4px;">${badgeHTML}</div></div><div class="card-actions"><a href="${escapeAttr(item.url)}" target="_blank" rel="noopener noreferrer" class="btn-view">${btnText}</a></div></div>`;
         }
 
         function loadFilteredContent() {
@@ -1875,11 +1698,11 @@
 
             let byType;
             if (currentTab === "latest-fatwa") {
-                byType = allIndexed.filter(item => isFatwaUploadedRecently(item));
+                byType = allIndexed.filter(item => isLatestFatwaOrMazmoon(item));
             } else if (currentTab === "read-fatwa") {
-                const readMap = getReadFatwasMap();
+                const readMap = getActiveReadHistoryMap24h();
                 byType = allIndexed
-                    .filter(item => item.type === "fatwa" && Boolean(readMap[String(item.id || item._key || "")]))
+                    .filter(item => isReadHistoryEligibleType(item.type) && Boolean(readMap[String(item.id || item._key || "")]))
                     .map(item => ({
                         ...item,
                         _readAt: Number(readMap[String(item.id || item._key || "")] || 0)
@@ -1889,7 +1712,6 @@
             }
 
             const langsToRender = currentLang === "all" ? ["gu", "hi", "ur"] : [currentLang];
-
             let htmlOut = "";
             let totalFound = 0;
 
@@ -1905,18 +1727,14 @@
 
                 if (items.length === 0) return;
                 totalFound += items.length;
-
-                htmlOut += `<div class="lang-section">`;
-                htmlOut += `<h2 class="lang-heading">${LANG_TITLES[langCode]}</h2>`;
-                htmlOut += items.map(it => buildCardHTML(it, it._key)).join("");
-                htmlOut += `</div>`;
+                htmlOut += `<div class="lang-section"><h2 class="lang-heading">${LANG_TITLES[langCode]}</h2>${items.map(it => buildCardHTML(it, it._key)).join("")}</div>`;
             });
 
             if (totalFound === 0) {
                 const emptyMsg = currentTab === "latest-fatwa"
-                    ? "Pichle 1–2 din mein koi naya fatwa upload nahi hua hai."
+                    ? "Pichle 1–2 din mein koi naya Fatwa ya Mazmoon upload nahi hua hai."
                     : (currentTab === "read-fatwa"
-                        ? "Abhi tak koi fatwa padha nahi gaya hai. Kisi fatwe ko kholne par woh yahan dikhega."
+                        ? "Pichle 24 ghante mein kisi ne koi Fatwa ya Mazmoon nahi padha hai."
                         : "Is section ya bhasha mein abhi koi item nahi mila.");
                 listContainer.innerHTML = `<div style="text-align: center; color: #64748b; margin-top: 32px;">${emptyMsg}</div>`;
                 return;
@@ -1926,10 +1744,9 @@
         }
 
         function buildGmailSawaalUrl(name, phone, address, text) {
-            const darulIftaEmail = "gulzaretaibah284@gmail.com";
             const subject = `Naya Sawaal / Masla - ${name}`;
             const body = `सवाल\nدارالافتاء گلزار طیبہ\n\nNaam: ${name}\nMobile: ${phone}\nAddress: ${address}\n\nSawal / Masla:\n${text}`;
-            return `mailto:${darulIftaEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            return `mailto:${DARUL_IFTA_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
         }
 
         async function submitSawaal() {
@@ -1945,47 +1762,25 @@
             const text = textEl.value.trim();
 
             if (!name || !text) {
-                if (statusEl) {
-                    statusEl.style.color = "#dc2626";
-                    statusEl.innerText = "Kripya apna naam aur sawaal zaroor likhein!";
-                }
+                if (statusEl) { statusEl.style.color = "#dc2626"; statusEl.innerText = "Kripya apna naam aur sawaal zaroor likhein!"; }
                 return;
             }
 
             const now = new Date();
-            const payload = {
-                name: name,
-                phone: phone,
-                address: address,
-                question: text,
-                createdAt: now.toISOString(),
-                savedDateText: now.toLocaleString("en-IN")
-            };
+            const payload = { name, phone, address, question: text, createdAt: now.toISOString(), savedDateText: now.toLocaleString("en-IN") };
 
             let savedNo = null;
-
             if (typeof window.saveSawaalToFirestore === "function") {
-                try {
-                    savedNo = await window.saveSawaalToFirestore(payload);
-                } catch (err) {
-                    console.error("Sawaal save error:", err);
-                }
+                try { savedNo = await window.saveSawaalToFirestore(payload); } catch (err) { console.error("Sawaal save error:", err); }
             }
 
             if (statusEl) {
                 statusEl.style.color = "#166534";
-                statusEl.innerText = savedNo
-                    ? `✓ Aapka sawal successfully bhej diya gaya hai (Sawaal No. #${savedNo}).`
-                    : "✓ Aapka sawal successfully bhej diya gaya hai.";
+                statusEl.innerText = savedNo ? `✓ Aapka sawal successfully bhej diya gaya hai (Sawaal No. #${savedNo}).` : "✓ Aapka sawal successfully bhej diya gaya hai.";
             }
 
             const mailtoUrl = buildGmailSawaalUrl(name, phone, address, text);
-
-            nameEl.value = "";
-            phoneEl.value = "";
-            addressEl.value = "";
-            textEl.value = "";
-
+            nameEl.value = ""; phoneEl.value = ""; addressEl.value = ""; textEl.value = "";
             window.location.href = mailtoUrl;
         }
 
@@ -1999,11 +1794,19 @@
                 applySiteBrandingToDOM({});
             }
             try {
+                const cachedItems = JSON.parse(localStorage.getItem(ITEMS_CACHE_STORAGE_KEY) || "[]");
+                if (Array.isArray(cachedItems) && cachedItems.length > 0) {
+                    activeItems = attachMuftiToItemsList(cachedItems);
+                }
+            } catch (_) {}
+            try {
                 const cachedReviews = JSON.parse(localStorage.getItem(REVIEWS_CACHE_KEY) || "[]");
                 if (Array.isArray(cachedReviews) && cachedReviews.length > 0) {
                     allReviewsList = cachedReviews;
                 }
             } catch (_) {}
+
+            sharedReadHistoryMap = loadLocalReadHistoryMap();
             renderSocialLinks();
             updateTotalsDisplay();
             selectReviewRating(5);
@@ -2019,6 +1822,7 @@
             getDocs,
             doc,
             getDoc,
+            setDoc,
             addDoc,
             serverTimestamp
         } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
@@ -2046,6 +1850,41 @@
             });
             return nextNum;
         };
+
+        window.recordReadHistoryToFirestore = async function({ itemId, type, readAtMs }) {
+            const safeId = String(itemId || "").replace(/[\/\\]/g, "_");
+            if (!safeId) return;
+            await setDoc(doc(db, "readHistory", safeId), {
+                itemId: String(itemId),
+                type: type || "fatwa",
+                readAtMs: Number(readAtMs) || Date.now(),
+                updatedAt: serverTimestamp()
+            }, { merge: true });
+        };
+
+        async function loadSharedReadHistory24h() {
+            try {
+                const snap = await getDocs(collection(db, "readHistory"));
+                const entries = [];
+                snap.forEach(d => {
+                    const data = d.data();
+                    if (!data) return;
+                    const updatedMs = (data.updatedAt && typeof data.updatedAt.toDate === "function")
+                        ? data.updatedAt.toDate().getTime()
+                        : 0;
+                    entries.push({
+                        itemId: data.itemId || d.id,
+                        type: data.type || "fatwa",
+                        readAtMs: Number(data.readAtMs) || updatedMs || 0
+                    });
+                });
+                if (typeof window.setLiveReadHistory24h === "function") {
+                    window.setLiveReadHistory24h(entries);
+                }
+            } catch (err) {
+                console.warn("Read history load error:", err);
+            }
+        }
 
         async function loadLiveReviews() {
             try {
@@ -2080,52 +1919,56 @@
         }
 
         async function loadLiveData() {
-            try {
-                const cfgSnap = await getDoc(doc(db, "settings", "siteConfig"));
-                if (cfgSnap.exists() && typeof window.setLiveSiteConfig === "function") {
-                    window.setLiveSiteConfig(cfgSnap.data());
-                }
-            } catch (err) {
-                console.warn("Site config load error:", err);
-            }
-
-            try {
-                const snap = await getDocs(collection(db, "items"));
-                const docsData = [];
-                snap.forEach(d => {
-                    const data = d.data();
-                    if (!data || !data.type || !data.title) return;
-                    const isTextItem = (data.type === "fatwa" || data.type === "mazmoon" || data.type === "tahqeeqat" || data.type === "khitab") && data.answer;
-                    const isLinkItem = data.type !== "fatwa" && data.type !== "mazmoon" && data.type !== "tahqeeqat" && data.type !== "khitab" && data.url;
-                    if (isTextItem || isLinkItem) {
-                        const rawCreated = data.createdAt || data.createdAtClient || data.updatedAt || "";
-                        const createdIso = (rawCreated && typeof rawCreated.toDate === "function")
-                            ? rawCreated.toDate().toISOString()
-                            : rawCreated;
-                        docsData.push({
-                            id: d.id,
-                            num: data.num ?? data.number ?? null,
-                            hindiFatwaNum: data.hindiFatwaNum ?? data.hindiNum ?? data.hindi_num ?? null,
-                            gujaratiMazmoonNum: data.gujaratiMazmoonNum ?? data.gujaratiNum ?? data.gujarati_num ?? null,
-                            lang: data.lang || "hi",
-                            type: data.type,
-                            title: data.title,
-                            question: data.question || "",
-                            answer: data.answer || "",
-                            url: data.url || "",
-                            mufti: data.mufti || data.muftiName || data.mufti_name || "",
-                            createdAt: createdIso
-                        });
+            const cfgPromise = (async () => {
+                try {
+                    const cfgSnap = await getDoc(doc(db, "settings", "siteConfig"));
+                    if (cfgSnap.exists() && typeof window.setLiveSiteConfig === "function") {
+                        window.setLiveSiteConfig(cfgSnap.data());
                     }
-                });
-                if (docsData.length > 0 && typeof window.setLiveWebsiteItems === "function") {
-                    window.setLiveWebsiteItems(docsData);
+                } catch (err) {
+                    console.warn("Site config load error:", err);
                 }
-            } catch (err) {
-                console.warn("Items load error:", err);
-            }
+            })();
 
-            await loadLiveReviews();
+            const itemsPromise = (async () => {
+                try {
+                    const snap = await getDocs(collection(db, "items"));
+                    const docsData = [];
+                    snap.forEach(d => {
+                        const data = d.data();
+                        if (!data || !data.type || !data.title) return;
+                        const isTextItem = (data.type === "fatwa" || data.type === "mazmoon" || data.type === "tahqeeqat" || data.type === "khitab") && data.answer;
+                        const isLinkItem = data.type !== "fatwa" && data.type !== "mazmoon" && data.type !== "tahqeeqat" && data.type !== "khitab" && data.url;
+                        if (isTextItem || isLinkItem) {
+                            const rawCreated = data.createdAt || data.createdAtClient || data.updatedAt || "";
+                            const createdIso = (rawCreated && typeof rawCreated.toDate === "function")
+                                ? rawCreated.toDate().toISOString()
+                                : rawCreated;
+                            docsData.push({
+                                id: d.id,
+                                num: data.num ?? data.number ?? null,
+                                hindiFatwaNum: data.hindiFatwaNum ?? data.hindiNum ?? data.hindi_num ?? null,
+                                gujaratiMazmoonNum: data.gujaratiMazmoonNum ?? data.gujaratiNum ?? data.gujarati_num ?? null,
+                                lang: data.lang || "hi",
+                                type: data.type,
+                                title: data.title,
+                                question: data.question || "",
+                                answer: data.answer || "",
+                                url: data.url || "",
+                                mufti: data.mufti || data.muftiName || data.mufti_name || "",
+                                createdAt: createdIso
+                            });
+                        }
+                    });
+                    if (docsData.length > 0 && typeof window.setLiveWebsiteItems === "function") {
+                        window.setLiveWebsiteItems(docsData);
+                    }
+                } catch (err) {
+                    console.warn("Items load error:", err);
+                }
+            })();
+
+            await Promise.all([cfgPromise, itemsPromise, loadSharedReadHistory24h(), loadLiveReviews()]);
         }
 
         loadLiveData();
