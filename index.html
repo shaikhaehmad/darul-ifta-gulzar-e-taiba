@@ -40,143 +40,29 @@
         .s-blog { background-color: #FF5722; }
         .s-blog:hover { background-color: #E64A19; }
 
-        /* Compact 2-Column Grid Card Navigation Buttons */
-        .nav-wrapper {
-            max-width: 760px;
-            margin: 10px auto 6px;
-            padding: 0 15px;
-        }
-        .nav-container {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            background-color: #ffffff;
-            border-radius: 14px;
-            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.07);
-            border: 1px solid #e2e8f0;
-            overflow: hidden;
-        }
-        .nav-tab {
-            background-color: #ffffff;
-            color: #334155;
-            padding: 11px 8px;
-            text-align: center;
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 2px;
-            position: relative;
-            border-right: 1px solid #e5e7eb;
-            border-bottom: 1px solid #e5e7eb;
-            transition: background-color 0.18s ease, transform 0.1s ease;
-            user-select: none;
-        }
-        .nav-tab:nth-child(2n) {
-            border-right: none;
-        }
-        .nav-tab:nth-last-child(1),
-        .nav-tab:nth-last-child(2) {
-            border-bottom: none;
-        }
-        .nav-tab:hover {
-            background-color: #f8fafc;
-        }
-        .nav-tab:active {
-            transform: scale(0.99);
-        }
-        .nav-tab.active {
-            background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%);
-            color: #0f5132;
-            box-shadow: inset 0 0 0 2px #198754;
-        }
-        .grid-icon {
-            font-size: 20px;
-            line-height: 1.05;
-        }
-        .grid-title-main {
-            font-size: 14px;
-            font-weight: bold;
-            color: #1e293b;
-            line-height: 1.2;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-        .nav-tab.active .grid-title-main {
-            color: #0f5132;
-        }
-        .grid-subtitle {
-            font-size: 11.5px;
-            color: #64748b;
-            font-weight: 500;
-            line-height: 1.25;
-        }
-        .nav-tab.active .grid-subtitle {
-            color: #157347;
-            font-weight: 600;
-        }
-        .tab-count {
-            display: inline-block;
-            padding: 1px 6px;
-            border-radius: 999px;
-            font-size: 10px;
-            font-weight: bold;
-            background-color: #e2e8f0;
-            color: #0f172a;
-        }
-        .nav-tab.active .tab-count {
-            background-color: #0f5132;
-            color: #ffffff;
-        }
+        .nav-wrapper { max-width: 760px; margin: 10px auto 6px; padding: 0 15px; }
+        .nav-container { display: grid; grid-template-columns: repeat(2, 1fr); background-color: #ffffff; border-radius: 14px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.07); border: 1px solid #e2e8f0; overflow: hidden; }
+        .nav-tab { background-color: #ffffff; color: #334155; padding: 11px 8px; text-align: center; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; position: relative; border-right: 1px solid #e5e7eb; border-bottom: 1px solid #e5e7eb; transition: background-color 0.18s ease, transform 0.1s ease; user-select: none; }
+        .nav-tab:nth-child(2n) { border-right: none; }
+        .nav-tab:nth-last-child(1), .nav-tab:nth-last-child(2) { border-bottom: none; }
+        .nav-tab:hover { background-color: #f8fafc; }
+        .nav-tab:active { transform: scale(0.99); }
+        .nav-tab.active { background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%); color: #0f5132; box-shadow: inset 0 0 0 2px #198754; }
+        .grid-icon { font-size: 20px; line-height: 1.05; }
+        .grid-title-main { font-size: 14px; font-weight: bold; color: #1e293b; line-height: 1.2; display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; justify-content: center; }
+        .nav-tab.active .grid-title-main { color: #0f5132; }
+        .grid-subtitle { font-size: 11.5px; color: #64748b; font-weight: 500; line-height: 1.25; }
+        .nav-tab.active .grid-subtitle { color: #157347; font-weight: 600; }
+        .tab-count { display: inline-block; padding: 1px 6px; border-radius: 999px; font-size: 10px; font-weight: bold; background-color: #e2e8f0; color: #0f172a; }
+        .nav-tab.active .tab-count { background-color: #0f5132; color: #ffffff; }
 
-        /* Separate Review Button Box */
-        .review-separate-box {
-            margin-top: 10px;
-            padding: 8px 12px;
-            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
-            border: 1.5px solid #f59e0b;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        #tab-review {
-            width: 100%;
-            border: none;
-            border-radius: 9px;
-            padding: 9px 12px;
-            background-color: #ffffff;
-            box-shadow: 0 2px 6px rgba(217, 119, 6, 0.14);
-        }
-        #tab-review.active {
-            background: linear-gradient(180deg, #fffbeb 0%, #fde68a 100%);
-            color: #92400e;
-            box-shadow: inset 0 0 0 2px #d97706;
-        }
-        #tab-review.active .grid-title-main,
-        #tab-review.active .grid-subtitle {
-            color: #92400e;
-        }
+        .review-separate-box { margin-top: 10px; padding: 8px 12px; background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border: 1.5px solid #f59e0b; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+        #tab-review { width: 100%; border: none; border-radius: 9px; padding: 9px 12px; background-color: #ffffff; box-shadow: 0 2px 6px rgba(217, 119, 6, 0.14); }
+        #tab-review.active { background: linear-gradient(180deg, #fffbeb 0%, #fde68a 100%); color: #92400e; box-shadow: inset 0 0 0 2px #d97706; }
+        #tab-review.active .grid-title-main, #tab-review.active .grid-subtitle { color: #92400e; }
 
         .container { max-width: 760px; margin: 0 auto; padding: 6px 15px 20px; }
-
-        .active-section-banner {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            background: #ecfdf5;
-            border: 1px solid #a7f3d0;
-            color: #065f46;
-            padding: 8px 12px;
-            border-radius: 9px;
-            margin-bottom: 10px;
-            font-size: 13.5px;
-            font-weight: bold;
-        }
+        .active-section-banner { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; padding: 8px 12px; border-radius: 9px; margin-bottom: 10px; font-size: 13.5px; font-weight: bold; }
 
         .filter-box { background-color: #ffffff; padding: 12px; border-radius: 10px; box-shadow: 0 2px 6px rgba(15,23,42,0.06); border: 1px solid #e2e8f0; margin-bottom: 14px; }
         #search-input { width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 13.5px; margin-bottom: 9px; background-color: #f8fafc; color: #0f172a; }
@@ -240,18 +126,7 @@
         .btn-submit { background: linear-gradient(135deg, #0f5132, #157347); color: #ffffff; border: none; padding: 11px; width: 100%; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 14.5px; line-height: 1.45; }
         .btn-submit:hover { opacity: 0.96; }
 
-        .google-review-cta-box {
-            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
-            border: 1.5px solid #f59e0b;
-            border-radius: 10px;
-            padding: 12px 14px;
-            margin-bottom: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
+        .google-review-cta-box { background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border: 1.5px solid #f59e0b; border-radius: 10px; padding: 12px 14px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
         .google-review-cta-text { font-size: 13px; color: #78350f; font-weight: bold; line-height: 1.4; }
         .btn-google-review { background: linear-gradient(135deg, #d97706, #b45309); color: #ffffff; text-decoration: none; padding: 9px 14px; border-radius: 8px; font-size: 13px; font-weight: bold; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; box-shadow: 0 2px 5px rgba(180, 83, 9, 0.25); }
         .btn-google-review:hover { opacity: 0.94; }
@@ -300,7 +175,6 @@
             .header-tagline { font-size: 11px; padding: 3px 10px; }
             .header p { font-size: 11.5px; margin-bottom: 10px; }
             .s-link { font-size: 11px; padding: 5px 8px; }
-
             .nav-wrapper { margin: 8px auto 6px; padding: 0 10px; }
             .nav-container { border-radius: 12px; }
             .nav-tab { padding: 9px 6px; gap: 2px; }
@@ -310,13 +184,11 @@
             .tab-count { padding: 1px 5px; font-size: 9.5px; }
             .review-separate-box { margin-top: 8px; padding: 7px 9px; border-radius: 10px; }
             #tab-review { padding: 8px 10px; }
-
             .container { padding: 6px 10px 16px; }
             .filter-box { padding: 10px; margin-bottom: 12px; }
             #search-input { padding: 8px 10px; font-size: 13px; margin-bottom: 8px; }
             .lang-filters { gap: 5px; }
             .lang-btn { padding: 5px 9px; font-size: 11px; }
-
             .lang-heading { font-size: 14.5px; margin-bottom: 8px; }
             .card { flex-direction: column; align-items: stretch; padding: 11px 12px; gap: 8px; }
             .card-info h3 { font-size: 14px; }
@@ -324,7 +196,6 @@
             .card-actions { min-width: 0; }
             .btn-view { padding: 7px 10px; font-size: 12px; }
             .f-btn { padding: 6px 5px; font-size: 11px; }
-
             .before-lang-intro-box { margin: 10px 10px 2px; padding: 11px 12px; font-size: 13px; }
             .ps-summary-card { grid-template-columns: 1fr; gap: 12px; padding: 12px; }
             .ps-score-box { border-right: none; border-bottom: 1px solid #e2e8f0; padding-right: 0; padding-bottom: 10px; }
@@ -346,14 +217,12 @@
         <div class="social-bar" id="header-socials"></div>
     </div>
 
-    <!-- Introduction Box Before Navigation Tabs -->
     <div id="before-lang-intro-box" class="before-lang-intro-box">
         <div class="intro-heading-bold">Introduction(हमारा परिचय)</div>
         <div id="before-lang-intro-text" class="intro-text-body collapsed"></div>
         <button type="button" id="intro-toggle-btn" class="intro-toggle-btn" onclick="toggleIntroReadMore()">Read More • مزید پڑھیں</button>
     </div>
 
-    <!-- Compact 2-Column Grid Card Navigation Buttons -->
     <div class="nav-wrapper">
         <div class="nav-container">
             <div id="tab-pdf" class="nav-tab active" onclick="switchSection('pdf')">
@@ -361,67 +230,56 @@
                 <span class="grid-title-main">PDF Kitabein <span id="tab-count-pdf" class="tab-count">0</span></span>
                 <span class="grid-subtitle">पीडीएफ किताबें • پی ڈی ایف کتابیں</span>
             </div>
-
             <div id="tab-telegram" class="nav-tab" onclick="switchSection('telegram')">
                 <span class="grid-icon">✈️</span>
                 <span class="grid-title-main">Telegram <span id="tab-count-telegram" class="tab-count">0</span></span>
                 <span class="grid-subtitle">टेलीग्राम • ٹیلی گرام</span>
             </div>
-
             <div id="tab-video" class="nav-tab" onclick="switchSection('video')">
                 <span class="grid-icon">🎬</span>
                 <span class="grid-title-main">Video Bayan <span id="tab-count-video" class="tab-count">0</span></span>
                 <span class="grid-subtitle">वीडियो बयान • ویڈیو بیان</span>
             </div>
-
             <div id="tab-fatwa" class="nav-tab" onclick="switchSection('fatwa')">
                 <span class="grid-icon">📜</span>
                 <span class="grid-title-main">Fatwe <span id="tab-count-fatwa" class="tab-count">0</span></span>
                 <span class="grid-subtitle">फ़तावे • فتاویٰ</span>
             </div>
-
             <div id="tab-latest-fatwa" class="nav-tab" onclick="switchSection('latest-fatwa')">
                 <span class="grid-icon">🆕</span>
                 <span class="grid-title-main">Taaza Tareen Fatwe &amp; Mazmoon <span id="tab-count-latest-fatwa" class="tab-count">0</span></span>
                 <span class="grid-subtitle">ताज़ा तरीन फ़तवे और मज़मून • تازہ ترین فتاویٰ اور مضمون</span>
             </div>
-
             <div id="tab-read-fatwa" class="nav-tab" onclick="switchSection('read-fatwa')">
                 <span class="grid-icon">👁️</span>
                 <span class="grid-title-main">Padhe Gaye Fatwe &amp; Mazmoon <span id="tab-count-read-fatwa" class="tab-count">0</span></span>
                 <span class="grid-subtitle">24 घंटे में पढ़े गए (सबके) • 24 گھنٹے میں پڑھے گئے</span>
             </div>
-
             <div id="tab-hindi-fatwa" class="nav-tab" onclick="openHindiFatwa()">
                 <span class="grid-icon">🕌</span>
                 <span class="grid-title-main">Hindi Fatwa <span id="tab-count-hindi-fatwa" class="tab-count">0</span></span>
                 <span class="grid-subtitle">हिन्दी फ़तवा • ہندی فتویٰ</span>
             </div>
-
             <div id="tab-mazmoon" class="nav-tab" onclick="switchSection('mazmoon')">
                 <span class="grid-icon">📝</span>
                 <span class="grid-title-main">Mazmoon <span id="tab-count-mazmoon" class="tab-count">0</span></span>
                 <span class="grid-subtitle">मज़मून • مضمون</span>
             </div>
-
             <div id="tab-gujarati-mazmoon" class="nav-tab" onclick="openGujaratiMazmoon()">
                 <span class="grid-icon">📖</span>
                 <span class="grid-title-main">Gujarati Mazmoon <span id="tab-count-gujarati-mazmoon" class="tab-count">0</span></span>
                 <span class="grid-subtitle">ગુજરાતી મઝમૂન • گجراتی مضمون</span>
             </div>
-
             <div id="tab-tahqeeqat" class="nav-tab" onclick="switchSection('tahqeeqat')">
                 <span class="grid-icon">🔍</span>
                 <span class="grid-title-main">Tahqeeqat <span id="tab-count-tahqeeqat" class="tab-count">0</span></span>
                 <span class="grid-subtitle">तहक़ीक़ात • تحقیقات</span>
             </div>
-
             <div id="tab-khitab" class="nav-tab" onclick="switchSection('khitab')">
                 <span class="grid-icon">🎙️</span>
                 <span class="grid-title-main">Khitab <span id="tab-count-khitab" class="tab-count">0</span></span>
                 <span class="grid-subtitle">ख़िताब • خطاب</span>
             </div>
-
             <div id="tab-sawaal" class="nav-tab" onclick="switchSection('sawaal')">
                 <span class="grid-icon">✉️</span>
                 <span class="grid-title-main">Sawaal</span>
@@ -429,7 +287,6 @@
             </div>
         </div>
 
-        <!-- Alag Review Button Block -->
         <div class="review-separate-box">
             <div id="tab-review" class="nav-tab" onclick="switchSection('review')">
                 <span class="grid-icon">⭐</span>
@@ -445,7 +302,6 @@
             <span style="font-size: 11.5px; font-weight: 600;">नीचे देखें • نیچے دیکھیں</span>
         </div>
 
-        <!-- Search & Language Filter -->
         <div id="filter-panel" class="filter-box">
             <input type="text" id="search-input" placeholder="Gujarati, Hindi, Urdu mein search karein..." oninput="handleSearch(this.value)">
             <div class="lang-filters">
@@ -456,49 +312,30 @@
             </div>
         </div>
 
-        <!-- Content List -->
         <div id="content-list"></div>
 
-        <!-- Sawaal Section -->
         <div id="section-sawaal" style="display: none;">
             <div class="sawaal-box">
                 <h3>सवाल • سوال</h3>
                 <p style="font-size: 13.5px; color: #475569; margin-bottom: 15px; font-weight: bold;">دارالافتاء گلزار طیبہ — جدید سوال / مسئلہ</p>
-
-                <div class="form-group">
-                    <label>Naam:</label>
-                    <input type="text" id="s-name" placeholder="Apna naam likhein">
-                </div>
-                <div class="form-group">
-                    <label>Mobile:</label>
-                    <input type="tel" id="s-phone" placeholder="Mobile number">
-                </div>
-                <div class="form-group">
-                    <label>Address:</label>
-                    <input type="text" id="s-address" placeholder="Apna address likhein (jaise: Malvan)">
-                </div>
-                <div class="form-group">
-                    <label>Sawal / Masla:</label>
-                    <textarea id="s-text" rows="4" placeholder="Apna sawaal tafseel se likhein..."></textarea>
-                </div>
+                <div class="form-group"><label>Naam:</label><input type="text" id="s-name" placeholder="Apna naam likhein"></div>
+                <div class="form-group"><label>Mobile:</label><input type="tel" id="s-phone" placeholder="Mobile number"></div>
+                <div class="form-group"><label>Address:</label><input type="text" id="s-address" placeholder="Apna address likhein (jaise: Malvan)"></div>
+                <div class="form-group"><label>Sawal / Masla:</label><textarea id="s-text" rows="4" placeholder="Apna sawaal tafseel se likhein..."></textarea></div>
                 <p style="font-size: 11px; color: #64748b; margin-bottom: 12px; font-style: italic;">(Note: Agar koi photo/document hai, toh kripya email ke zariye bhej dein.)</p>
-
                 <button type="button" class="btn-submit" onclick="submitSawaal()">Sawaal Save Karein &amp; Gmail Kholein • سوال محفوظ کریں</button>
                 <div id="sawaal-status-msg" style="font-size: 13px; margin-top: 10px; font-weight: bold;"></div>
             </div>
         </div>
 
-        <!-- Play Store Style Website Review Section -->
         <div id="section-review" style="display: none;">
             <div class="sawaal-box">
                 <h3>Ratings &amp; Reviews</h3>
                 <p style="font-size: 12.5px; color: #64748b; margin-bottom: 14px;">Aapko hamari website kaisi lagi? Apni rating aur rai zaroor dein.</p>
-
                 <div class="google-review-cta-box">
                     <div class="google-review-cta-text">Google Maps / Search par bhi review dena chahte hain?</div>
                     <a href="https://g.page/r/CZoJqVtzqEStECE/review" target="_blank" rel="noopener noreferrer" class="btn-google-review">⭐ Google par Review Dein</a>
                 </div>
-
                 <div class="ps-summary-card">
                     <div class="ps-score-box">
                         <div id="ps-avg-score" class="ps-big-score">0.0</div>
@@ -507,15 +344,8 @@
                     </div>
                     <div class="ps-bars-box" id="ps-rating-bars"></div>
                 </div>
-
-                <div class="form-group">
-                    <label>Aapka Naam:</label>
-                    <input type="text" id="r-name" placeholder="Apna naam likhein">
-                </div>
-                <div class="form-group">
-                    <label>Email ID (Optional):</label>
-                    <input type="email" id="r-email" placeholder="example@gmail.com">
-                </div>
+                <div class="form-group"><label>Aapka Naam:</label><input type="text" id="r-name" placeholder="Apna naam likhein"></div>
+                <div class="form-group"><label>Email ID (Optional):</label><input type="email" id="r-email" placeholder="example@gmail.com"></div>
                 <div class="form-group">
                     <label>Aapki Rating (1 se 5 Star):</label>
                     <div class="ps-star-picker" id="ps-star-picker">
@@ -527,25 +357,17 @@
                         <span id="ps-rating-text" class="ps-rating-label">5 / 5 — Behtareen</span>
                     </div>
                 </div>
-                <div class="form-group">
-                    <label>Aapka Review / Rai:</label>
-                    <textarea id="r-comment" rows="4" placeholder="Website kaisi lagi? Apna anubhav ya sujhav likhein..."></textarea>
-                </div>
-
+                <div class="form-group"><label>Aapka Review / Rai:</label><textarea id="r-comment" rows="4" placeholder="Website kaisi lagi? Apna anubhav ya sujhav likhein..."></textarea></div>
                 <button type="button" class="btn-submit" onclick="submitReview()">Review Submit Karein • ریویو جمع کریں</button>
                 <div id="review-status-msg" style="font-size: 13px; margin-top: 10px; font-weight: bold;"></div>
-
                 <div class="public-reviews-wrap">
                     <div class="public-reviews-title">Logon ke Reviews</div>
-                    <div id="public-reviews-list">
-                        <div style="font-size: 13px; color: #64748b;">Reviews load ho rahe hain...</div>
-                    </div>
+                    <div id="public-reviews-list"><div style="font-size: 13px; color: #64748b;">Reviews load ho rahe hain...</div></div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Direct Fatwa / Mazmoon / Tahqeeqat / Khitab Text Reader Modal -->
     <div id="fatwa-modal" class="modal-backdrop" onclick="closeFatwaModal(event)">
         <div class="modal-card" id="fatwa-modal-card">
             <div class="modal-header">
@@ -564,7 +386,6 @@
         </div>
     </div>
 
-    <!-- Direct App Share Menu Modal -->
     <div id="fatwa-share-modal" class="share-backdrop" onclick="closeShareMenu(event)">
         <div class="share-sheet" onclick="event.stopPropagation()">
             <div class="share-sheet-top">
@@ -576,7 +397,6 @@
         </div>
     </div>
 
-    <!-- Fallback Data File (must load before main script) -->
     <script src="./fallback-data.js"></script>
 
     <script>
@@ -624,15 +444,23 @@
             return type === "fatwa" || type === "mazmoon";
         }
 
+        /* FIX 2a: Safe normalization without cutting words or deleting formatting */
         function normalizeTextForDisplay(str) {
-            if (!str) return "";
+            if (str === null || str === undefined) return "";
             return String(str)
                 .replace(/\\r\\n/g, "\n")
                 .replace(/\\n/g, "\n")
                 .replace(/\r\n/g, "\n")
-                .replace(/#{2,}/g, "")
-                .replace(/\n{3,}/g, "\n\n")
-                .trim();
+                .replace(/\u0000/g, "");
+        }
+
+        function sliceWordSafe(text, maxLen = 120) {
+            const clean = normalizeTextForDisplay(text).trim();
+            if (clean.length <= maxLen) return { text: clean, truncated: false };
+            const cut = clean.slice(0, maxLen);
+            const lastSpace = cut.lastIndexOf(" ");
+            const safeCut = lastSpace > Math.floor(maxLen * 0.6) ? cut.slice(0, lastSpace) : cut;
+            return { text: safeCut.trim(), truncated: true };
         }
 
         function getFallbackDataSafe() {
@@ -664,6 +492,23 @@
                     title: normalizeTextForDisplay(item.title || "")
                 };
             });
+        }
+
+        /* FIX 2b: Merge fallback items if cache/Firestore has fewer items or missing text */
+        function mergeWithFallbackItems(primaryItems) {
+            const fallback = attachMuftiToItemsList(getFallbackDataSafe());
+            const primary = attachMuftiToItemsList(Array.isArray(primaryItems) ? primaryItems : []);
+            if (primary.length === 0) return fallback;
+            if (fallback.length === 0) return primary;
+
+            const seenIds = new Set(primary.map(it => String(it.id || "")).filter(Boolean));
+            const merged = primary.slice();
+            fallback.forEach(fbItem => {
+                const fbId = String(fbItem.id || "");
+                if (fbId && seenIds.has(fbId)) return;
+                merged.push(fbItem);
+            });
+            return merged;
         }
 
         function getMuftiNameForItem(item) {
@@ -818,43 +663,52 @@
             5: "5 / 5 — Behtareen"
         };
 
-        function normalizeSiteConfig(cfg) {
-            const rawLogo = (cfg && cfg.logoUrl) ? String(cfg.logoUrl).trim() : "";
-            const rawMufti = (cfg && (cfg.muftiName || cfg.headerMuftiName || cfg.mufti_name))
-                ? normalizeTextForDisplay(cfg.muftiName || cfg.headerMuftiName || cfg.mufti_name)
-                : MUFTI_SAHAB_NAME;
-            const hasExplicitMuftiFlag = cfg && (cfg.muftiEnabled !== undefined || cfg.headerMuftiEnabled !== undefined);
+        /* FIX 1a: Always keep Mufti Sahab name resilient across Firestore/cache updates */
+        function normalizeSiteConfig(cfg, prevCfg = null) {
+            const base = prevCfg || currentSiteConfig || {};
+            const source = (cfg && typeof cfg === "object") ? cfg : {};
 
-            const hasTaglineField = cfg && (
-                cfg.tagline !== undefined ||
-                cfg.taglineText !== undefined ||
-                cfg.identityTagline !== undefined ||
-                cfg.headerTagline !== undefined
+            const rawLogo = (source.logoUrl !== undefined ? source.logoUrl : base.logoUrl) || "";
+            const cleanLogo = String(rawLogo).trim();
+
+            const rawMuftiInput = source.muftiName || source.headerMuftiName || source.mufti_name || base.muftiName || MUFTI_SAHAB_NAME;
+            const cleanMufti = normalizeTextForDisplay(rawMuftiInput).trim() || MUFTI_SAHAB_NAME;
+
+            const hasExplicitMuftiFlag = source.muftiEnabled !== undefined || source.headerMuftiEnabled !== undefined;
+            const muftiEnabled = hasExplicitMuftiFlag
+                ? Boolean(source.muftiEnabled ?? source.headerMuftiEnabled)
+                : true;
+
+            const hasTaglineField = (
+                source.tagline !== undefined ||
+                source.taglineText !== undefined ||
+                source.identityTagline !== undefined ||
+                source.headerTagline !== undefined
             );
             const rawTaglineInput = hasTaglineField
-                ? (cfg.tagline ?? cfg.taglineText ?? cfg.identityTagline ?? cfg.headerTagline)
-                : DEFAULT_TAGLINE_TEXT;
-            const cleanTagline = normalizeTextForDisplay(rawTaglineInput || "");
-            const hasExplicitTaglineFlag = cfg && (
-                cfg.taglineEnabled !== undefined ||
-                cfg.headerTaglineEnabled !== undefined
-            );
+                ? (source.tagline ?? source.taglineText ?? source.identityTagline ?? source.headerTagline)
+                : (base.tagline || DEFAULT_TAGLINE_TEXT);
+            const cleanTagline = normalizeTextForDisplay(rawTaglineInput || "").trim();
+            const hasExplicitTaglineFlag = source.taglineEnabled !== undefined || source.headerTaglineEnabled !== undefined;
             const taglineEnabled = hasExplicitTaglineFlag
-                ? Boolean((cfg.taglineEnabled ?? cfg.headerTaglineEnabled) && cleanTagline)
+                ? Boolean((source.taglineEnabled ?? source.headerTaglineEnabled) && cleanTagline)
                 : Boolean(cleanTagline);
 
-            const rawIntro = (cfg && cfg.introText) ? normalizeTextForDisplay(cfg.introText) : "";
+            const rawIntroInput = source.introText !== undefined ? source.introText : (base.introText || "");
+            const cleanIntro = normalizeTextForDisplay(rawIntroInput || "").trim();
+            const introEnabled = source.introEnabled !== undefined
+                ? Boolean(source.introEnabled && cleanIntro)
+                : Boolean(base.introEnabled && cleanIntro);
+
             return {
-                logoUrl: rawLogo,
-                logoEnabled: Boolean(cfg && cfg.logoEnabled && rawLogo),
-                muftiName: rawMufti,
-                muftiEnabled: hasExplicitMuftiFlag
-                    ? Boolean((cfg.muftiEnabled ?? cfg.headerMuftiEnabled) && rawMufti)
-                    : Boolean(rawMufti),
+                logoUrl: cleanLogo,
+                logoEnabled: source.logoEnabled !== undefined ? Boolean(source.logoEnabled && cleanLogo) : Boolean(base.logoEnabled && cleanLogo),
+                muftiName: cleanMufti,
+                muftiEnabled: muftiEnabled,
                 tagline: cleanTagline,
                 taglineEnabled: taglineEnabled,
-                introText: rawIntro,
-                introEnabled: Boolean(cfg && cfg.introEnabled && rawIntro)
+                introText: cleanIntro,
+                introEnabled: introEnabled
             };
         }
 
@@ -876,7 +730,7 @@
         }
 
         function applySiteBrandingToDOM(cfg) {
-            currentSiteConfig = normalizeSiteConfig(cfg);
+            currentSiteConfig = normalizeSiteConfig(cfg, currentSiteConfig);
             try {
                 localStorage.setItem(SITE_CONFIG_STORAGE_KEY, JSON.stringify(currentSiteConfig));
             } catch (_) {}
@@ -895,7 +749,7 @@
 
             const muftiEl = document.getElementById("header-mufti-name");
             if (muftiEl) {
-                const cleanMufti = (currentSiteConfig.muftiName || "").trim();
+                const cleanMufti = (currentSiteConfig.muftiName || MUFTI_SAHAB_NAME).trim();
                 if (currentSiteConfig.muftiEnabled && cleanMufti) {
                     muftiEl.innerText = cleanMufti;
                     muftiEl.style.display = "inline-block";
@@ -1032,7 +886,7 @@
 
                 const manualNum = getManualNum(item, useHindiFatwaSeries && isHindiFatwaItem, useGujaratiMazmoonSeries && isGujaratiMazmoonItem);
                 const finalNum = manualNum !== null ? manualNum : groupCounters[groupKey];
-                let displayTitle = normalizeTextForDisplay(item.title || "");
+                let displayTitle = normalizeTextForDisplay(item.title || "").trim();
 
                 const prefixMap = {
                     fatwa: "Fatva no.",
@@ -1044,9 +898,9 @@
                     video: "Bayan no."
                 };
                 const prefix = prefixMap[item.type] || "No.";
-                const cleanTitle = displayTitle.trim().replace(new RegExp(`^(?:${prefix}|no\\.?|#)\\s*\\d+\\s*-\\s*`, "i"), "");
-                if (cleanTitle || displayTitle.trim()) {
-                    displayTitle = `${prefix} ${finalNum} - ${cleanTitle || displayTitle.trim()}`;
+                const cleanTitle = displayTitle.replace(new RegExp(`^(?:${prefix}|no\\.?|#)\\s*\\d+\\s*-\\s*`, "i"), "");
+                if (cleanTitle || displayTitle) {
+                    displayTitle = `${prefix} ${finalNum} - ${cleanTitle || displayTitle}`;
                 }
 
                 const resolvedMufti = isTextArticleType(item.type)
@@ -1068,16 +922,13 @@
         }
 
         window.setLiveWebsiteItems = function(items) {
-            const fb = getFallbackDataSafe();
             if (Array.isArray(items) && items.length > 0) {
-                activeItems = attachMuftiToItemsList(items);
+                activeItems = mergeWithFallbackItems(items);
                 try {
                     localStorage.setItem(ITEMS_CACHE_STORAGE_KEY, JSON.stringify(activeItems));
                 } catch (_) {}
-            } else if (fb.length > 0) {
-                activeItems = attachMuftiToItemsList(fb.slice());
             } else {
-                activeItems = [];
+                activeItems = attachMuftiToItemsList(getFallbackDataSafe().slice());
             }
             updateTotalsDisplay();
             if (currentTab !== "sawaal" && currentTab !== "review") {
@@ -1120,42 +971,29 @@
 
             if (sectionName === 'fatwa' && !isHindiFatwaButton && currentLang === 'hi') {
                 currentLang = 'all';
-                document.querySelectorAll(".lang-btn").forEach(btn => {
-                    btn.classList.toggle("active", btn.dataset.lang === "all");
-                });
+                document.querySelectorAll(".lang-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.lang === "all"));
             }
-
             if (sectionName === 'mazmoon' && !isGujaratiMazmoonButton && currentLang === 'gu') {
                 currentLang = 'all';
-                document.querySelectorAll(".lang-btn").forEach(btn => {
-                    btn.classList.toggle("active", btn.dataset.lang === "all");
-                });
+                document.querySelectorAll(".lang-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.lang === "all"));
             }
 
             ['pdf', 'telegram', 'video', 'fatwa', 'latest-fatwa', 'read-fatwa', 'mazmoon', 'tahqeeqat', 'khitab', 'sawaal', 'review'].forEach(sec => {
                 const tabEl = document.getElementById('tab-' + sec);
                 if (tabEl) {
                     let isActive = false;
-                    if (sec === 'fatwa' && sectionName === 'fatwa') {
-                        isActive = !isHindiFatwaMode;
-                    } else if (sec === 'mazmoon' && sectionName === 'mazmoon') {
-                        isActive = !isGujaratiMazmoonMode;
-                    } else {
-                        isActive = (sec === sectionName);
-                    }
+                    if (sec === 'fatwa' && sectionName === 'fatwa') isActive = !isHindiFatwaMode;
+                    else if (sec === 'mazmoon' && sectionName === 'mazmoon') isActive = !isGujaratiMazmoonMode;
+                    else isActive = (sec === sectionName);
                     tabEl.className = isActive ? "nav-tab active" : "nav-tab";
                 }
             });
 
             const hindiFatwaTabEl = document.getElementById('tab-hindi-fatwa');
-            if (hindiFatwaTabEl) {
-                hindiFatwaTabEl.className = isHindiFatwaMode ? "nav-tab active" : "nav-tab";
-            }
+            if (hindiFatwaTabEl) hindiFatwaTabEl.className = isHindiFatwaMode ? "nav-tab active" : "nav-tab";
 
             const gujaratiMazmoonTabEl = document.getElementById('tab-gujarati-mazmoon');
-            if (gujaratiMazmoonTabEl) {
-                gujaratiMazmoonTabEl.className = isGujaratiMazmoonMode ? "nav-tab active" : "nav-tab";
-            }
+            if (gujaratiMazmoonTabEl) gujaratiMazmoonTabEl.className = isGujaratiMazmoonMode ? "nav-tab active" : "nav-tab";
 
             updateHindiFilterButtonVisibility();
             updateActiveBanner(sectionName);
@@ -1200,9 +1038,7 @@
                 btn.classList.toggle("active", btnStar <= activeVal);
             });
             const labelEl = document.getElementById("ps-rating-text");
-            if (labelEl) {
-                labelEl.innerText = RATING_LABELS[activeVal] || `${activeVal} / 5`;
-            }
+            if (labelEl) labelEl.innerText = RATING_LABELS[activeVal] || `${activeVal} / 5`;
         }
 
         function previewReviewRating(starNum) { paintStarButtons(starNum); }
@@ -1244,13 +1080,7 @@
                 barsEl.innerHTML = [5, 4, 3, 2, 1].map(star => {
                     const c = counts[star] || 0;
                     const pct = total > 0 ? Math.round((c / total) * 100) : 0;
-                    return `
-                        <div class="ps-bar-line">
-                            <span>${star}</span>
-                            <div class="ps-track"><div class="ps-fill" style="width: ${pct}%;"></div></div>
-                            <span>${c}</span>
-                        </div>
-                    `;
+                    return `<div class="ps-bar-line"><span>${star}</span><div class="ps-track"><div class="ps-fill" style="width: ${pct}%;"></div></div><span>${c}</span></div>`;
                 }).join("");
             }
 
@@ -1259,38 +1089,20 @@
                     publicListEl.innerHTML = `<div style="font-size: 13px; color: #64748b;">Abhi tak koi review darj nahi hua hai. Sabse pehle aap apni rai dein!</div>`;
                     return;
                 }
-
                 publicListEl.innerHTML = list.map(rev => {
                     const safeName = escapeHTML(rev.name || "User");
                     const safeEmail = rev.email ? `<div class="pub-rev-email">${escapeHTML(rev.email)}</div>` : "";
                     const starsStr = formatStarsText(rev.rating);
                     const safeDate = escapeHTML(rev.savedDateText || "");
                     const safeComment = escapeHTML(rev.comment || "");
-
-                    return `
-                        <div class="public-review-card">
-                            <div class="pub-rev-head">
-                                <div>
-                                    <div class="pub-rev-author">${safeName}</div>
-                                    ${safeEmail}
-                                </div>
-                                <div class="pub-rev-meta">
-                                    <div class="pub-rev-stars">${starsStr}</div>
-                                    <div class="pub-rev-date">${safeDate}</div>
-                                </div>
-                            </div>
-                            <div class="pub-rev-comment">${safeComment}</div>
-                        </div>
-                    `;
+                    return `<div class="public-review-card"><div class="pub-rev-head"><div><div class="pub-rev-author">${safeName}</div>${safeEmail}</div><div class="pub-rev-meta"><div class="pub-rev-stars">${starsStr}</div><div class="pub-rev-date">${safeDate}</div></div></div><div class="pub-rev-comment">${safeComment}</div></div>`;
                 }).join("");
             }
         }
 
         window.setLiveReviewsList = function(reviews) {
             allReviewsList = Array.isArray(reviews) ? reviews.slice() : [];
-            try {
-                localStorage.setItem(REVIEWS_CACHE_KEY, JSON.stringify(allReviewsList));
-            } catch (_) {}
+            try { localStorage.setItem(REVIEWS_CACHE_KEY, JSON.stringify(allReviewsList)); } catch (_) {}
             renderPlayStoreReviewsUI();
         };
 
@@ -1299,52 +1111,26 @@
             const emailEl = document.getElementById('r-email');
             const commentEl = document.getElementById('r-comment');
             const statusEl = document.getElementById('review-status-msg');
-
             const name = nameEl ? nameEl.value.trim() : "";
             const email = emailEl ? emailEl.value.trim() : "";
             const comment = commentEl ? commentEl.value.trim() : "";
-
             if (!name || !comment) {
-                if (statusEl) {
-                    statusEl.style.color = "#dc2626";
-                    statusEl.innerText = "Kripya apna naam aur review zaroor likhein!";
-                }
+                if (statusEl) { statusEl.style.color = "#dc2626"; statusEl.innerText = "Kripya apna naam aur review zaroor likhein!"; }
                 return;
             }
-
             const now = new Date();
-            const payload = {
-                name: name,
-                email: email,
-                rating: selectedReviewRating,
-                comment: comment,
-                createdAt: now.toISOString(),
-                savedDateText: now.toLocaleString("en-IN")
-            };
-
+            const payload = { name, email, rating: selectedReviewRating, comment, createdAt: now.toISOString(), savedDateText: now.toLocaleString("en-IN") };
             let savedNo = null;
             if (typeof window.saveReviewToFirestore === "function") {
-                try {
-                    savedNo = await window.saveReviewToFirestore(payload);
-                } catch (err) {
-                    console.error("Review save error:", err);
-                }
+                try { savedNo = await window.saveReviewToFirestore(payload); } catch (err) { console.error("Review save error:", err); }
             }
-
             allReviewsList = [{ ...payload, reviewNumber: savedNo || (allReviewsList.length + 1) }, ...allReviewsList];
             renderPlayStoreReviewsUI();
-
             if (statusEl) {
                 statusEl.style.color = "#166534";
-                statusEl.innerText = savedNo
-                    ? `✓ Shukriya! Aapka review save ho gaya hai (Review No. #${savedNo}).`
-                    : "✓ Shukriya! Aapka review record kar liya gaya hai.";
+                statusEl.innerText = savedNo ? `✓ Shukriya! Aapka review save ho gaya hai (Review No. #${savedNo}).` : "✓ Shukriya! Aapka review record kar liya gaya hai.";
             }
-
-            nameEl.value = "";
-            if (emailEl) emailEl.value = "";
-            commentEl.value = "";
-            selectReviewRating(5);
+            nameEl.value = ""; if (emailEl) emailEl.value = ""; commentEl.value = ""; selectReviewRating(5);
         }
 
         function setLangFilter(langCode) {
@@ -1365,12 +1151,8 @@
             }
             updateHindiFilterButtonVisibility();
             updateActiveBanner(currentTab);
-            document.querySelectorAll(".lang-btn").forEach(btn => {
-                btn.classList.toggle("active", btn.dataset.lang === langCode);
-            });
-            if (currentTab !== "sawaal" && currentTab !== "review") {
-                loadFilteredContent();
-            }
+            document.querySelectorAll(".lang-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.lang === langCode));
+            if (currentTab !== "sawaal" && currentTab !== "review") loadFilteredContent();
         }
 
         function openHindiFatwa() {
@@ -1427,10 +1209,10 @@
 
         function formatFatwaPlainText(item, itemKey) {
             const isQuestionArticle = item.type === 'fatwa';
-            const titleToUse = normalizeTextForDisplay(item.displayTitle || item.title || getArticleDefaultLabel(item.type));
+            const titleToUse = normalizeTextForDisplay(item.displayTitle || item.title || getArticleDefaultLabel(item.type)).trim();
             const muftiName = getMuftiNameForItem(item);
-            const cleanQ = normalizeTextForDisplay(item.question || "");
-            const cleanA = normalizeTextForDisplay(item.answer || "");
+            const cleanQ = normalizeTextForDisplay(item.question || "").trim();
+            const cleanA = normalizeTextForDisplay(item.answer || "").trim();
             const parts = ["دارالافتاء گلزار طیبہ"];
             if (muftiName) parts.push(muftiName);
             if (titleToUse) parts.push(`عنوان: ${titleToUse}`);
@@ -1482,7 +1264,7 @@
             const item = getTextItemByKey(itemKey);
             if (!item) return;
             activeShareKey = String(item._key);
-            const titleToUse = normalizeTextForDisplay(item.displayTitle || item.title || getArticleDefaultLabel(item.type));
+            const titleToUse = normalizeTextForDisplay(item.displayTitle || item.title || getArticleDefaultLabel(item.type)).trim();
             const shareUrl = getFatwaShareUrl(activeShareKey, item.type);
             const shareText = formatFatwaPlainText(item, activeShareKey);
             const waUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
@@ -1529,18 +1311,16 @@
             if (!activeShareKey || !navigator.share) return;
             const item = getTextItemByKey(activeShareKey);
             if (!item) return;
-            const titleToUse = normalizeTextForDisplay(item.displayTitle || item.title || getArticleDefaultLabel(item.type));
+            const titleToUse = normalizeTextForDisplay(item.displayTitle || item.title || getArticleDefaultLabel(item.type)).trim();
             const shareUrl = getFatwaShareUrl(activeShareKey, item.type);
-            try {
-                await navigator.share({ title: titleToUse + " - Darul Ifta Gulzar-e-Taiba", text: formatFatwaPlainText(item, activeShareKey), url: shareUrl });
-            } catch (_) {}
+            try { await navigator.share({ title: titleToUse + " - Darul Ifta Gulzar-e-Taiba", text: formatFatwaPlainText(item, activeShareKey), url: shareUrl }); } catch (_) {}
         }
 
         function downloadFatwaTxtOnly(btnEl) {
             if (!activeShareKey) return;
             const item = getTextItemByKey(activeShareKey);
             if (!item) return;
-            const titleToUse = normalizeTextForDisplay(item.displayTitle || item.title || getArticleDefaultLabel(item.type).toLowerCase());
+            const titleToUse = normalizeTextForDisplay(item.displayTitle || item.title || getArticleDefaultLabel(item.type).toLowerCase()).trim();
             const content = formatFatwaPlainText(item, activeShareKey);
             const safeSlug = titleToUse.replace(/[\\/:*?"<>|]+/g, "_").trim().slice(0, 50) || "document";
             const blob = new Blob(["\uFEFF" + content], { type: "text/plain;charset=utf-8" });
@@ -1559,10 +1339,10 @@
             const isTahqeeqat = item.type === 'tahqeeqat';
             const isKhitab = item.type === 'khitab';
             const hideQuestionBox = isMazmoon || isTahqeeqat || isKhitab;
-            const titleToUse = normalizeTextForDisplay(item.displayTitle || item.title || getArticleDefaultLabel(item.type));
+            const titleToUse = normalizeTextForDisplay(item.displayTitle || item.title || getArticleDefaultLabel(item.type)).trim();
             const muftiName = getMuftiNameForItem(item);
-            const cleanQ = normalizeTextForDisplay(item.question || "");
-            const cleanA = normalizeTextForDisplay(item.answer || "");
+            const cleanQ = normalizeTextForDisplay(item.question || "").trim();
+            const cleanA = normalizeTextForDisplay(item.answer || "").trim();
             const hasUrduScript = /[\u0600-\u06FF]/.test(cleanA + cleanQ);
             const dir = (item.lang === "ur" || hasUrduScript) ? "rtl" : "ltr";
             const align = dir === "rtl" ? "right" : "left";
@@ -1594,15 +1374,14 @@
         function openFatwaModalById(itemId) {
             const item = getTextItemByKey(itemId);
             if (!item) return;
-
             recordReadItem(item);
 
             const isMazmoon = item.type === 'mazmoon';
             const isTahqeeqat = item.type === 'tahqeeqat';
             const isKhitab = item.type === 'khitab';
             const hideQuestionBox = isMazmoon || isTahqeeqat || isKhitab;
-            const cleanQ = normalizeTextForDisplay(item.question || "");
-            const cleanA = normalizeTextForDisplay(item.answer || "");
+            const cleanQ = normalizeTextForDisplay(item.question || "").trim();
+            const cleanA = normalizeTextForDisplay(item.answer || "").trim();
             const modal = document.getElementById("fatwa-modal");
             const card = document.getElementById("fatwa-modal-card");
             const hasUrduScript = /[\u0600-\u06FF]/.test(cleanA + cleanQ);
@@ -1610,7 +1389,7 @@
             card.style.direction = isRtl ? "rtl" : "ltr";
             card.style.textAlign = isRtl ? "right" : "left";
 
-            document.getElementById("modal-fatwa-title").innerText = normalizeTextForDisplay(item.displayTitle || item.title || getArticleDefaultLabel(item.type));
+            document.getElementById("modal-fatwa-title").innerText = normalizeTextForDisplay(item.displayTitle || item.title || getArticleDefaultLabel(item.type)).trim();
             document.getElementById("modal-fatwa-actions").innerHTML = buildFatwaActionButtonsHTML(item._key);
 
             const qWrap = document.getElementById("modal-question-wrap");
@@ -1620,14 +1399,12 @@
             } else {
                 qWrap.style.display = "block";
                 document.getElementById("modal-answer-label").innerText = "Jawab / Fatwa";
-                document.getElementById("modal-fatwa-question").innerText = cleanQ || normalizeTextForDisplay(item.displayTitle || item.title || "");
+                document.getElementById("modal-fatwa-question").innerText = cleanQ || normalizeTextForDisplay(item.displayTitle || item.title || "").trim();
             }
             document.getElementById("modal-fatwa-answer").innerText = cleanA;
             modal.style.display = "block";
 
-            if (currentTab === "read-fatwa") {
-                loadFilteredContent();
-            }
+            if (currentTab === "read-fatwa") loadFilteredContent();
         }
 
         function closeFatwaModal(event) {
@@ -1649,37 +1426,29 @@
         }
 
         function buildCardHTML(item, fallbackKey) {
-            const cleanQ = normalizeTextForDisplay(item.question || "");
-            const cleanA = normalizeTextForDisplay(item.answer || "");
+            const cleanQ = normalizeTextForDisplay(item.question || "").trim();
+            const cleanA = normalizeTextForDisplay(item.answer || "").trim();
             const hasUrduScript = /[\u0600-\u06FF]/.test(cleanA + cleanQ);
             const isRtl = (item.lang === 'ur' || hasUrduScript);
             const rtlClass = isRtl ? 'rtl-card' : '';
-            const safeTitle = escapeHTML(normalizeTextForDisplay(item.displayTitle || item.title));
+            const safeTitle = escapeHTML(normalizeTextForDisplay(item.displayTitle || item.title).trim());
             const itemKey = item.id || fallbackKey;
 
             if (item.type === 'fatwa') {
-                const rawText = cleanA || cleanQ || "";
-                const snippet = escapeHTML(rawText.slice(0, 120));
-                const suffix = rawText.length > 120 ? "..." : "";
-                return `<div class="card ${rtlClass}"><div class="card-info article-heading-card"><h3>${safeTitle}</h3><span class="badge-fatwa">Direct Fatwa (Text)</span><p class="card-preview">${snippet}${suffix}</p></div><div class="card-actions"><button type="button" class="btn-view" onclick="openFatwaModalById('${escapeAttr(itemKey)}')">Fatwa Padhein</button>${buildFatwaActionButtonsHTML(itemKey)}</div></div>`;
+                const { text, truncated } = sliceWordSafe(cleanA || cleanQ || "", 120);
+                return `<div class="card ${rtlClass}"><div class="card-info article-heading-card"><h3>${safeTitle}</h3><span class="badge-fatwa">Direct Fatwa (Text)</span><p class="card-preview">${escapeHTML(text)}${truncated ? "..." : ""}</p></div><div class="card-actions"><button type="button" class="btn-view" onclick="openFatwaModalById('${escapeAttr(itemKey)}')">Fatwa Padhein</button>${buildFatwaActionButtonsHTML(itemKey)}</div></div>`;
             }
             if (item.type === 'mazmoon') {
-                const rawText = cleanA || cleanQ || "";
-                const snippet = escapeHTML(rawText.slice(0, 120));
-                const suffix = rawText.length > 120 ? "..." : "";
-                return `<div class="card ${rtlClass}"><div class="card-info article-heading-card"><h3>${safeTitle}</h3><span class="badge-mazmoon">Mazmoon (Article)</span><p class="card-preview">${snippet}${suffix}</p></div><div class="card-actions"><button type="button" class="btn-view" onclick="openFatwaModalById('${escapeAttr(itemKey)}')">Mazmoon Padhein</button>${buildFatwaActionButtonsHTML(itemKey)}</div></div>`;
+                const { text, truncated } = sliceWordSafe(cleanA || cleanQ || "", 120);
+                return `<div class="card ${rtlClass}"><div class="card-info article-heading-card"><h3>${safeTitle}</h3><span class="badge-mazmoon">Mazmoon (Article)</span><p class="card-preview">${escapeHTML(text)}${truncated ? "..." : ""}</p></div><div class="card-actions"><button type="button" class="btn-view" onclick="openFatwaModalById('${escapeAttr(itemKey)}')">Mazmoon Padhein</button>${buildFatwaActionButtonsHTML(itemKey)}</div></div>`;
             }
             if (item.type === 'tahqeeqat') {
-                const rawText = cleanA || cleanQ || "";
-                const snippet = escapeHTML(rawText.slice(0, 120));
-                const suffix = rawText.length > 120 ? "..." : "";
-                return `<div class="card ${rtlClass}"><div class="card-info article-heading-card"><h3>${safeTitle}</h3><span class="badge-tahqeeqat">तहकीकात</span><p class="card-preview">${snippet}${suffix}</p></div><div class="card-actions"><button type="button" class="btn-view" onclick="openFatwaModalById('${escapeAttr(itemKey)}')">तहकीकात पढ़ें</button>${buildFatwaActionButtonsHTML(itemKey)}</div></div>`;
+                const { text, truncated } = sliceWordSafe(cleanA || cleanQ || "", 120);
+                return `<div class="card ${rtlClass}"><div class="card-info article-heading-card"><h3>${safeTitle}</h3><span class="badge-tahqeeqat">तहकीकात</span><p class="card-preview">${escapeHTML(text)}${truncated ? "..." : ""}</p></div><div class="card-actions"><button type="button" class="btn-view" onclick="openFatwaModalById('${escapeAttr(itemKey)}')">तहकीकात पढ़ें</button>${buildFatwaActionButtonsHTML(itemKey)}</div></div>`;
             }
             if (item.type === 'khitab') {
-                const rawText = cleanA || cleanQ || "";
-                const snippet = escapeHTML(rawText.slice(0, 120));
-                const suffix = rawText.length > 120 ? "..." : "";
-                return `<div class="card ${rtlClass}"><div class="card-info article-heading-card"><h3>${safeTitle}</h3><span class="badge-khitab">Khitab (Text)</span><p class="card-preview">${snippet}${suffix}</p></div><div class="card-actions"><button type="button" class="btn-view" onclick="openFatwaModalById('${escapeAttr(itemKey)}')">Khitab Padhein</button>${buildFatwaActionButtonsHTML(itemKey)}</div></div>`;
+                const { text, truncated } = sliceWordSafe(cleanA || cleanQ || "", 120);
+                return `<div class="card ${rtlClass}"><div class="card-info article-heading-card"><h3>${safeTitle}</h3><span class="badge-khitab">Khitab (Text)</span><p class="card-preview">${escapeHTML(text)}${truncated ? "..." : ""}</p></div><div class="card-actions"><button type="button" class="btn-view" onclick="openFatwaModalById('${escapeAttr(itemKey)}')">Khitab Padhein</button>${buildFatwaActionButtonsHTML(itemKey)}</div></div>`;
             }
 
             let badgeHTML = '';
@@ -1704,10 +1473,7 @@
                 const readMap = getActiveReadHistoryMap24h();
                 byType = allIndexed
                     .filter(item => isReadHistoryEligibleType(item.type) && Boolean(readMap[String(item.id || item._key || "")]))
-                    .map(item => ({
-                        ...item,
-                        _readAt: Number(readMap[String(item.id || item._key || "")] || 0)
-                    }));
+                    .map(item => ({ ...item, _readAt: Number(readMap[String(item.id || item._key || "")] || 0) }));
             } else {
                 byType = allIndexed.filter(item => item.type === currentTab);
             }
@@ -1725,7 +1491,6 @@
                         if (currentTab === "latest-fatwa") return parseItemTimestampMs(b) - parseItemTimestampMs(a);
                         return b._seriesNum - a._seriesNum;
                     });
-
                 if (items.length === 0) return;
                 totalFound += items.length;
                 htmlOut += `<div class="lang-section"><h2 class="lang-heading">${LANG_TITLES[langCode]}</h2>${items.map(it => buildCardHTML(it, it._key)).join("")}</div>`;
@@ -1740,7 +1505,6 @@
                 listContainer.innerHTML = `<div style="text-align: center; color: #64748b; margin-top: 32px;">${emptyMsg}</div>`;
                 return;
             }
-
             listContainer.innerHTML = htmlOut;
         }
 
@@ -1756,30 +1520,24 @@
             const addressEl = document.getElementById('s-address');
             const textEl = document.getElementById('s-text');
             const statusEl = document.getElementById('sawaal-status-msg');
-
             const name = nameEl.value.trim();
             const phone = phoneEl.value.trim();
             const address = addressEl.value.trim();
             const text = textEl.value.trim();
-
             if (!name || !text) {
                 if (statusEl) { statusEl.style.color = "#dc2626"; statusEl.innerText = "Kripya apna naam aur sawaal zaroor likhein!"; }
                 return;
             }
-
             const now = new Date();
             const payload = { name, phone, address, question: text, createdAt: now.toISOString(), savedDateText: now.toLocaleString("en-IN") };
-
             let savedNo = null;
             if (typeof window.saveSawaalToFirestore === "function") {
                 try { savedNo = await window.saveSawaalToFirestore(payload); } catch (err) { console.error("Sawaal save error:", err); }
             }
-
             if (statusEl) {
                 statusEl.style.color = "#166534";
                 statusEl.innerText = savedNo ? `✓ Aapka sawal successfully bhej diya gaya hai (Sawaal No. #${savedNo}).` : "✓ Aapka sawal successfully bhej diya gaya hai.";
             }
-
             const mailtoUrl = buildGmailSawaalUrl(name, phone, address, text);
             nameEl.value = ""; phoneEl.value = ""; addressEl.value = ""; textEl.value = "";
             window.location.href = mailtoUrl;
@@ -1792,19 +1550,17 @@
                 const cachedCfg = JSON.parse(localStorage.getItem(SITE_CONFIG_STORAGE_KEY) || "{}");
                 applySiteBrandingToDOM(cachedCfg);
             } catch (_) {
-                applySiteBrandingToDOM({});
+                applySiteBrandingToDOM({ muftiName: MUFTI_SAHAB_NAME, muftiEnabled: true });
             }
             try {
                 const cachedItems = JSON.parse(localStorage.getItem(ITEMS_CACHE_STORAGE_KEY) || "[]");
-                if (Array.isArray(cachedItems) && cachedItems.length > 0) {
-                    activeItems = attachMuftiToItemsList(cachedItems);
-                }
-            } catch (_) {}
+                activeItems = mergeWithFallbackItems(cachedItems);
+            } catch (_) {
+                activeItems = attachMuftiToItemsList(getFallbackDataSafe().slice());
+            }
             try {
                 const cachedReviews = JSON.parse(localStorage.getItem(REVIEWS_CACHE_KEY) || "[]");
-                if (Array.isArray(cachedReviews) && cachedReviews.length > 0) {
-                    allReviewsList = cachedReviews;
-                }
+                if (Array.isArray(cachedReviews) && cachedReviews.length > 0) allReviewsList = cachedReviews;
             } catch (_) {}
 
             sharedReadHistoryMap = loadLocalReadHistoryMap();
@@ -1818,49 +1574,26 @@
     </script>
     <script type="module">
         import { db } from "./firebase-config.js";
-        import {
-            collection,
-            getDocs,
-            doc,
-            getDoc,
-            setDoc,
-            addDoc,
-            serverTimestamp
-        } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+        import { collection, getDocs, doc, getDoc, setDoc, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
         window.saveSawaalToFirestore = async function(payload) {
             const snap = await getDocs(collection(db, "sawaalat"));
             const nextNum = snap.size + 1;
-            await addDoc(collection(db, "sawaalat"), {
-                ...payload,
-                sawaalNumber: nextNum,
-                createdAtClient: payload.createdAt || new Date().toISOString(),
-                createdAt: serverTimestamp()
-            });
+            await addDoc(collection(db, "sawaalat"), { ...payload, sawaalNumber: nextNum, createdAtClient: payload.createdAt || new Date().toISOString(), createdAt: serverTimestamp() });
             return nextNum;
         };
 
         window.saveReviewToFirestore = async function(payload) {
             const snap = await getDocs(collection(db, "reviews"));
             const nextNum = snap.size + 1;
-            await addDoc(collection(db, "reviews"), {
-                ...payload,
-                reviewNumber: nextNum,
-                createdAtClient: payload.createdAt || new Date().toISOString(),
-                createdAt: serverTimestamp()
-            });
+            await addDoc(collection(db, "reviews"), { ...payload, reviewNumber: nextNum, createdAtClient: payload.createdAt || new Date().toISOString(), createdAt: serverTimestamp() });
             return nextNum;
         };
 
         window.recordReadHistoryToFirestore = async function({ itemId, type, readAtMs }) {
             const safeId = String(itemId || "").replace(/[\/\\]/g, "_");
             if (!safeId) return;
-            await setDoc(doc(db, "readHistory", safeId), {
-                itemId: String(itemId),
-                type: type || "fatwa",
-                readAtMs: Number(readAtMs) || Date.now(),
-                updatedAt: serverTimestamp()
-            }, { merge: true });
+            await setDoc(doc(db, "readHistory", safeId), { itemId: String(itemId), type: type || "fatwa", readAtMs: Number(readAtMs) || Date.now(), updatedAt: serverTimestamp() }, { merge: true });
         };
 
         async function loadSharedReadHistory24h() {
@@ -1870,21 +1603,11 @@
                 snap.forEach(d => {
                     const data = d.data();
                     if (!data) return;
-                    const updatedMs = (data.updatedAt && typeof data.updatedAt.toDate === "function")
-                        ? data.updatedAt.toDate().getTime()
-                        : 0;
-                    entries.push({
-                        itemId: data.itemId || d.id,
-                        type: data.type || "fatwa",
-                        readAtMs: Number(data.readAtMs) || updatedMs || 0
-                    });
+                    const updatedMs = (data.updatedAt && typeof data.updatedAt.toDate === "function") ? data.updatedAt.toDate().getTime() : 0;
+                    entries.push({ itemId: data.itemId || d.id, type: data.type || "fatwa", readAtMs: Number(data.readAtMs) || updatedMs || 0 });
                 });
-                if (typeof window.setLiveReadHistory24h === "function") {
-                    window.setLiveReadHistory24h(entries);
-                }
-            } catch (err) {
-                console.warn("Read history load error:", err);
-            }
+                if (typeof window.setLiveReadHistory24h === "function") window.setLiveReadHistory24h(entries);
+            } catch (err) { console.warn("Read history load error:", err); }
         }
 
         async function loadLiveReviews() {
@@ -1894,16 +1617,7 @@
                 snap.forEach(d => {
                     const data = d.data();
                     if (!data || !data.comment) return;
-                    list.push({
-                        id: d.id,
-                        reviewNumber: data.reviewNumber || null,
-                        name: data.name || "User",
-                        email: data.email || "",
-                        rating: Number(data.rating) || 5,
-                        comment: data.comment || "",
-                        createdAtClient: data.createdAtClient || data.createdAt || "",
-                        savedDateText: data.savedDateText || ""
-                    });
+                    list.push({ id: d.id, reviewNumber: data.reviewNumber || null, name: data.name || "User", email: data.email || "", rating: Number(data.rating) || 5, comment: data.comment || "", createdAtClient: data.createdAtClient || data.createdAt || "", savedDateText: data.savedDateText || "" });
                 });
                 list.sort((a, b) => {
                     const numA = Number(a.reviewNumber) || 0;
@@ -1911,24 +1625,16 @@
                     if (numB !== numA) return numB - numA;
                     return String(b.createdAtClient || "").localeCompare(String(a.createdAtClient || ""));
                 });
-                if (typeof window.setLiveReviewsList === "function") {
-                    window.setLiveReviewsList(list);
-                }
-            } catch (err) {
-                console.warn("Reviews load error:", err);
-            }
+                if (typeof window.setLiveReviewsList === "function") window.setLiveReviewsList(list);
+            } catch (err) { console.warn("Reviews load error:", err); }
         }
 
         async function loadLiveData() {
             const cfgPromise = (async () => {
                 try {
                     const cfgSnap = await getDoc(doc(db, "settings", "siteConfig"));
-                    if (cfgSnap.exists() && typeof window.setLiveSiteConfig === "function") {
-                        window.setLiveSiteConfig(cfgSnap.data());
-                    }
-                } catch (err) {
-                    console.warn("Site config load error:", err);
-                }
+                    if (cfgSnap.exists() && typeof window.setLiveSiteConfig === "function") window.setLiveSiteConfig(cfgSnap.data());
+                } catch (err) { console.warn("Site config load error:", err); }
             })();
 
             const itemsPromise = (async () => {
@@ -1942,31 +1648,12 @@
                         const isLinkItem = data.type !== "fatwa" && data.type !== "mazmoon" && data.type !== "tahqeeqat" && data.type !== "khitab" && data.url;
                         if (isTextItem || isLinkItem) {
                             const rawCreated = data.createdAt || data.createdAtClient || data.updatedAt || "";
-                            const createdIso = (rawCreated && typeof rawCreated.toDate === "function")
-                                ? rawCreated.toDate().toISOString()
-                                : rawCreated;
-                            docsData.push({
-                                id: d.id,
-                                num: data.num ?? data.number ?? null,
-                                hindiFatwaNum: data.hindiFatwaNum ?? data.hindiNum ?? data.hindi_num ?? null,
-                                gujaratiMazmoonNum: data.gujaratiMazmoonNum ?? data.gujaratiNum ?? data.gujarati_num ?? null,
-                                lang: data.lang || "hi",
-                                type: data.type,
-                                title: data.title,
-                                question: data.question || "",
-                                answer: data.answer || "",
-                                url: data.url || "",
-                                mufti: data.mufti || data.muftiName || data.mufti_name || "",
-                                createdAt: createdIso
-                            });
+                            const createdIso = (rawCreated && typeof rawCreated.toDate === "function") ? rawCreated.toDate().toISOString() : rawCreated;
+                            docsData.push({ id: d.id, num: data.num ?? data.number ?? null, hindiFatwaNum: data.hindiFatwaNum ?? data.hindiNum ?? data.hindi_num ?? null, gujaratiMazmoonNum: data.gujaratiMazmoonNum ?? data.gujaratiNum ?? data.gujarati_num ?? null, lang: data.lang || "hi", type: data.type, title: data.title, question: data.question || "", answer: data.answer || "", url: data.url || "", mufti: data.mufti || data.muftiName || data.mufti_name || "", createdAt: createdIso });
                         }
                     });
-                    if (docsData.length > 0 && typeof window.setLiveWebsiteItems === "function") {
-                        window.setLiveWebsiteItems(docsData);
-                    }
-                } catch (err) {
-                    console.warn("Items load error:", err);
-                }
+                    if (typeof window.setLiveWebsiteItems === "function") window.setLiveWebsiteItems(docsData);
+                } catch (err) { console.warn("Items load error:", err); }
             })();
 
             await Promise.all([cfgPromise, itemsPromise, loadSharedReadHistory24h(), loadLiveReviews()]);
