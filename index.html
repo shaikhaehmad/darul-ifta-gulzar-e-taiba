@@ -166,6 +166,36 @@
         .fatwa-a-label { font-size: 12px; font-weight: bold; color: #6d28d9; margin-bottom: 6px; }
         .fatwa-text-body { font-size: 17px; line-height: 1.8; color: #0f172a; white-space: pre-line; }
 
+        #print-mount { display: none; }
+
+        @media print {
+            @page { size: A4 portrait; margin: 10mm 9mm; }
+            body > :not(#print-mount) { display: none !important; }
+            #print-mount { display: block !important; background: #ffffff !important; color: #0f172a !important; }
+            .print-sheet {
+                width: 100%;
+                border: 2.5px double #6d28d9;
+                outline: 1px solid #d4af37;
+                outline-offset: -6px;
+                border-radius: 12px;
+                padding: 16px;
+                overflow-wrap: normal;
+                word-break: normal;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .print-banner { text-align: center; background: linear-gradient(135deg,#991b1b 0%,#dc2626 55%,#b91c1c 100%); color: #ffffff; border-radius: 10px; padding: 14px 12px; margin-bottom: 14px; direction: ltr; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .print-banner h1 { margin: 0 0 4px; font-size: 20px; }
+            .print-banner .mufti-name { font-size: 11px; color: #fef08a; font-weight: bold; margin-bottom: 4px; }
+            .print-banner p { margin: 0; font-size: 10.5px; color: #fef2f2; text-transform: uppercase; }
+            .print-title { font-size: 17px; font-weight: bold; color: #6d28d9; border-bottom: 2px solid #6d28d9; padding-bottom: 6px; margin-bottom: 12px; }
+            .print-q { background: #f5f3ff; border-left: 4px solid #6d28d9; padding: 10px 12px; border-radius: 6px; margin-bottom: 12px; break-inside: avoid; page-break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .print-a { padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 8px; background: #ffffff; }
+            .print-lbl { font-size: 11.5px; font-weight: bold; color: #6d28d9; margin-bottom: 5px; }
+            .print-body { font-size: 15.5px; line-height: 1.78; white-space: pre-line; }
+            .print-footer { margin-top: 16px; border: 1.5px solid #d8b4fe; border-radius: 12px; padding: 14px 16px; background: #faf5ff; direction: ltr; text-align: left; break-inside: avoid; page-break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+
         @media (max-width: 600px) {
             body { padding-bottom: 24px; }
             .header { padding: 14px 10px; }
@@ -396,6 +426,8 @@
         </div>
     </div>
 
+    <div id="print-mount" aria-hidden="true"></div>
+
     <script src="./fallback-data.js"></script>
 
     <script>
@@ -622,58 +654,78 @@
 
         function getSocialIconSVG(kind) {
             const icons = {
-                web: `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>`,
-                tg: `<svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M21.4 4.6 2.8 11.8c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 11.1-7c.5-.3 1-.1.6.2l-9 8.1-.3 4.9c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.5c.3-1.2-.4-1.7-1.7-1.2z"/></svg>`,
-                wa: `<svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1.1.2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .5 0 .7.5.3.6.9 2.2 1 2.4.1.2.1.4 0 .6-.1.2-.2.4-.4.6l-.5.6c-.2.2-.4.4-.2.8.2.4.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.8.4.2.6.1.8-.1l.9-1.1c.2-.3.4-.2.7-.1.3.1 2 .9 2.3 1.1.3.2.5.3.6.4.1.2.1.9-.1 1.4z"/></svg>`,
-                ig: `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>`,
-                fb: `<svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1 0-2 2-2h1.5V2.1c-.3 0-1.4-.1-2.7-.1-2.7 0-4.3 1.6-4.3 4.6v2.9H7v4h3V22h4v-8.5z"/></svg>`,
-                yt: `<svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M21.6 7.2a2.9 2.9 0 0 0-2-2.1C17.8 4.6 12 4.6 12 4.6s-5.8 0-7.6.5a2.9 2.9 0 0 0-2 2.1A30 30 0 0 0 2 12a30 30 0 0 0 .4 4.8 2.9 2.9 0 0 0 2 2.1c1.8.5 7.6.5 7.6.5s5.8 0 7.6-.5a2.9 2.9 0 0 0 2-2.1A30 30 0 0 0 22 12a30 30 0 0 0-.4-4.8zM10 15.2V8.8l5.5 3.2-5.5 3.2z"/></svg>`,
-                blog: `<svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><rect x="3" y="3" width="18" height="18" rx="4"/><path fill="#fff" d="M7.5 7.5h4.2c2.2 0 3.6 1.1 3.6 2.7 0 1.1-.6 1.8-1.5 2.1 1.2.3 1.9 1.1 1.9 2.4 0 1.9-1.5 3-3.9 3H7.5v-10zm2.2 4h1.7c1 0 1.6-.4 1.6-1.1 0-.7-.6-1.1-1.6-1.1H9.7v2.2zm0 4h2c1.1 0 1.8-.4 1.8-1.2 0-.8-.7-1.2-1.8-1.2h-2v2.4z"/></svg>`
+                web: `<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>`,
+                tg: `<svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M21.4 4.6 2.8 11.8c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 11.1-7c.5-.3 1-.1.6.2l-9 8.1-.3 4.9c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.5c.3-1.2-.4-1.7-1.7-1.2z"/></svg>`,
+                wa: `<svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1.1.2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .5 0 .7.5.3.6.9 2.2 1 2.4.1.2.1.4 0 .6-.1.2-.2.4-.4.6l-.5.6c-.2.2-.4.4-.2.8.2.4.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.8.4.2.6.1.8-.1l.9-1.1c.2-.3.4-.2.7-.1.3.1 2 .9 2.3 1.1.3.2.5.3.6.4.1.2.1.9-.1 1.4z"/></svg>`,
+                ig: `<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>`,
+                fb: `<svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1 0-2 2-2h1.5V2.1c-.3 0-1.4-.1-2.7-.1-2.7 0-4.3 1.6-4.3 4.6v2.9H7v4h3V22h4v-8.5z"/></svg>`,
+                yt: `<svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M21.6 7.2a2.9 2.9 0 0 0-2-2.1C17.8 4.6 12 4.6 12 4.6s-5.8 0-7.6.5a2.9 2.9 0 0 0-2 2.1A30 30 0 0 0 2 12a30 30 0 0 0 .4 4.8 2.9 2.9 0 0 0 2 2.1c1.8.5 7.6.5 7.6.5s5.8 0 7.6-.5a2.9 2.9 0 0 0 2-2.1A30 30 0 0 0 22 12a30 30 0 0 0-.4-4.8zM10 15.2V8.8l5.5 3.2-5.5 3.2z"/></svg>`,
+                blog: `<svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><rect x="3" y="3" width="18" height="18" rx="4"/><path fill="#fff" d="M7.5 7.5h4.2c2.2 0 3.6 1.1 3.6 2.7 0 1.1-.6 1.8-1.5 2.1 1.2.3 1.9 1.1 1.9 2.4 0 1.9-1.5 3-3.9 3H7.5v-10zm2.2 4h1.7c1 0 1.6-.4 1.6-1.1 0-.7-.6-1.1-1.6-1.1H9.7v2.2zm0 4h2c1.1 0 1.8-.4 1.8-1.2 0-.8-.7-1.2-1.8-1.2h-2v2.4z"/></svg>`
             };
             return icons[kind] || icons.web;
         }
 
-        function buildFatwaPdfFooterHTML(item, shareUrl) {
+        function getWebsiteLogoUrl() {
+            const rawLogo = (currentSiteConfig && currentSiteConfig.logoUrl)
+                ? String(currentSiteConfig.logoUrl).trim()
+                : "/launchericon-192x192.png";
+            try { return new URL(rawLogo, window.location.href).href; } catch (_) { return rawLogo; }
+        }
+
+        async function resolvePrintableLogoSrc() {
+            const logoUrl = getWebsiteLogoUrl();
+            try {
+                const res = await fetch(logoUrl, { cache: "force-cache" });
+                if (res.ok) {
+                    const blob = await res.blob();
+                    const dataUrl = await new Promise((resolve, reject) => {
+                        const reader = new FileReader();
+                        reader.onload = () => resolve(String(reader.result || ""));
+                        reader.onerror = reject;
+                        reader.readAsDataURL(blob);
+                    });
+                    if (dataUrl.startsWith("data:")) return dataUrl;
+                }
+            } catch (_) {}
+            return "";
+        }
+
+        function buildFatwaPdfFooterHTML(item, shareUrl, resolvedLogoSrc = "") {
             const muftiName = escapeHTML(getMuftiNameForItem(item));
             const safeEmail = escapeHTML(DARUL_IFTA_EMAIL);
             const safeUrlText = escapeHTML(shareUrl);
-            const logoSrc = (currentSiteConfig && currentSiteConfig.logoEnabled && currentSiteConfig.logoUrl)
-                ? escapeAttr(currentSiteConfig.logoUrl)
-                : "";
 
-            const brandLogoHTML = logoSrc
-                ? `<img src="${logoSrc}" alt="Darul Ifta Logo" style="width:32px;height:32px;border-radius:50%;object-fit:cover;border:1px solid #cbd5e1;background:#ffffff;flex-shrink:0;">`
-                : `<span style="display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#0f5132;color:#ffffff;font-weight:bold;font-size:12px;flex-shrink:0;">DI</span>`;
+            const brandLogoHTML = resolvedLogoSrc
+                ? `<img src="${escapeAttr(resolvedLogoSrc)}" alt="Darul Ifta Logo" style="width:42px;height:42px;border-radius:999px;object-fit:cover;border:1.5px solid #6d28d9;background:#ffffff;flex-shrink:0;">`
+                : `<div style="width:36px;height:36px;border-radius:999px;background:#4f46e5;color:#ffffff;font-weight:bold;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">DI</div>`;
 
             const rowsHTML = PDF_FOOTER_SOCIAL_LINKS.map(entry => {
                 const platform = escapeHTML(entry.platform || "");
                 const handle = escapeHTML(entry.handle || "");
-                const accent = escapeAttr(entry.color || "#0f5132");
+                const accent = escapeAttr(entry.color || "#6d28d9");
                 return `
-        <div style="display:flex;align-items:center;gap:7px;padding:3px 0;min-width:0;">
-          <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:5px;background:${accent};color:#ffffff;flex-shrink:0;">${getSocialIconSVG(entry.kind)}</span>
-          <span style="font-size:11px;line-height:1.35;color:#1e293b;word-break:break-word;">
-            <strong style="color:#0f5132;">(${platform})</strong> ${handle}
+        <div style="display:flex;align-items:center;gap:6px;padding:3px 0;min-width:0;">
+          <span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:4px;background:${accent};color:#ffffff;flex-shrink:0;">${getSocialIconSVG(entry.kind)}</span>
+          <span style="font-size:10.5px;line-height:1.35;color:#2e1065;overflow-wrap:normal;word-break:normal;">
+            <strong style="color:#6d28d9;">(${platform})</strong> ${handle}
           </span>
         </div>`;
             }).join("");
 
             return `
-    <div class="foot-link" style="margin-top:22px;padding-top:14px;border-top:1.5px solid #cbd5e1;color:#1e293b;direction:ltr;text-align:left;">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
-        <div style="display:flex;align-items:center;gap:9px;min-width:0;flex:1;">
+    <div class="print-footer">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #d8b4fe;">
+        <div style="display:flex;align-items:center;gap:10px;min-width:0;">
           ${brandLogoHTML}
           <div style="min-width:0;">
-            <div style="font-size:12.5px;font-weight:bold;color:#0f5132;">Darul ifta gulzar-e-taiba</div>
-            <div style="font-size:10.5px;color:#475569;word-break:break-word;">${muftiName}</div>
+            <div style="font-size:12.5px;font-weight:bold;color:#1e1b4b;">Darul Ifta Gulzar-e-Taiba</div>
+            <div style="font-size:9.5px;color:#4c1d95;overflow-wrap:normal;word-break:normal;">${muftiName}</div>
           </div>
         </div>
-        <div style="font-size:10.5px;color:#475569;font-weight:bold;">${safeEmail}</div>
+        <div style="font-size:10px;color:#4c1d95;white-space:nowrap;">${safeEmail}</div>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 14px;margin-bottom:8px;">${rowsHTML}</div>
-      <div style="font-size:9.5px;color:#64748b;word-break:break-all;">
-        Reference: <span>${safeUrlText}</span>
-      </div>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 12px;margin-bottom:8px;">${rowsHTML}</div>
+      <div style="font-size:9px;color:#6b21a8;overflow-wrap:anywhere;">Reference: ${safeUrlText}</div>
     </div>`;
         }
 
@@ -1408,7 +1460,7 @@
             flashButtonText(btnEl, "✓ TXT Downloaded");
         }
 
-        function buildPrintableDocumentHTML(item, shareUrl) {
+        function buildPrintableDocumentHTML(item, shareUrl, resolvedLogoSrc = "") {
             const isMazmoon = item.type === 'mazmoon';
             const isTahqeeqat = item.type === 'tahqeeqat';
             const isKhitab = item.type === 'khitab';
@@ -1428,58 +1480,50 @@
             const docSub = isMazmoon ? "Official Mazmoon Document" : (isTahqeeqat ? "Official Tahqeeqat Document" : (isKhitab ? "Official Khitab Document" : "Official Fatwa Document"));
             const ansLabel = isMazmoon ? "Mazmoon / Tafseel" : (isTahqeeqat ? "Tahqeeqat / Tafseel" : (isKhitab ? "Khitab / Tafseel" : "Jawab / Fatwa"));
             const muftiBannerHTML = safeMufti ? `<div class="mufti-name">${safeMufti}</div>` : "";
-            const qBoxHTML = hideQuestionBox ? "" : `<div class="box-q"><div class="lbl">Sawal / Masla</div><div class="body-txt">${safeQ}</div></div>`;
+            const qBoxHTML = hideQuestionBox ? "" : `<div class="print-q"><div class="print-lbl">Sawal / Masla</div><div class="print-body">${safeQ}</div></div>`;
 
-            return `<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><title>${safeTitle} - Darul Ifta Gulzar-e-Taiba</title><style>body{font-family:Arial,sans-serif;background:#f8fafc;color:#0f172a;margin:0;padding:24px}.sheet{max-width:720px;margin:0 auto;background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:28px;direction:${dir};text-align:${align};overflow-wrap:break-word}.top-banner{text-align:center;border-bottom:2px solid #0f5132;padding-bottom:14px;margin-bottom:18px;direction:ltr}.top-banner h1{margin:0 0 4px;font-size:21px;color:#0f5132}.top-banner .mufti-name{margin:2px 0 6px;font-size:14px;font-weight:bold;color:#14532d}.top-banner p{margin:0;font-size:12px;color:#475569}.fatwa-title{font-size:18px;font-weight:bold;color:#6d28d9;margin-bottom:14px;border:1.5px solid #6d28d9;border-radius:8px;padding:8px 14px;background:#faf5ff;display:block}.box-q{background:#f5f3ff;border-left:4px solid #6d28d9;padding:12px 14px;border-radius:6px;margin-bottom:16px}.lbl{font-size:12px;font-weight:bold;color:#6d28d9;margin-bottom:6px}.body-txt{font-size:17px;line-height:1.85;white-space:pre-line}.no-print{text-align:center;margin-bottom:16px;direction:ltr;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.print-btn{background:#0f5132;color:#fff;border:none;padding:10px 18px;border-radius:7px;font-size:14px;font-weight:bold;cursor:pointer}.close-btn{background:#475569;color:#fff;border:none;padding:10px 16px;border-radius:7px;font-size:14px;font-weight:bold;cursor:pointer}@media print{body{background:#fff;padding:0}.sheet{border:none;border-radius:0;padding:10px}.no-print{display:none}.fatwa-title,.foot-link{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body><div class="no-print"><button type="button" class="print-btn" onclick="window.print()">🖨️ Print / Save as PDF</button><button type="button" class="close-btn" onclick="window.close()">Band Karein</button></div><div class="sheet"><div class="top-banner"><h1>Darul Ifta Gulzar-e-Taiba</h1>${muftiBannerHTML}<p>${docSub}</p></div><div class="fatwa-title">${safeTitle}</div>${qBoxHTML}<div><div class="lbl" style="color:#6d28d9;">${ansLabel}</div><div class="body-txt">${safeA}</div></div>${buildFatwaPdfFooterHTML(item, shareUrl)}</div><script>window.addEventListener("load",function(){setTimeout(function(){try{window.print();}catch(_){}},350);});<\/script></body></html>`;
+            return `<div class="print-sheet" style="direction:${dir};text-align:${align};">
+                <div class="print-banner"><h1>Darul Ifta Gulzar-e-Taiba</h1>${muftiBannerHTML}<p>${docSub}</p></div>
+                <div class="print-title">${safeTitle}</div>
+                ${qBoxHTML}
+                <div class="print-a"><div class="print-lbl">${ansLabel}</div><div class="print-body">${safeA}</div></div>
+                ${buildFatwaPdfFooterHTML(item, shareUrl, resolvedLogoSrc)}
+            </div>`;
         }
 
-        function downloadFatwaById(itemKey, btnEl) {
+        async function downloadFatwaById(itemKey, btnEl) {
             const item = getTextItemByKey(itemKey);
             if (!item) return;
             const shareUrl = getFatwaShareUrl(item._key, item.type);
-            const htmlDoc = buildPrintableDocumentHTML(item, shareUrl);
-
-            const printWin = window.open("", "_blank", "width=760,height=900");
-            if (printWin) {
-                printWin.document.open();
-                printWin.document.write(htmlDoc);
-                printWin.document.close();
-                flashButtonText(btnEl, "✓ PDF / Print");
+            const resolvedLogoSrc = await resolvePrintableLogoSrc();
+            const mount = document.getElementById("print-mount");
+            if (!mount) {
+                activeShareKey = String(item._key);
+                downloadFatwaTxtOnly(btnEl);
                 return;
             }
 
-            // Fallback agar pop-up block ho: same-page iframe se print/download trigger karein
-            const iframe = document.createElement("iframe");
-            iframe.style.position = "fixed";
-            iframe.style.right = "0";
-            iframe.style.bottom = "0";
-            iframe.style.width = "0";
-            iframe.style.height = "0";
-            iframe.style.border = "0";
-            document.body.appendChild(iframe);
+            const prevTitle = document.title;
+            const safeTitle = normalizeTextForDisplay(item.displayTitle || item.title || getArticleDefaultLabel(item.type)).trim();
+            document.title = `${safeTitle} - Darul Ifta Gulzar-e-Taiba`;
+            mount.innerHTML = buildPrintableDocumentHTML(item, shareUrl, resolvedLogoSrc);
 
-            const doc = iframe.contentWindow && iframe.contentWindow.document;
-            if (doc) {
-                doc.open();
-                doc.write(htmlDoc);
-                doc.close();
-                setTimeout(() => {
-                    try {
-                        iframe.contentWindow.focus();
-                        iframe.contentWindow.print();
-                    } catch (_) {
-                        activeShareKey = String(item._key);
-                        downloadFatwaTxtOnly(btnEl);
-                    }
-                    setTimeout(() => {
-                        if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
-                    }, 1500);
-                }, 350);
-                flashButtonText(btnEl, "✓ Print Ready");
-            } else {
+            const cleanup = () => {
+                document.title = prevTitle;
+                mount.innerHTML = "";
+                window.removeEventListener("afterprint", cleanup);
+            };
+            window.addEventListener("afterprint", cleanup);
+
+            try {
+                window.print();
+                flashButtonText(btnEl, "✓ Save as PDF");
+            } catch (_) {
+                cleanup();
                 activeShareKey = String(item._key);
                 downloadFatwaTxtOnly(btnEl);
             }
+            setTimeout(cleanup, 12000);
         }
 
         function buildFatwaActionButtonsHTML(itemKey) {
