@@ -31,7 +31,7 @@
         .intro-toggle-btn:hover { background-color: #ccefd9; }
 
         .social-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; max-width: 780px; margin: 0 auto; }
-        .s-link { text-decoration: none; color: #ffffff; font-size: 11.5px; font-weight: bold; padding: 6px 10px; border-radius: 7px; border: 1px solid rgba(255,255,255,0.22); transition: background-color 0.2s ease; }
+        .s-link { text-decoration: none; color: #ffffff; font-size: 11.5px; font-weight: bold; padding: 6px 10px; border-radius: 7px; border: 1px solid rgba(255,255,255,0.22); transition: background-color 0.2s ease; display: inline-flex; align-items: center; gap: 5px; }
         .s-tg { background-color: #0284c7; }
         .s-wa { background-color: #15803d; }
         .s-ig { background-color: #be185d; }
@@ -399,7 +399,7 @@
     <script src="./fallback-data.js"></script>
 
     <script>
-        const SOCIAL_LINKS = [
+        const HEADER_SOCIAL_LINKS = [
             { label: "Telegram Channel", url: "https://t.me/daruliftagulzaretaiba", cls: "s-tg" },
             { label: "WhatsApp Channel", url: "https://whatsapp.com/channel/0029VaAYgoVA2pL4X43ctJ12", cls: "s-wa" },
             { label: "Instagram (Darul Ifta)", url: "https://www.instagram.com/daruliftagulzaretaiba.official?knvt=eXVyMjBkbzczenZs", cls: "s-ig" },
@@ -408,6 +408,18 @@
             { label: "Facebook Page 2", url: "https://www.facebook.com/share/1BtsykWUjo/", cls: "s-fb" },
             { label: "YouTube Channel", url: "https://youtube.com/@shaikhaehmad-786?si=8sO1wtw1BbE-KmSl", cls: "s-yt" },
             { label: "Blog", url: "https://mgakbar37.blogspot.com/2021/11/blog-post_133.html", cls: "s-blog", color: "#FF5722", hoverColor: "#E64A19" }
+        ];
+
+        const PDF_FOOTER_SOCIAL_LINKS = [
+            { platform: "instagram", handle: "daruliftagulzaretaiba.official", kind: "ig", color: "#be185d" },
+            { platform: "Instagram", handle: "shaikh_aehmad__786", kind: "ig", color: "#be185d" },
+            { platform: "Fecbook", handle: "Darul Ifta", kind: "fb", color: "#1d4ed8" },
+            { platform: "Fecbook", handle: "Aehmad Shaikh", kind: "fb", color: "#1d4ed8" },
+            { platform: "Teligram", handle: "Darul ifta gulzar-e-taiba", kind: "tg", color: "#0284c7" },
+            { platform: "YouTube", handle: "Darul Ifta Gulzar-e-taiba", kind: "yt", color: "#b91c1c" },
+            { platform: "Website", handle: "Darul ifta gulzar-e-taiba", kind: "web", color: "#0f5132" },
+            { platform: "Blog", handle: "mgakbar37.blogspot.com", kind: "blog", color: "#FF5722" },
+            { platform: "whatsapp chenal", handle: "Gulzar-e-Taiba Research Center", kind: "wa", color: "#15803d" }
         ];
 
         const SECTION_BANNERS = {
@@ -622,39 +634,45 @@
         }
 
         function buildFatwaPdfFooterHTML(item, shareUrl) {
-            const muftiName = getMuftiNameForItem(item);
-            const safeMufti = escapeHTML(muftiName);
+            const muftiName = escapeHTML(getMuftiNameForItem(item));
             const safeEmail = escapeHTML(DARUL_IFTA_EMAIL);
-            const safeUrlHref = escapeAttr(shareUrl);
             const safeUrlText = escapeHTML(shareUrl);
+            const logoSrc = (currentSiteConfig && currentSiteConfig.logoEnabled && currentSiteConfig.logoUrl)
+                ? escapeAttr(currentSiteConfig.logoUrl)
+                : "";
 
-            const pdfLinks = [
-                { label: "Website", url: shareUrl, kind: "web", bg: "#4c1d95", border: "#ddd6fe", fg: "#f5f3ff" },
-                ...SOCIAL_LINKS.map(s => {
-                    const kind = s.cls === "s-tg" ? "tg" : (s.cls === "s-wa" ? "wa" : (s.cls === "s-ig" ? "ig" : (s.cls === "s-fb" ? "fb" : (s.cls === "s-yt" ? "yt" : "blog"))));
-                    const bg = s.color || (kind === "tg" ? "#0284c7" : (kind === "wa" ? "#15803d" : (kind === "ig" ? "#be185d" : (kind === "fb" ? "#1d4ed8" : "#b91c1c"))));
-                    return { label: s.label, url: s.url, kind, bg, border: "rgba(255,255,255,0.28)", fg: "#ffffff" };
-                })
-            ];
+            const brandLogoHTML = logoSrc
+                ? `<img src="${logoSrc}" alt="Darul Ifta Logo" style="width:32px;height:32px;border-radius:50%;object-fit:cover;border:1px solid #cbd5e1;background:#ffffff;flex-shrink:0;">`
+                : `<span style="display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#0f5132;color:#ffffff;font-weight:bold;font-size:12px;flex-shrink:0;">DI</span>`;
 
-            const chipsHTML = pdfLinks.map(itemLink => {
-                const href = escapeAttr(itemLink.url);
-                const text = escapeHTML(itemLink.label);
-                return `<a href="${href}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:5px;text-decoration:none;background:${itemLink.bg};color:${itemLink.fg};border:1px solid ${itemLink.border};padding:5px 9px;border-radius:7px;font-size:11px;font-weight:bold;line-height:1.15;">${getSocialIconSVG(itemLink.kind)}<span>${text}</span></a>`;
+            const rowsHTML = PDF_FOOTER_SOCIAL_LINKS.map(entry => {
+                const platform = escapeHTML(entry.platform || "");
+                const handle = escapeHTML(entry.handle || "");
+                const accent = escapeAttr(entry.color || "#0f5132");
+                return `
+        <div style="display:flex;align-items:center;gap:7px;padding:3px 0;min-width:0;">
+          <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:5px;background:${accent};color:#ffffff;flex-shrink:0;">${getSocialIconSVG(entry.kind)}</span>
+          <span style="font-size:11px;line-height:1.35;color:#1e293b;word-break:break-word;">
+            <strong style="color:#0f5132;">(${platform})</strong> ${handle}
+          </span>
+        </div>`;
             }).join("");
 
             return `
-    <div class="foot-link" style="margin-top:18px;padding:13px 15px;border-radius:11px;background:linear-gradient(135deg,#f5f3ff 0%,#ede9fe 100%);border:1.5px solid #6d28d9;border-left:5px solid #5b21b6;color:#2e1065;box-shadow:0 3px 10px rgba(109,40,217,0.12);direction:ltr;text-align:left;">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-bottom:7px;margin-bottom:8px;border-bottom:1px solid #c4b5fd;">
-        <div>
-          <div style="font-size:12.5px;font-weight:bold;color:#5b21b6;">Darul Ifta Gulzar-e-Taiba — Official Links</div>
-          <div style="font-size:11.5px;color:#3b0764;margin-top:1px;"><strong>${safeMufti}</strong></div>
+    <div class="foot-link" style="margin-top:22px;padding-top:14px;border-top:1.5px solid #cbd5e1;color:#1e293b;direction:ltr;text-align:left;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+        <div style="display:flex;align-items:center;gap:9px;min-width:0;flex:1;">
+          ${brandLogoHTML}
+          <div style="min-width:0;">
+            <div style="font-size:12.5px;font-weight:bold;color:#0f5132;">Darul ifta gulzar-e-taiba</div>
+            <div style="font-size:10.5px;color:#475569;word-break:break-word;">${muftiName}</div>
+          </div>
         </div>
-        <div style="font-size:11px;color:#6d28d9;font-weight:bold;">Email: ${safeEmail}</div>
+        <div style="font-size:10.5px;color:#475569;font-weight:bold;">${safeEmail}</div>
       </div>
-      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">${chipsHTML}</div>
-      <div style="font-size:10.5px;color:#5b21b6;word-break:break-all;">
-        Page Link: <a href="${safeUrlHref}" target="_blank" rel="noopener noreferrer" style="color:#6d28d9;text-decoration:underline;font-weight:bold;">${safeUrlText}</a>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 14px;margin-bottom:8px;">${rowsHTML}</div>
+      <div style="font-size:9.5px;color:#64748b;word-break:break-all;">
+        Reference: <span>${safeUrlText}</span>
       </div>
     </div>`;
         }
@@ -841,20 +859,41 @@
                 const rawHindi = item && (item.hindiFatwaNum !== undefined ? item.hindiFatwaNum : (item.hindiNum !== undefined ? item.hindiNum : item.hindi_num));
                 if (rawHindi !== "" && rawHindi !== null && rawHindi !== undefined) {
                     const hn = Number(rawHindi);
-                    if (Number.isFinite(hn)) return hn;
+                    if (Number.isFinite(hn) && hn > 0) return hn;
                 }
             }
             if (useGujaratiMazmoonSeries) {
                 const rawGujarati = item && (item.gujaratiMazmoonNum !== undefined ? item.gujaratiMazmoonNum : (item.gujaratiNum !== undefined ? item.gujaratiNum : item.gujarati_num));
                 if (rawGujarati !== "" && rawGujarati !== null && rawGujarati !== undefined) {
                     const gn = Number(rawGujarati);
-                    if (Number.isFinite(gn)) return gn;
+                    if (Number.isFinite(gn) && gn > 0) return gn;
                 }
             }
             const raw = item && (item.num !== undefined ? item.num : (item.number !== undefined ? item.number : item.serialNo));
             if (raw === "" || raw === null || raw === undefined) return null;
             const n = Number(raw);
-            return Number.isFinite(n) ? n : null;
+            return (Number.isFinite(n) && n > 0) ? n : null;
+        }
+
+        function stripExistingPrefixNumber(title) {
+            return String(title || "")
+                .replace(/^(?:fatva|fatwa|mazmoon|tahqeeqat|khitab|kitab|telegram|bayan|no\.?|#)\s*(?:no\.?|#)?\s*\d+\s*[-–—:]\s*/i, "")
+                .trim();
+        }
+
+        function formatPrefixedTitle(type, num, rawTitle) {
+            const prefixMap = {
+                fatwa: "Fatva no.",
+                mazmoon: "Mazmoon no.",
+                tahqeeqat: "Tahqeeqat no.",
+                khitab: "Khitab no.",
+                pdf: "Kitab no.",
+                telegram: "Telegram no.",
+                video: "Bayan no."
+            };
+            const prefix = prefixMap[type] || "No.";
+            const cleanTitle = stripExistingPrefixNumber(normalizeTextForDisplay(rawTitle || ""));
+            return cleanTitle ? `${prefix} ${num} - ${cleanTitle}` : `${prefix} ${num}`;
         }
 
         function updateTotalsDisplay() {
@@ -899,42 +938,55 @@
         function getIndexedItems(useHindiFatwaSeries = false, useGujaratiMazmoonSeries = false) {
             const fb = getFallbackDataSafe();
             const sourceList = (activeItems && activeItems.length > 0) ? activeItems : fb;
-            const groupCounters = {};
+
+            const groups = {};
+            sourceList.forEach((item, idx) => {
+                const itemType = item.type || "item";
+                const itemLang = item.lang || "hi";
+                let gKey = `${itemType}__${itemLang}`;
+                if (useHindiFatwaSeries && itemType === "fatwa" && itemLang === "hi") {
+                    gKey = "hindi_fatwa_series";
+                } else if (useGujaratiMazmoonSeries && itemType === "mazmoon" && itemLang === "gu") {
+                    gKey = "gujarati_mazmoon_series";
+                }
+                if (!groups[gKey]) groups[gKey] = [];
+                groups[gKey].push({ item, idx });
+            });
+
+            const assignedNumByOrigIdx = {};
+            Object.keys(groups).forEach(gKey => {
+                const arr = groups[gKey];
+                const sortedForSeq = arr.slice().sort((a, b) => {
+                    const ma = getManualNum(a.item, useHindiFatwaSeries, useGujaratiMazmoonSeries);
+                    const mb = getManualNum(b.item, useHindiFatwaSeries, useGujaratiMazmoonSeries);
+                    if (ma !== null && mb !== null && ma !== mb) return ma - mb;
+                    const ta = parseItemTimestampMs(a.item);
+                    const tb = parseItemTimestampMs(b.item);
+                    if (ta && tb && ta !== tb) return ta - tb;
+                    return b.idx - a.idx;
+                });
+                const usedNums = new Set();
+                sortedForSeq.forEach(({ item, idx }) => {
+                    const manual = getManualNum(item, useHindiFatwaSeries, useGujaratiMazmoonSeries);
+                    if (manual !== null && !usedNums.has(manual)) {
+                        assignedNumByOrigIdx[idx] = manual;
+                        usedNums.add(manual);
+                    }
+                });
+                let seq = 1;
+                sortedForSeq.forEach(({ idx }) => {
+                    if (assignedNumByOrigIdx[idx] !== undefined) return;
+                    while (usedNums.has(seq)) seq++;
+                    assignedNumByOrigIdx[idx] = seq;
+                    usedNums.add(seq);
+                    seq++;
+                });
+            });
 
             return sourceList.map((item, idx) => {
                 const key = item.id || `item-${idx}`;
-                const itemType = item.type || "item";
-                const itemLang = item.lang || "hi";
-                const isHindiFatwaItem = (itemType === "fatwa" && itemLang === "hi");
-                const isGujaratiMazmoonItem = (itemType === "mazmoon" && itemLang === "gu");
-
-                let groupKey = `${itemType}__${itemLang}`;
-                if (useHindiFatwaSeries && isHindiFatwaItem) {
-                    groupKey = "hindi_fatwa_series_from_1";
-                } else if (useGujaratiMazmoonSeries && isGujaratiMazmoonItem) {
-                    groupKey = "gujarati_mazmoon_series_from_1";
-                }
-                groupCounters[groupKey] = (groupCounters[groupKey] || 0) + 1;
-
-                const manualNum = getManualNum(item, useHindiFatwaSeries && isHindiFatwaItem, useGujaratiMazmoonSeries && isGujaratiMazmoonItem);
-                const finalNum = manualNum !== null ? manualNum : groupCounters[groupKey];
-                let displayTitle = normalizeTextForDisplay(item.title || "").trim();
-
-                const prefixMap = {
-                    fatwa: "Fatva no.",
-                    mazmoon: "Mazmoon no.",
-                    tahqeeqat: "Tahqeeqat no.",
-                    khitab: "Khitab no.",
-                    pdf: "Kitab no.",
-                    telegram: "Telegram no.",
-                    video: "Bayan no."
-                };
-                const prefix = prefixMap[item.type] || "No.";
-                const cleanTitle = displayTitle.replace(new RegExp(`^(?:${prefix}|no\\.?|#)\\s*\\d+\\s*-\\s*`, "i"), "");
-                if (cleanTitle || displayTitle) {
-                    displayTitle = `${prefix} ${finalNum} - ${cleanTitle || displayTitle}`;
-                }
-
+                const finalNum = assignedNumByOrigIdx[idx] || (idx + 1);
+                const displayTitle = formatPrefixedTitle(item.type, finalNum, item.title);
                 const resolvedMufti = isTextArticleType(item.type)
                     ? getMuftiNameForItem(item)
                     : (item.mufti || "");
@@ -945,7 +997,6 @@
                     answer: normalizeTextForDisplay(item.answer || ""),
                     mufti: resolvedMufti,
                     _key: key,
-                    _manualNum: manualNum,
                     _seriesNum: finalNum,
                     _origIdx: idx,
                     displayTitle: displayTitle
@@ -970,10 +1021,9 @@
         };
 
         function renderSocialLinks() {
-            const markup = SOCIAL_LINKS.map(s => {
+            const markup = HEADER_SOCIAL_LINKS.map(s => {
                 const styles = [];
                 if (s.color) styles.push(`background-color: ${escapeAttr(s.color)}`);
-                if (s.hoverColor) styles.push(`--hover-bg: ${escapeAttr(s.hoverColor)}`);
                 const styleAttr = styles.length > 0 ? ` style="${styles.join("; ")}"` : "";
                 const hoverAttrs = s.hoverColor
                     ? ` onmouseover="this.style.backgroundColor='${escapeAttr(s.hoverColor)}'" onmouseout="this.style.backgroundColor='${escapeAttr(s.color || "")}'"`
@@ -1245,6 +1295,7 @@
             const muftiName = getMuftiNameForItem(item);
             const cleanQ = normalizeTextForDisplay(item.question || "").trim();
             const cleanA = normalizeTextForDisplay(item.answer || "").trim();
+            const socialNames = PDF_FOOTER_SOCIAL_LINKS.map(s => `(${s.platform}) ${s.handle}`).join(" • ");
             const parts = ["دارالافتاء گلزار طیبہ"];
             if (muftiName) parts.push(muftiName);
             if (titleToUse) parts.push(`عنوان: ${titleToUse}`);
@@ -1255,7 +1306,8 @@
                 else if (item.type === 'khitab') parts.push(`\n--- خطاب ---\n${cleanA}`);
                 else parts.push(`\n--- جواب / فتویٰ ---\n${cleanA}`);
             }
-            if (itemKey) parts.push(`\nلنک: ${getFatwaShareUrl(itemKey, item.type)}`);
+            if (socialNames) parts.push(`\nSocial Media: ${socialNames}`);
+            if (itemKey) parts.push(`لنک: ${getFatwaShareUrl(itemKey, item.type)}`);
             return parts.join("\n").trim();
         }
 
@@ -1298,8 +1350,8 @@
                 ? `<button type="button" class="share-app-btn share-sys" onclick="triggerSystemShare()">📤 Aur Apps</button>`
                 : `<button type="button" class="share-app-btn share-sys" onclick="copyFatwaTextOnly(this)">📋 Poora Text Copy</button>`;
             document.getElementById("share-app-buttons").innerHTML = `
-                <a href="${escapeAttr(waUrl)}" target="_blank" rel="noopener noreferrer" class="share-app-btn share-wa">💬 WhatsApp</a>
-                <a href="${escapeAttr(tgUrl)}" target="_blank" rel="noopener noreferrer" class="share-app-btn share-tg">✈️ Telegram</a>
+                <a href="${escapeAttr(waUrl)}" target="_blank" rel="noopener noreferrer" class="share-app-btn share-wa">💬 WhatsApp Channel</a>
+                <a href="${escapeAttr(tgUrl)}" target="_blank" rel="noopener noreferrer" class="share-app-btn share-tg">✈️ Telegram Channel</a>
                 <button type="button" class="share-app-btn share-link" onclick="copyShareLinkOnly(this)">🔗 Link Copy</button>
                 ${sysBtnHTML}
                 <button type="button" class="share-app-btn share-txt-dl" onclick="downloadFatwaTxtOnly(this)">📄 Text File (.txt) Download</button>
@@ -1385,7 +1437,7 @@
             const muftiBannerHTML = safeMufti ? `<div class="mufti-name">${safeMufti}</div>` : "";
             const qBoxHTML = hideQuestionBox ? "" : `<div class="box-q"><div class="lbl">Sawal / Masla</div><div class="body-txt">${safeQ}</div></div>`;
             printWin.document.open();
-            printWin.document.write(`<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><title>${safeTitle} - Darul Ifta Gulzar-e-Taiba</title><style>body{font-family:Arial,sans-serif;background:#f8fafc;color:#0f172a;margin:0;padding:24px}.sheet{max-width:720px;margin:0 auto;background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:28px;direction:${dir};text-align:${align}}.top-banner{text-align:center;border-bottom:2px solid #0f5132;padding-bottom:14px;margin-bottom:18px;direction:ltr}.top-banner h1{margin:0 0 4px;font-size:21px;color:#0f5132}.top-banner .mufti-name{margin:2px 0 6px;font-size:14px;font-weight:bold;color:#14532d}.top-banner p{margin:0;font-size:12px;color:#475569}.fatwa-title{font-size:18px;font-weight:bold;color:#6d28d9;margin-bottom:14px}.box-q{background:#f5f3ff;border-left:4px solid #6d28d9;padding:12px 14px;border-radius:6px;margin-bottom:16px}.lbl{font-size:12px;font-weight:bold;color:#6d28d9;margin-bottom:6px}.body-txt{font-size:17px;line-height:1.85;white-space:pre-line}.no-print{text-align:center;margin-bottom:16px;direction:ltr}.print-btn{background:#0f5132;color:#fff;border:none;padding:10px 18px;border-radius:7px;font-size:14px;font-weight:bold;cursor:pointer}@media print{body{background:#fff;padding:0}.sheet{border:none;border-radius:0;padding:10px}.no-print{display:none}.foot-link{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body><div class="no-print"><button class="print-btn" onclick="window.print()">PDF Save / Print Karein</button></div><div class="sheet"><div class="top-banner"><h1>Darul Ifta Gulzar-e-Taiba</h1>${muftiBannerHTML}<p>${docSub}</p></div><div class="fatwa-title">${safeTitle}</div>${qBoxHTML}<div><div class="lbl" style="color:#6d28d9;">${ansLabel}</div><div class="body-txt">${safeA}</div></div>${buildFatwaPdfFooterHTML(item, shareUrl)}</div><script>window.addEventListener("load",function(){setTimeout(function(){window.print()},250)});<\/script></body></html>`);
+            printWin.document.write(`<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><title>${safeTitle} - Darul Ifta Gulzar-e-Taiba</title><style>body{font-family:Arial,sans-serif;background:#f8fafc;color:#0f172a;margin:0;padding:24px}.sheet{max-width:720px;margin:0 auto;background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:28px;direction:${dir};text-align:${align};overflow-wrap:break-word}.top-banner{text-align:center;border-bottom:2px solid #0f5132;padding-bottom:14px;margin-bottom:18px;direction:ltr}.top-banner h1{margin:0 0 4px;font-size:21px;color:#0f5132}.top-banner .mufti-name{margin:2px 0 6px;font-size:14px;font-weight:bold;color:#14532d}.top-banner p{margin:0;font-size:12px;color:#475569}.fatwa-title{font-size:18px;font-weight:bold;color:#6d28d9;margin-bottom:14px;border:1.5px solid #6d28d9;border-radius:8px;padding:8px 14px;background:#faf5ff;display:block}.box-q{background:#f5f3ff;border-left:4px solid #6d28d9;padding:12px 14px;border-radius:6px;margin-bottom:16px}.lbl{font-size:12px;font-weight:bold;color:#6d28d9;margin-bottom:6px}.body-txt{font-size:17px;line-height:1.85;white-space:pre-line}.no-print{text-align:center;margin-bottom:16px;direction:ltr}.print-btn{background:#0f5132;color:#fff;border:none;padding:10px 18px;border-radius:7px;font-size:14px;font-weight:bold;cursor:pointer}@media print{body{background:#fff;padding:0}.sheet{border:none;border-radius:0;padding:10px}.no-print{display:none}.fatwa-title,.foot-link{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body><div class="no-print"><button class="print-btn" onclick="window.print()">PDF Save / Print Karein</button></div><div class="sheet"><div class="top-banner"><h1>Darul Ifta Gulzar-e-Taiba</h1>${muftiBannerHTML}<p>${docSub}</p></div><div class="fatwa-title">${safeTitle}</div>${qBoxHTML}<div><div class="lbl" style="color:#6d28d9;">${ansLabel}</div><div class="body-txt">${safeA}</div></div>${buildFatwaPdfFooterHTML(item, shareUrl)}</div><script>window.addEventListener("load",function(){setTimeout(function(){window.print()},250)});<\/script></body></html>`);
             printWin.document.close();
             flashButtonText(btnEl, "✓ PDF View");
         }
